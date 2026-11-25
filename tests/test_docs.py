@@ -1,0 +1,84 @@
+from forge.docs import load_folder
+from forge.docs.loader import Document
+from forge.rag.chunker import ChunkingConfig, chunk_document
+
+POLICY = """# Leave Policy
+
+1. Annual Leave
+
+Shore staff accrue 24 days of annual leave per calendar year. Leave must be requested at least two weeks in advance through the HR portal.
+
+Unused leave of up to 5 days may be carried into the next year. Anything above that lapses on 31 March.
+
+2. Sick Leave
+
+Employees get 12 days of paid sick leave. A medical certificate is required for absences longer than two consecutive days.
+"""
+
+
+def make_folder(tmp_path):
+    (tmp_path / "leave.md").write_text(POLICY, encoding="utf-8")
+    (tmp_path / "parts.csv").write_text(
+        "part_no,name,price_usd,lead_days\nP-100,Fuel injector,420.50,14\nP-200,Impeller,1310,30\n", encoding="utf-8"
+    )
+    (tmp_path / "logo.png").write_bytes(b"\x89PNG")
+    return tmp_path
+
+
+def test_load_folder_reports_skipped(tmp_path):
+    docs, skipped = load_folder(make_folder(tmp_path))
+    assert {d.doc_id for d in docs} == {"leave.md", "parts.csv"}
+    assert any("logo.png" in s for s in skipped)
+
+
+def test_csv_kept_as_table(tmp_path):
+    docs, _ = load_folder(make_folder(tmp_path))
+    csv_doc = next(d for d in docs if d.kind == "csv")
+    assert csv_doc.columns == ["part_no", "name", "price_usd", "lead_days"]
+    assert csv_doc.table[1]["name"] == "Impeller"
+
+
+def test_sections_tracked(tmp_path):
+    docs, _ = load_folder(make_folder(tmp_path))
+    md = next(d for d in docs if d.kind == "md")
+    chunks = chunk_document(md, ChunkingConfig(size=60, overlap=0))
+    sections = [c.section for c in chunks]
+    assert "1. Annual Leave" in sections
+    assert "2. Sick Leave" in sections
+    sick = next(c for c in chunks if c.section == "2. Sick Leave")
+    assert "medical certificate" in sick.text
+    assert "24 days" not in sick.text
+
+
+def test_chunk_size_respected():
+    body = " ".join(f"Sentence number {i} is here." for i in range(200))
+    doc = Document("long.txt", "txt", [(1, body)])
+    chunks = chunk_document(doc, ChunkingConfig(size=100, overlap=20))
+    assert len(chunks) > 5
+    assert all(len(c.text.split()) <= 125 for c in chunks)
+
+
+def test_overlap_carries_text():
+    body = " ".join(f"Fact {i} holds." for i in range(60))
+    doc = Document("o.txt", "txt", [(1, body)])
+    chunks = chunk_document(doc, ChunkingConfig(size=50, overlap=12))
+    first_tail = chunks[0].text.split()[-3:]
+    assert " ".join(first_tail) in chunks[1].text
+
+
+def test_page_numbers():
+    p1 = " ".join(f"Intro line {i}." for i in range(15))
+    p2 = " ".join(f"Second page line {i}." for i in range(15))
+    doc = Document("p.pdf", "pdf", [(1, p1), (2, p2)])
+    chunks = chunk_document(doc, ChunkingConfig(size=45, overlap=0))
+    assert chunks[0].page == 1
+    assert chunks[-1].page == 2
+    assert "Second page" in chunks[-1].text
+
+
+def test_table_chunks_have_header(tmp_path):
+    docs, _ = load_folder(make_folder(tmp_path))
+    csv_doc = next(d for d in docs if d.kind == "csv")
+    chunks = chunk_document(csv_doc, ChunkingConfig(size=40, overlap=0))
+    assert "part_no" in chunks[0].section
+    assert "Fuel injector" in chunks[0].text
