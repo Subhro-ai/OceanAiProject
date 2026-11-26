@@ -22,7 +22,11 @@ dependencies = [
 forge = "forge.cli:app"
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = [
+    "fonttools<4.69",
+    "fpdf2>=2.9.0",
+    "pytest>=8",
+]
 
 [build-system]
 requires = ["hatchling"]

@@ -1,0 +1,29 @@
+{
+  "company": "Company: Brightwater Fleet Management, operating 14 bulk carriers and 6 product tankers. Main engines are MAN B&W 6S50MC-C and 6S60ME-C; auxiliary engines are Yanmar 6EY22 and Wartsila 6L20; purifiers are Alfa Laval S-series; cargo pumps are Framo SD. Spares are ordered from approved suppliers and delivered to the vessel at port.",
+  "documents": [
+    {
+      "file": "spares_catalogue.csv",
+      "title": "Spares catalogue",
+      "min_rows": 45,
+      "prompt": "Produce the approved spares catalogue as CSV only (no commentary, no code fences). Columns exactly: part_no,description,category,equipment,supplier,unit_price_usd,stock_at_warehouse,lead_time_days,min_order_qty,critical. Write 55 rows. part_no format like BW-ME-1042. Categories: main engine, auxiliary engine, purifier, cargo pump, pumps & valves, electrical, safety. Suppliers: only 'Nordmarine Supply AS' and 'Kowa Marine Parts'. Some parts are offered by both suppliers as separate rows with different prices and lead times. critical is yes/no. stock_at_warehouse is 0 for about a third of the rows. Realistic prices in USD with cents."
+    },
+    {
+      "file": "nordmarine_terms.pdf",
+      "title": "Nordmarine Supply AS - Supply Terms for Brightwater Fleet Management",
+      "uses": ["spares_catalogue.csv"],
+      "prompt": "Write the supplier's commercial terms document as markdown with numbered sections (## headings). About 900 words. Cover: validity period of the agreement, volume discount tiers by order value in USD (three tiers with percentages), express delivery surcharge as a percentage and how many days it saves, standard delivery ports and ports with extra delivery fees (give fees), payment terms in days, warranty months for new parts and for reconditioned parts, return policy and restocking fee, how to place orders (email address), and the emergency 24/7 line. Refer to parts by category as in the catalogue."
+    },
+    {
+      "file": "kowa_terms.pdf",
+      "title": "Kowa Marine Parts - Terms of Supply",
+      "uses": ["spares_catalogue.csv"],
+      "prompt": "Write this second supplier's terms document as markdown with numbered sections (## headings). About 900 words. Make the terms clearly different from a typical Norwegian supplier: based in Busan and Singapore, a flat discount above one order threshold only, free delivery in Asian ports but a fixed fee elsewhere, payment terms, warranty months, no returns on electrical parts, a minimum order value, cut-off time for same-week dispatch, and how to order. Refer to parts by category as in the catalogue."
+    },
+    {
+      "file": "procurement_procedure.pdf",
+      "title": "Spares Procurement Procedure (TEC-PRO-007)",
+      "uses": ["spares_catalogue.csv"],
+      "prompt": "Write the ship-spares procurement procedure as markdown with numbered sections (## headings). About 1000 words. Cover: who may raise a requisition (chief engineer, second engineer), approval matrix by order value in USD (chief engineer alone up to a limit, technical superintendent, fleet technical manager, and above that the technical director), how many competing quotes are required at each level, definition of a critical spare (parts marked critical in the catalogue) and the minimum quantity of each critical spare that must be kept on board, emergency procurement when a vessel is off-hire (who can approve verbally and within how many hours paperwork must follow), preference rules between suppliers (lowest total landed cost, not unit price), and record keeping in the planned maintenance system."
+    }
+  ]
+}

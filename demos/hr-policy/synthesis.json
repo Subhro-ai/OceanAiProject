@@ -1,0 +1,20 @@
+{
+  "company": "Company: Halcyon Maritime Services Pvt. Ltd., a ship-management company headquartered in Mumbai with shore offices in Singapore and Rotterdam. About 420 shore staff (office employees, not seafarers). Currency for India: INR; Singapore: SGD; Rotterdam: EUR.",
+  "documents": [
+    {
+      "file": "leave_policy.pdf",
+      "title": "Shore Staff Leave Policy (HR-POL-004, rev. 3)",
+      "prompt": "Write the full Shore Staff Leave Policy as markdown with numbered sections (## headings). About 1300 words. Cover: eligibility and probation (no paid annual leave during the first 3 months), annual leave entitlement that grows with years of service (give a small table with three service bands), how leave accrues monthly, carry-forward cap and the date unused leave lapses, leave encashment rules on resignation, sick leave days and when a medical certificate is needed, maternity leave weeks, paternity leave days, adoption leave, bereavement/compassionate leave days for immediate family vs extended family, public holidays per office (number only), how to apply (portal name, notice period in working days), who approves, and what happens with unapproved absence. Use distinct, specific numbers for every rule."
+    },
+    {
+      "file": "travel_expense_policy.pdf",
+      "title": "Business Travel and Expense Policy (FIN-POL-011)",
+      "prompt": "Write the Business Travel and Expense Policy as markdown with numbered sections (## headings). About 1300 words. Cover: pre-approval requirement and who approves by trip type, flight class rules (economy by default, business class only above a flight duration threshold and for which grades), hotel nightly caps per city (Mumbai, Singapore, Rotterdam, other) in local currency, daily per diem for meals per region, what is not reimbursable (list), mileage rate for personal car use per km, receipts required above an amount, claim submission deadline in days after trip end, late claim penalty, corporate card rules, and the approval chain for claims by amount (three thresholds). Mention that leave taken during a business trip follows the Shore Staff Leave Policy (HR-POL-004). Use distinct, specific numbers."
+    },
+    {
+      "file": "code_of_conduct.pdf",
+      "title": "Code of Conduct and Workplace Ethics (HR-POL-001)",
+      "prompt": "Write the Code of Conduct and Workplace Ethics policy as markdown with numbered sections (## headings). About 1200 words. Cover: gifts and hospitality (value limit per gift and per year, gifts from vendors during an open tender are never allowed, register of gifts), conflicts of interest declaration timeline, anti-bribery, harassment and POSH: how to report, the internal committee, investigation timeline in days, confidentiality, non-retaliation; working hours and hybrid work (days per week in office), dress code, use of company IT and social media, the speak-up/whistleblower hotline (give an email address and phone number), and the disciplinary process (verbal warning, written warning, final warning, termination) with how long warnings stay on file. Use distinct, specific numbers."
+    }
+  ]
+}
