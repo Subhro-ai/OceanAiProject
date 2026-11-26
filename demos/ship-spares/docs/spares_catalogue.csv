@@ -1,0 +1,64 @@
+part_no,description,category,equipment,supplier,unit_price_usd,stock_at_warehouse,lead_time_days,min_order_qty,critical
+BW-ME-1042,Turbocharger housing,main engine,MAN B&W 6S50MC-C,Nordmarine Supply AS,1245.60,5,30,1,yes
+BW-ME-1042,Turbocharger housing,main engine,MAN B&W 6S50MC-C,Kowa Marine Parts,1198.45,0,45,1,yes
+BW-ME-1050,High pressure fuel pump,main engine,MAN B&W 6S50MC-C,Nordmarine Supply AS,875.30,2,25,1,no
+BW-ME-1050,High pressure fuel pump,main engine,MAN B&W 6S50MC-C,Kowa Marine Parts,842.10,0,35,1,no
+BW-ME-1065,Engine control unit,main engine,MAN B&W 6S50MC-C,Nordmarine Supply AS,2150.00,1,40,1,yes
+BW-ME-1065,Engine control unit,main engine,MAN B&W 6S50MC-C,Kowa Marine Parts,2095.75,0,50,1,yes
+BW-ME-1080,Main bearing set,main engine,MAN B&W 6S50MC-C,Nordmarine Supply AS,3120.55,0,60,1,yes
+BW-ME-1080,Main bearing set,main engine,MAN B&W 6S50MC-C,Kowa Marine Parts,2985.20,0,70,1,yes
+BW-ME-1102,Exhaust gas valve,main engine,MAN B&W 6S60ME-C,Nordmarine Supply AS,640.80,4,20,1,no
+BW-ME-1102,Exhaust gas valve,main engine,MAN B&W 6S60ME-C,Kowa Marine Parts,615.00,0,30,1,no
+BW-ME-1125,Turbocharger shaft,main engine,MAN B&W 6S60ME-C,Nordmarine Supply AS,980.25,3,25,1,no
+BW-ME-1125,Turbocharger shaft,main engine,MAN B&W 6S60ME-C,Kowa Marine Parts,945.00,0,35,1,no
+BW-ME-1150,Oil cooler assembly,main engine,MAN B&W 6S60ME-C,Nordmarine Supply AS,1325.40,2,28,1,no
+BW-ME-1150,Oil cooler assembly,main engine,MAN B&W 6S60ME-C,Kowa Marine Parts,1280.00,0,38,1,no
+BW-ME-1175,Fuel injector nozzle set,main engine,MAN B&W 6S60ME-C,Nordmarine Supply AS,750.90,6,22,1,no
+BW-ME-1175,Fuel injector nozzle set,main engine,MAN B&W 6S60ME-C,Kowa Marine Parts,720.00,0,32,1,no
+BW-AE-2001,Alternator brush set,auxiliary engine,Yanmar 6EY22,Nordmarine Supply AS,115.75,12,15,5,no
+BW-AE-2001,Alternator brush set,auxiliary engine,Yanmar 6EY22,Kowa Marine Parts,108.50,0,20,5,no
+BW-AE-2020,Water pump impeller,auxiliary engine,Yanmar 6EY22,Nordmarine Supply AS,210.40,8,18,2,no
+BW-AE-2020,Water pump impeller,auxiliary engine,Yanmar 6EY22,Kowa Marine Parts,198.00,0,25,2,no
+BW-AE-2035,Fuel oil heater element,auxiliary engine,Wartsila 6L20,Nordmarine Supply AS,340.60,4,30,1,no
+BW-AE-2035,Fuel oil heater element,auxiliary engine,Wartsila 6L20,Kowa Marine Parts,325.00,0,40,1,no
+BW-AE-2050,Generator control panel,auxiliary engine,Wartsila 6L20,Nordmarine Supply AS,1580.20,1,45,1,yes
+BW-AE-2050,Generator control panel,auxiliary engine,Wartsila 6L20,Kowa Marine Parts,1525.00,0,55,1,yes
+BW-PU-3001,Filter cartridge,purifier,Alfa Laval S-series,Nordmarine Supply AS,85.30,20,10,10,no
+BW-PU-3002,Seal kit,purifier,Alfa Laval S-series,Nordmarine Supply AS,112.75,15,12,5,no
+BW-PU-3003,Pressure gauge,purifier,Alfa Laval S-series,Nordmarine Supply AS,48.90,0,8,2,no
+BW-PU-3004,Control valve actuator,purifier,Alfa Laval S-series,Nordmarine Supply AS,275.40,3,20,1,no
+BW-PU-3005,Vacuum pump,purifier,Alfa Laval S-series,Nordmarine Supply AS,640.00,0,30,1,no
+BW-PU-3005,Vacuum pump,purifier,Alfa Laval S-series,Kowa Marine Parts,610.00,0,35,1,no
+BW-CP-4001,Main cargo pump, cargo pump,Framo SD,Nordmarine Supply AS,1280.55,2,25,1,yes
+BW-CP-4001,Main cargo pump, cargo pump,Framo SD,Kowa Marine Parts,1245.00,0,30,1,yes
+BW-CP-4002,Seal ring set, cargo pump,Framo SD,Nordmarine Supply AS,95.20,10,12,5,no
+BW-CP-4003,Impeller assembly, cargo pump,Framo SD,Nordmarine Supply AS,420.75,0,18,2,no
+BW-CP-4003,Impeller assembly, cargo pump,Framo SD,Kowa Marine Parts,398.00,0,22,2,no
+BW-CP-4004,Drive shaft coupling, cargo pump,Framo SD,Nordmarine Supply AS,750.40,1,28,1,no
+BW-CP-4004,Drive shaft coupling, cargo pump,Framo SD,Kowa Marine Parts,720.00,0,32,1,no
+BW-ME-1190,Turbocharger bearing,main engine,MAN B&W 6S60ME-C,Nordmarine Supply AS,410.30,0,40,1,no
+BW-ME-1190,Turbocharger bearing,main engine,MAN B&W 6S60ME-C,Kowa Marine Parts,390.00,0,45,1,no
+BW-AE-2075,Air filter element,auxiliary engine,Wartsila 6L20,Nordmarine Supply AS,68.90,9,10,5,no
+BW-AE-2075,Air filter element,auxiliary engine,Wartsila 6L20,Kowa Marine Parts,65.00,0,12,5,no
+BW-PU-3006,Temperature sensor,purifier,Alfa Laval S-series,Nordmarine Supply AS,34.20,12,6,10,no
+BW-PU-3007,Control panel PCB,purifier,Alfa Laval S-series,Nordmarine Supply AS,420.00,0,20,1,no
+BW-PU-3007,Control panel PCB,purifier,Alfa Laval S-series,Kowa Marine Parts,395.00,0,22,1,no
+BW-CP-4005,Secondary cargo pump, cargo pump,Framo SD,Nordmarine Supply AS,1150.40,0,25,1,no
+BW-CP-4005,Secondary cargo pump, cargo pump,Framo SD,Kowa Marine Parts,1110.00,0,30,1,no
+BW-ME-1210,Fuel pump drive gear,main engine,MAN B&W 6S50MC-C,Nordmarine Supply AS,525.80,0,38,1,no
+BW-ME-1210,Fuel pump drive gear,main engine,MAN B&W 6S50MC-C,Kowa Marine Parts,500.00,0,42,1,no
+BW-AE-2090,Generator bearing set,auxiliary engine,Wartsila 6L20,Nordmarine Supply AS,845.60,1,28,1,no
+BW-AE-2090,Generator bearing set,auxiliary engine,Wartsila 6L20,Kowa Marine Parts,820.00,0,34,1,no
+BW-PU-3008,Pressure transducer,purifier,Alfa Laval S-series,Nordmarine Supply AS,160.25,5,14,2,no
+BW-PU-3009,Vacuum gauge,purifier,Alfa Laval S-series,Nordmarine Supply AS,85.70,0,10,2,no
+BW-PU-3009,Vacuum gauge,purifier,Alfa Laval S-series,Kowa Marine Parts,80.00,0,12,2,no
+BW-CP-4006,Pump shaft sleeve, cargo pump,Framo SD,Nordmarine Supply AS,310.00,3,20,1,no
+BW-CP-4006,Pump shaft sleeve, cargo pump,Framo SD,Kowa Marine Parts,295.00,0,25,1,no
+BW-ME-1230,Engine room temperature sensor,main engine,MAN B&W 6S60ME-C,Nordmarine Supply AS,58.40,7,9,5,no
+BW-ME-1230,Engine room temperature sensor,main engine,MAN B&W 6S60ME-C,Kowa Marine Parts,55.00,0,12,5,no
+BW-AE-2110,Oil filter element,auxiliary engine,Yanmar 6EY22,Nordmarine Supply AS,42.75,14,6,10,no
+BW-AE-2110,Oil filter element,auxiliary engine,Yanmar 6EY22,Kowa Marine Parts,40.00,0,8,10,no
+BW-CP-4007,Control panel for cargo pump, cargo pump,Framo SD,Nordmarine Supply AS,845.00,1,22,1,no
+BW-CP-4007,Control panel for cargo pump, cargo pump,Framo SD,Kowa Marine Parts,820.00,0,28,1,no
+BW-ME-1245,Turbocharger wastegate actuator,main engine,MAN B&W 6S50MC-C,Nordmarine Supply AS,310.60,0,30,1,no
+BW-ME-1245,Turbocharger wastegate actuator,main engine,MAN B&W 6S50MC-C,Kowa Marine Parts,295.00,0,35,1,no

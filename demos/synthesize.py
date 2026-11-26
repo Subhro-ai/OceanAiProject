@@ -14,6 +14,7 @@ import io
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -33,11 +34,21 @@ SYSTEM = (
 _ASCII = str.maketrans({
     "‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-",
     "•": "-", " ": " ", "…": "...", "€": "EUR ", "≤": "<=", "≥": ">=",
+    "‐": "-", "‑": "-", " ": " ", "−": "-",
+})
+
+
+_EXTRA = str.maketrans({
+    0x2010: "-", 0x2011: "-", 0x2212: "-", 0x2248: "~", 0x2192: "->", 0x2190: "<-", 0x2713: "x",
+    0x2002: " ", 0x2003: " ", 0x2009: " ", 0x202F: " ", 0x2502: "|",
 })
 
 
 def latin1(s: str) -> str:
-    return s.translate(_ASCII).encode("latin-1", "replace").decode("latin-1")
+    s = s.translate(_ASCII).translate(_EXTRA)
+    # anything left outside latin-1: try its compatibility decomposition before giving up
+    s = "".join(c if ord(c) < 256 else unicodedata.normalize("NFKD", c) for c in s)
+    return s.encode("latin-1", "replace").decode("latin-1")
 
 
 def render_pdf(markdown: str, title: str, out: Path):
@@ -71,8 +82,8 @@ def render_pdf(markdown: str, title: str, out: Path):
             pdf.set_x(26)
             pdf.multi_cell(0, 5.4, "- " + text.lstrip()[2:], new_x="LMARGIN", new_y="NEXT")
         elif s.startswith("|"):
-            cells = [c.strip() for c in s.strip("|").split("|")]
-            pdf.multi_cell(0, 5.4, "   |   ".join(cells), new_x="LMARGIN", new_y="NEXT")
+            cells = [c.strip().replace("**", "") for c in s.strip("|").split("|")]
+            pdf.multi_cell(0, 5.4, latin1("   |   ".join(cells)), new_x="LMARGIN", new_y="NEXT")
         else:
             pdf.multi_cell(0, 5.4, text, new_x="LMARGIN", new_y="NEXT")
     pdf.output(str(out))
