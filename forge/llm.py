@@ -2,7 +2,7 @@ import hashlib
 import json
 import threading
 import time
-from collections import defaultdict
+from collections import defaultdict, deque
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TypeVar
@@ -59,19 +59,48 @@ class Usage:
 
 
 class _RateLimiter:
-    def __init__(self, rpm: int):
+    """Per-model pacing for requests/min and tokens/min.
+
+    Token use isn't known until the response comes back, so each call reserves
+    an estimate and settle() swaps it for the real number."""
+
+    def __init__(self, rpm: int, tpm: int):
         self.interval = 60.0 / rpm if rpm else 0.0
+        self.tpm = tpm
         self.next_at = 0.0
+        self.window: deque[list] = deque()  # [timestamp, tokens]
         self.lock = threading.Lock()
 
-    def wait(self):
-        if not self.interval:
-            return
+    def _used(self, now: float) -> int:
+        while self.window and now - self.window[0][0] > 60:
+            self.window.popleft()
+        return sum(t for _, t in self.window)
+
+    def acquire(self, est_tokens: int) -> list | None:
         with self.lock:
-            now = time.monotonic()
-            if now < self.next_at:
-                time.sleep(self.next_at - now)
-            self.next_at = max(now, self.next_at) + self.interval
+            if self.interval:
+                now = time.monotonic()
+                if now < self.next_at:
+                    time.sleep(self.next_at - now)
+                self.next_at = max(time.monotonic(), self.next_at) + self.interval
+            if not self.tpm:
+                return None
+            est = min(est_tokens, self.tpm)
+            while self._used(time.monotonic()) + est > self.tpm and self.window:
+                time.sleep(max(0.2, 60 - (time.monotonic() - self.window[0][0]) + 0.1))
+            slot = [time.monotonic(), est]
+            self.window.append(slot)
+            return slot
+
+    def settle(self, slot: list | None, actual: int):
+        if slot is not None:
+            with self.lock:
+                slot[1] = actual
+
+
+def _estimate_tokens(messages: list[dict], max_tokens: int) -> int:
+    chars = sum(len(str(m.get("content", ""))) for m in messages)
+    return int(chars / 3.5) + min(max_tokens, 1200)
 
 
 class LLM:
@@ -85,7 +114,7 @@ class LLM:
         self.settings = settings or load_settings()
         p = self.settings.provider
         self.client = openai.OpenAI(base_url=p.base_url, api_key=p.api_key, max_retries=0, timeout=120)
-        self.limiter = _RateLimiter(p.rpm)
+        self._limiters: dict[str, _RateLimiter] = {}
         self.usage = Usage()
         self.trace_path = trace_path
         self.budget = max_tokens_budget
@@ -153,14 +182,25 @@ class LLM:
         })
         return out
 
+    def _limiter(self, model: str) -> _RateLimiter:
+        if model not in self._limiters:
+            p = self.settings.provider
+            self._limiters[model] = _RateLimiter(p.rpm, p.tpm)
+        return self._limiters[model]
+
     def _call_with_retries(self, model, messages, temperature, max_tokens, attempts=6):
         delay = 2.0
+        limiter = self._limiter(model)
+        extra = self.settings.provider.extra_for(model)
         for i in range(attempts):
-            self.limiter.wait()
+            slot = limiter.acquire(_estimate_tokens(messages, max_tokens))
             try:
-                return self.client.chat.completions.create(
-                    model=model, messages=messages, temperature=temperature, max_tokens=max_tokens
+                resp = self.client.chat.completions.create(
+                    model=model, messages=messages, temperature=temperature, max_tokens=max_tokens,
+                    **({"extra_body": extra} if extra else {}),
                 )
+                limiter.settle(slot, resp.usage.total_tokens if resp.usage else 0)
+                return resp
             except openai.RateLimitError as e:
                 wait = _retry_after(e) or delay
             except (openai.APIConnectionError, openai.APITimeoutError, openai.InternalServerError):

@@ -16,7 +16,7 @@ class FakeCompletions:
         text = self.replies.pop(0)
         return SimpleNamespace(
             choices=[SimpleNamespace(message=SimpleNamespace(content=text))],
-            usage=SimpleNamespace(prompt_tokens=10, completion_tokens=5),
+            usage=SimpleNamespace(prompt_tokens=10, completion_tokens=5, total_tokens=15),
         )
 
 
@@ -75,3 +75,16 @@ def test_budget(tmp_path):
     llm.chat("agent", [{"role": "user", "content": "1"}])
     with pytest.raises(BudgetExceeded):
         llm.chat("agent", [{"role": "user", "content": "2"}])
+
+
+def test_token_window_tracks_actual_usage():
+    import time
+    from forge.llm import _RateLimiter
+
+    lim = _RateLimiter(rpm=0, tpm=1000)
+    slot = lim.acquire(800)
+    lim.settle(slot, 120)
+    t0 = time.monotonic()
+    lim.acquire(500)  # would block if the 800 estimate were still counted
+    assert time.monotonic() - t0 < 0.5
+    assert lim._used(time.monotonic()) == 620

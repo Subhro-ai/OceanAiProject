@@ -20,8 +20,17 @@ class Provider:
     base_url: str
     api_key_env: str | None
     models: dict[str, str]
-    # requests per minute we allow ourselves; free tiers are strict
+    # requests / tokens per minute we allow ourselves per model; free tiers are strict
     rpm: int = 0
+    tpm: int = 0
+    # extra request params keyed by model-name prefix
+    extra: dict[str, dict] = field(default_factory=dict)
+
+    def extra_for(self, model: str) -> dict:
+        for prefix, params in self.extra.items():
+            if model.startswith(prefix):
+                return params
+        return {}
 
     @property
     def api_key(self) -> str:
@@ -38,14 +47,17 @@ PROVIDERS = {
         name="groq",
         base_url="https://api.groq.com/openai/v1",
         api_key_env="GROQ_API_KEY",
+        # roles are spread over three models because free-tier limits are per model
         models={
-            "interviewer": "llama-3.1-8b-instant",
-            "generator": "llama-3.1-8b-instant",
-            "agent": "llama-3.1-8b-instant",
-            "judge": "qwen/qwen3-32b",
-            "critic": "llama-3.1-8b-instant",
+            "interviewer": "openai/gpt-oss-20b",
+            "generator": "openai/gpt-oss-120b",
+            "agent": "openai/gpt-oss-20b",
+            "judge": "qwen/qwen3.8-27b",
+            "critic": "openai/gpt-oss-120b",
         },
         rpm=28,
+        tpm=7500,
+        extra={"openai/gpt-oss": {"reasoning_effort": "low"}},
     ),
     "ollama": Provider(
         name="ollama",
