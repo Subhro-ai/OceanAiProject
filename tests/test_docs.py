@@ -107,3 +107,18 @@ def test_pdf_text_without_blank_lines():
     assert "2. Eligibility & Probationary Restrictions > 4.1 Standard Ports (no extra fee)" in sections
     scope = next(c for c in chunks if c.section == "1. Scope & Applicability")
     assert "Pvt. Ltd. employed" in scope.text  # wrapped line re-joined
+
+
+def test_short_document_not_dropped():
+    doc = Document("tiny.md", "md", [(1, "1. Annual Leave\n\nStaff accrue 24 days of annual leave per year.")])
+    chunks = chunk_document(doc, ChunkingConfig(size=180, overlap=30))
+    assert len(chunks) == 1 and "24 days" in chunks[0].text
+
+
+def test_no_overlap_only_chunks():
+    body = "\n\n".join(f"Paragraph {i} has a few words in it." for i in range(30))
+    doc = Document("o.md", "md", [(1, body + "\n\n2. Next Section\n\nShort tail.")])
+    chunks = chunk_document(doc, ChunkingConfig(size=60, overlap=20))
+    texts = [c.text for c in chunks]
+    assert len(texts) == len(set(texts))
+    assert chunks[-1].text == "Short tail."

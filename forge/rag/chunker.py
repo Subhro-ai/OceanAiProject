@@ -128,10 +128,12 @@ def chunk_document(doc: Document, cfg: ChunkingConfig) -> list[Chunk]:
     section = top = ""
     buf: list[str] = []
     buf_page = 1
+    fresh = False  # buf holds something beyond the overlap carried from the last chunk
 
     def flush(next_page):
-        nonlocal buf, buf_page
-        if not buf:
+        nonlocal buf, buf_page, fresh
+        if not fresh:
+            buf = []
             return
         text = "\n\n".join(buf).strip()
         if text:
@@ -139,6 +141,7 @@ def chunk_document(doc: Document, cfg: ChunkingConfig) -> list[Chunk]:
         carry = _tail(text, cfg.overlap)
         buf = [carry] if carry else []
         buf_page = next_page
+        fresh = False
 
     for page, text in doc.pages:
         if not buf:
@@ -157,11 +160,11 @@ def chunk_document(doc: Document, cfg: ChunkingConfig) -> list[Chunk]:
                 continue
             pieces = _split_long(par, cfg.size) if _words(par) > cfg.size else [par]
             for piece in pieces:
-                if buf and _words("\n\n".join(buf + [piece])) > cfg.size:
+                if fresh and _words("\n\n".join(buf + [piece])) > cfg.size:
                     flush(page)
                 buf.append(piece)
-    if buf and _words("\n\n".join(buf)) > _words(_tail("\n\n".join(buf), cfg.overlap)):
-        flush(buf_page)
+                fresh = True
+    flush(buf_page)
     return chunks
 
 
