@@ -62,6 +62,7 @@ def intake(
     """Interview the requester and write requirements.json / requirements.md."""
     import json
 
+    from forge.agent.spec import portable_path
     from forge.docs import load_folder
     from forge.intake.groundability import apply_groundability
     from forge.intake.interviewer import auto_answer, interview
@@ -98,10 +99,40 @@ def intake(
         console.print(f"[red]{len(req.gaps)} requested topic(s) are not covered by the documents "
                       f"and will be refused, not guessed.[/red]")
 
+    (out / "run.json").write_text(json.dumps({"docs_dir": portable_path(docs_dir)}, indent=2), encoding="utf-8")
     (out / "requirements.json").write_text(req.model_dump_json(indent=2), encoding="utf-8")
     (out / "requirements.md").write_text(req.to_markdown(), encoding="utf-8")
     console.print(Markdown(req.to_markdown()))
     console.print(f"\n[green]wrote[/green] {out / 'requirements.md'}  ({llm.usage.tokens} tokens)")
+
+
+@app.command()
+def generate(run: Path = typer.Argument(..., help="run directory produced by `forge intake`")):
+    """Generate the agent definition from requirements + documents."""
+    import json
+
+    from forge.agent.generator import generate_agent
+    from forge.agent.spec import AgentSpec
+    from forge.docs import load_folder
+    from forge.intake.requirements import Requirements
+    from forge.llm import LLM
+
+    req = Requirements.model_validate_json((run / "requirements.json").read_text(encoding="utf-8"))
+    meta = json.loads((run / "run.json").read_text(encoding="utf-8"))
+    docs_dir = AgentSpec.model_construct(docs_dir=meta["docs_dir"]).docs_path()
+    documents, _ = load_folder(docs_dir)
+
+    llm = LLM(trace_path=run / "trace.jsonl")
+    spec = generate_agent(llm, req, documents, docs_dir)
+    spec.save(run / "agent.json")
+
+    for t in spec.tool_decisions:
+        mark = "[green]attached[/green]" if t.attached else "[dim]skipped[/dim] "
+        console.print(f"{mark}  {t.name:<13} [dim]{t.reason}[/dim]")
+    for w in spec.config_rationale:
+        console.print(f"[cyan]config[/cyan]    {w}")
+    console.print(f"\n{spec.system_prompt}\n")
+    console.print(f"[green]wrote[/green] {run / 'agent.json'}")
 
 
 @app.callback()
