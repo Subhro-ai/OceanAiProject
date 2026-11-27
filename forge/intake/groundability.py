@@ -17,6 +17,7 @@ from forge.intake.requirements import Requirements, Topic
 from forge.llm import LLM
 from forge.prompts import render
 from forge.rag.index import Index, RetrievalConfig
+from forge.textmatch import quote_in
 
 # bge-small cosine similarity; unrelated text sits around 0.4-0.5, real matches 0.6+
 SIM_FLOOR = 0.52
@@ -38,30 +39,6 @@ class TopicCheck(BaseModel):
     quote_found: bool
     evidence: list[str]
     reasons: list[str]
-
-
-def _norm(s: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
-
-
-def _fragment_in(words: list[str], blob: str) -> bool:
-    # tolerate small edits (models drop a word or fix punctuation): 85% of the words, contiguous
-    for size in range(len(words), max(2, int(len(words) * 0.85)) - 1, -1):
-        for i in range(0, len(words) - size + 1):
-            if " ".join(words[i : i + size]) in blob:
-                return True
-    return False
-
-
-def quote_in(quote: str, passages: list[str]) -> bool:
-    blob = " ".join(_norm(p) for p in passages)
-    # models stitch quotes together with ellipses; check each piece on its own
-    frags = [_norm(f).split() for f in re.split(r"\.\.\.|…", quote)]
-    frags = [f for f in frags if len(f) >= 3]
-    if not frags:
-        return False
-    found = [f for f in frags if _fragment_in(f, blob)]
-    return bool(found) and max(len(f) for f in found) >= 4 and len(found) >= 0.7 * len(frags)
 
 
 def check_topic(llm: LLM, index: Index, topic: Topic, k: int = 6) -> TopicCheck:

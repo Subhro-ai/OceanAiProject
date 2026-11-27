@@ -135,6 +135,44 @@ def generate(run: Path = typer.Argument(..., help="run directory produced by `fo
     console.print(f"[green]wrote[/green] {run / 'agent.json'}")
 
 
+@app.command()
+def chat(
+    agent_file: Path = typer.Argument(..., help="agent.json produced by the factory"),
+    ask: str = typer.Option(None, "--ask", "-q", help="ask a single question and exit"),
+):
+    """Chat with any generated agent definition."""
+    from forge.llm import LLM
+    from forge.runtime import Agent
+
+    if agent_file.is_dir():
+        agent_file = agent_file / "agent.json"
+    llm = LLM()
+    with console.status("loading documents"):
+        agent = Agent.from_file(agent_file, llm)
+    console.print(f"[bold]{agent.spec.name}[/bold] [dim]({len(agent.docs)} documents, tools: "
+                  f"{', '.join(agent.spec.tools) or 'none'})[/dim]")
+
+    history: list[tuple[str, str]] = []
+    while True:
+        q = ask or Prompt.ask("\n[bold cyan]you[/bold cyan]")
+        if q.strip().lower() in ("exit", "quit", ":q"):
+            break
+        a = agent.answer(q, history)
+        style = "yellow" if a.refused else "white"
+        console.print(f"[bold]{agent.spec.name}[/bold] [{style}]{a.answer}[/{style}]")
+        for t in a.tool_calls:
+            console.print(f"  [magenta]tool[/magenta] {t.name}({t.args}) -> {t.result[:120]}")
+        for c in a.citations:
+            mark = "[green]verified[/green]" if c.verified else "[red]unverified[/red]" if c.quote else "[dim]no quote[/dim]"
+            console.print(f"  [dim]source[/dim] {c.doc} {mark} [dim]{c.quote[:90]}[/dim]")
+        for e in a.contract_errors:
+            console.print(f"  [red]contract[/red] {e}")
+        console.print(f"  [dim]{a.confidence} confidence, {a.seconds}s[/dim]")
+        history.append((q, a.answer))
+        if ask:
+            break
+
+
 @app.callback()
 def main():
     pass

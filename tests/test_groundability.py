@@ -1,4 +1,5 @@
-from forge.intake.groundability import apply_groundability, quote_in
+from forge.intake.groundability import apply_groundability
+from forge.textmatch import quote_in
 from forge.intake.requirements import Requirements, Topic
 from forge.rag.index import Index
 from tests.fakes import ScriptedLLM
@@ -55,3 +56,12 @@ def test_overconfident_verdicts_are_downgraded():
     assert [t.name for t in r.must_answer] == ["Annual leave", "Sick leave"]
     assert [t.name for t in r.gaps] == ["Salary bands"]
     assert "Salary bands" in [t.name for t in r.must_refuse]
+
+
+ROWS = ["part_no: P-1; name: Pump; supplier: Kowa; price: 10\npart_no: P-2; name: Seal; supplier: Nord; price: 99"]
+
+
+def test_row_quote_with_columns_dropped():
+    assert quote_in("part_no: P-1; supplier: Kowa; price: 10", ROWS)
+    # fields mixed from two different rows must not verify
+    assert not quote_in("part_no: P-1; supplier: Nord; price: 99", ROWS)
