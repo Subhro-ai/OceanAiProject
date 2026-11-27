@@ -60,8 +60,13 @@ def intake(
     auto: bool = typer.Option(False, help="don't ask questions, assume the defaults"),
 ):
     """Interview the requester and write requirements.json / requirements.md."""
+    import json
+
     from forge.docs import load_folder
+    from forge.intake.groundability import apply_groundability
     from forge.intake.interviewer import auto_answer, interview
+    from forge.rag.chunker import ChunkingConfig, chunk_all
+    from forge.rag.index import Index
     from forge.intake.profile import profile_documents
     from forge.llm import LLM
 
@@ -79,6 +84,19 @@ def intake(
     with console.status("reading documents"):
         profiles = profile_documents(documents, llm)
     req = interview(llm, brief_text, profiles, ask=auto_answer if auto else cli_ask)
+
+    with console.status("checking the documents can support each topic"):
+        index = Index(chunk_all(documents, ChunkingConfig()))
+        checks = apply_groundability(llm, index, req)
+    (out / "groundability.json").write_text(
+        json.dumps([c.model_dump() for c in checks], indent=2), encoding="utf-8"
+    )
+    for c in checks:
+        colour = {"supported": "green", "partial": "yellow", "unsupported": "red"}[c.final]
+        console.print(f"[{colour}]{c.final:>11}[/{colour}]  {c.topic}  [dim]{'; '.join(c.reasons)}[/dim]")
+    if req.gaps:
+        console.print(f"[red]{len(req.gaps)} requested topic(s) are not covered by the documents "
+                      f"and will be refused, not guessed.[/red]")
 
     (out / "requirements.json").write_text(req.model_dump_json(indent=2), encoding="utf-8")
     (out / "requirements.md").write_text(req.to_markdown(), encoding="utf-8")
