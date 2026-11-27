@@ -30,15 +30,61 @@ class Chunk:
         return asdict(self)
 
 
-_HEADING = re.compile(
-    r"^(#{1,6}\s+.+|(\d+(\.\d+)*\.?|[A-Z]\.|Section \d+[:.]?)\s+[A-Z][^.!?]{2,80}|[A-Z][A-Z0-9 &/,()\-]{3,60})$"
-)
+_MD_HEADING = re.compile(r"^#{1,6}\s+\S")
+_TOP_HEADING = re.compile(r"^(\d+\.?|Section \d+[:.]?|[A-Z]\.)\s+[A-Z][^.!?|]{2,70}$")
+# "4.1 Standard Ports" is a heading, "2.1 Probation - All new staff serve 3 months." is a clause
+_SUB_HEADING = re.compile(r"^\d+\.\d+(\.\d+)*\.?\s+[A-Z][^.!?|\-]{2,50}$")
+_CAPS_HEADING = re.compile(r"^[A-Z][A-Z0-9 &/,()\-]{3,60}$")
+_NEW_ITEM = re.compile(r"^([-*•]\s|\d+(\.\d+)+\.?\s|\(?[a-z]\)\s)")
 _SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(\"'])")
 
 
-def _is_heading(p: str) -> bool:
+def _heading_level(p: str) -> int:
+    """0 = not a heading, 1 = top level, 2 = subsection."""
     p = p.strip()
-    return len(p) < 90 and "\n" not in p and bool(_HEADING.match(p))
+    if len(p) >= 90 or "\n" in p or "|" in p:
+        return 0
+    if _MD_HEADING.match(p):
+        return 1 if p.startswith("# ") or p.startswith("## ") else 2
+    if _TOP_HEADING.match(p) or _CAPS_HEADING.match(p):
+        return 1
+    if _SUB_HEADING.match(p):
+        return 2
+    return 0
+
+
+def _is_heading(p: str) -> bool:
+    return _heading_level(p) > 0
+
+
+def _paragraphs(text: str) -> list[str]:
+    """Split into paragraphs. PDF extraction usually loses blank lines, so wrapped
+    lines are re-joined: a paragraph ends at a heading, a list/clause marker, a
+    table row, or a short line that finishes a sentence."""
+    out = []
+    for block in re.split(r"\n\s*\n", text):
+        lines = [ln.strip() for ln in block.split("\n") if ln.strip()]
+        if not lines:
+            continue
+        width = max(len(ln) for ln in lines)
+        cur: list[str] = []
+        for ln in lines:
+            if _is_heading(ln) or "|" in ln:
+                if cur:
+                    out.append(" ".join(cur))
+                    cur = []
+                out.append(ln)
+                continue
+            if cur and _NEW_ITEM.match(ln):
+                out.append(" ".join(cur))
+                cur = []
+            cur.append(ln)
+            if len(lines) > 1 and re.search(r"[.!?:)]$", ln) and len(ln) < 0.8 * width:
+                out.append(" ".join(cur))
+                cur = []
+        if cur:
+            out.append(" ".join(cur))
+    return out
 
 
 def _words(s: str) -> int:
@@ -79,7 +125,7 @@ def chunk_document(doc: Document, cfg: ChunkingConfig) -> list[Chunk]:
         return _chunk_table(doc, cfg)
 
     chunks: list[Chunk] = []
-    section = ""
+    section = top = ""
     buf: list[str] = []
     buf_page = 1
 
@@ -97,14 +143,16 @@ def chunk_document(doc: Document, cfg: ChunkingConfig) -> list[Chunk]:
     for page, text in doc.pages:
         if not buf:
             buf_page = page
-        for par in re.split(r"\n\s*\n", text):
-            par = par.strip()
-            if not par:
-                continue
-            if _is_heading(par) and cfg.keep_headings:
+        for par in _paragraphs(text):
+            level = _heading_level(par) if cfg.keep_headings else 0
+            if level:
                 flush(page)
                 buf = []  # don't carry overlap across a section boundary
-                section = par.lstrip("#").strip()
+                name = par.lstrip("#").strip()
+                if level == 1:
+                    section = top = name
+                else:
+                    section = f"{top} > {name}" if top else name
                 buf_page = page
                 continue
             pieces = _split_long(par, cfg.size) if _words(par) > cfg.size else [par]

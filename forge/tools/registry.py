@@ -173,8 +173,9 @@ def run_tool(name: str, ctx: ToolContext, args: dict) -> str:
 
 
 def signal_hits(tool: Tool, text: str) -> list[str]:
+    # whole words plus a short suffix ("prices", "calculated", "prorata") but not "sum" inside "summary"
     t = text.lower()
-    return [s for s in tool.signals if s in t]
+    return [s for s in tool.signals if re.search(r"\b" + re.escape(s) + r"\w{0,3}\b", t)]
 
 
 @dataclass

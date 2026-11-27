@@ -87,3 +87,12 @@ def test_spares_agent_gets_table_and_calculator():
     d = gate({"csv_lookup": "parts catalogue"}, table_ctx(), SPARES_REQ)
     # calculator added by the gate from strong signals even though the LLM missed it
     assert attached(d) == {"csv_lookup", "calculator"}
+
+
+def test_signals_match_words_not_substrings():
+    from forge.tools.registry import REGISTRY, signal_hits
+
+    calc = REGISTRY["calculator"]
+    assert signal_hits(calc, "give a one-sentence summary") == []
+    assert "total" in signal_hits(calc, "work out order totals")
+    assert "calculate" in signal_hits(calc, "it calculates the price")

@@ -82,3 +82,28 @@ def test_table_chunks_have_header(tmp_path):
     chunks = chunk_document(csv_doc, ChunkingConfig(size=40, overlap=0))
     assert "part_no" in chunks[0].section
     assert "Fuel injector" in chunks[0].text
+
+
+PDF_LIKE = """Shore Staff Leave Policy (HR-POL-004, rev. 3)
+1. Scope & Applicability
+1.1 This policy applies to all shore-based employees of Halcyon Maritime Services Pvt.
+Ltd. employed at the Mumbai head-office, Singapore office, or Rotterdam office.
+1.2 The policy is reviewed annually on 30 June.
+2. Eligibility & Probationary Restrictions
+2.1 Probation Period - All newly hired shore staff serve a 3-month probation.
+4.1 Standard Ports (no extra fee)
+Region | Ports
+Europe | Rotterdam (NL), Hamburg (DE)"""
+
+
+def test_pdf_text_without_blank_lines():
+    doc = Document("leave.pdf", "pdf", [(1, PDF_LIKE)])
+    chunks = chunk_document(doc, ChunkingConfig(size=60, overlap=0))
+    sections = [c.section for c in chunks]
+    assert "1. Scope & Applicability" in sections
+    assert "2. Eligibility & Probationary Restrictions" in sections
+    # numbered clause with body text is not a heading, a short numbered title is
+    assert not any(s.endswith("Probation Period - All newly hired shore staff serve a 3-month probation.") for s in sections)
+    assert "2. Eligibility & Probationary Restrictions > 4.1 Standard Ports (no extra fee)" in sections
+    scope = next(c for c in chunks if c.section == "1. Scope & Applicability")
+    assert "Pvt. Ltd. employed" in scope.text  # wrapped line re-joined
