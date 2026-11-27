@@ -136,6 +136,36 @@ def generate(run: Path = typer.Argument(..., help="run directory produced by `fo
 
 
 @app.command()
+def evals(
+    run: Path = typer.Argument(..., help="run directory with requirements.json and agent.json"),
+    seed: int = typer.Option(7),
+):
+    """Generate the eval set from the documents."""
+    from forge.agent.spec import AgentSpec
+    from forge.docs import load_folder
+    from forge.evals.generator import build_evals
+    from forge.intake.requirements import Requirements
+    from forge.llm import LLM
+
+    req = Requirements.model_validate_json((run / "requirements.json").read_text(encoding="utf-8"))
+    spec = AgentSpec.load(run / "agent.json")
+    documents, _ = load_folder(spec.docs_path())
+    llm = LLM(trace_path=run / "trace.jsonl")
+    es = build_evals(llm, req, documents, spec.tools, seed=seed)
+    (run / "evals.json").write_text(es.model_dump_json(indent=2), encoding="utf-8")
+
+    t = Table(title=f"{len(es.cases)} eval cases")
+    for col in ("id", "split", "expect", "question", "key facts"):
+        t.add_column(col, overflow="fold")
+    for c in es.cases:
+        t.add_row(c.id, c.split, c.expect, c.question, "; ".join(c.key_facts))
+    console.print(t)
+    console.print(es.summary())
+    for r in es.rejected:
+        console.print(f"[dim]rejected[/dim] [{r.kind}] {r.question[:80]}  [yellow]{r.reason}[/yellow]")
+
+
+@app.command()
 def chat(
     agent_file: Path = typer.Argument(..., help="agent.json produced by the factory"),
     ask: str = typer.Option(None, "--ask", "-q", help="ask a single question and exit"),

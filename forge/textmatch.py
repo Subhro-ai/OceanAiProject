@@ -3,8 +3,36 @@
 import re
 
 
+_THOUSANDS = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
+_NUM = re.compile(r"\d+(?:\.\d+)?")
+_STOP = set("the a an of to in on for and or is are per with by at from be as any all its it this that".split())
+
+
 def norm(s: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+    return re.sub(r"[^a-z0-9]+", " ", _THOUSANDS.sub("", s.lower())).strip()
+
+
+def numbers(s: str) -> list[float]:
+    return [float(x) for x in _NUM.findall(_THOUSANDS.sub("", s))]
+
+
+def fact_in(fact: str, text: str) -> bool:
+    """Does `text` state `fact`? Numbers must match exactly (1,245.60 == 1245.6);
+    words only need to mostly be there, since answers rephrase."""
+    f, t = norm(fact), norm(text)
+    if not f:
+        return False
+    if f in t:
+        return True
+    fn, tn = numbers(fact), numbers(text)
+    if fn and not all(any(abs(a - b) < 1e-6 for b in tn) for a in fn):
+        return False
+    words = [w for w in f.split() if not w.isdigit() and len(w) > 2 and w not in _STOP]
+    if not words:
+        return bool(fn)
+    tw = set(t.split())
+    hit = sum(w in tw or w.rstrip("s") in tw or w + "s" in tw for w in words)
+    return hit / len(words) >= 0.6
 
 
 def _fragment_in(words: list[str], blob: str) -> bool:
