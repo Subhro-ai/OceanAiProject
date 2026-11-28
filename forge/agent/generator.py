@@ -102,7 +102,17 @@ def _mentions(text: str, name: str) -> bool:
     return name.lower() in t or (words and sum(w in t for w in words) >= max(1, len(words) - 1))
 
 
-def write_sections(llm: LLM, req: Requirements, docs: list[Document], temperature: float = 0.0, tag: str = "generate:prompt") -> dict[str, str]:
+STRATEGIES = {
+    "balanced": "balanced between answering helpfully and declining safely.",
+    "strict": "precision first. Answer only when the passages state the answer plainly; when in doubt, say the documents "
+              "do not cover it. Keep answers very short.",
+    "helpful": "coverage first. When passages answer part of a question, give that part and say clearly what the "
+               "documents do not cover; decline only the listed topics. Walk through multi-step answers.",
+}
+
+
+def write_sections(llm: LLM, req: Requirements, docs: list[Document], temperature: float = 0.0,
+                   tag: str = "generate:prompt", strategy: str = "balanced") -> dict[str, str]:
     partial = [t.name for t in req.must_answer if t.support == "partial"]
     s = llm.json("generator", [{"role": "user", "content": render(
         "agent_prompt", name=req.agent_name, purpose=req.purpose, audience=req.audience, tone=req.tone,
@@ -112,6 +122,7 @@ def write_sections(llm: LLM, req: Requirements, docs: list[Document], temperatur
         gaps="; ".join(t.name for t in req.gaps) or "none",
         partial="; ".join(partial) or "none",
         documents=", ".join(d.doc_id for d in docs),
+        strategy=STRATEGIES.get(strategy, strategy),
     )}], schema=_Sections, temperature=temperature, tag=tag, max_tokens=2500)
     sections = s.model_dump()
 

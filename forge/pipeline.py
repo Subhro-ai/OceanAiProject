@@ -21,8 +21,10 @@ from forge.intake.profile import profile_documents
 from forge.intake.requirements import Requirements
 from forge.llm import LLM
 from forge.optimize.loop import Budget, optimize
+from forge.optimize.tournament import run_tournament
 from forge.rag.chunker import ChunkingConfig, chunk_all
 from forge.rag.index import Index
+from forge.report import write_report
 from forge.runtime.agent import Agent
 
 Emit = Callable[[str, dict], None]
@@ -47,6 +49,7 @@ def build(
     approve: ApproveFn | None = None,
     budget: Budget | None = None,
     seed: int = 7,
+    tournament: int = 0,
     emit: Emit = lambda kind, data: None,
 ) -> dict:
     t_start = time.monotonic()
@@ -91,7 +94,15 @@ def build(
     stage("evals", "done", **es.summary())
 
     judge = Judge(llm)
-    loop = optimize(llm, judge, lambda s: Agent(s, llm, docs=documents), spec, req,
+    make_agent = lambda s: Agent(s, llm, docs=documents)  # noqa: E731
+    if tournament > 1:
+        stage("tournament")
+        spec, tour = run_tournament(llm, judge, make_agent, spec, req, documents, es.split("dev"), n_candidates=tournament)
+        _write(out / "tournament.json", tour)
+        spec.save(out / "agents" / "agent.v1.json")
+        stage("tournament", "done", winner=tour.winner, entries=[e.model_dump() for e in tour.entries])
+
+    loop = optimize(llm, judge, make_agent, spec, req,
                     es.split("dev"), es.split("holdout"), budget=budget, emit=emit)
 
     best = loop.best_spec
@@ -127,6 +138,7 @@ def build(
         "minutes": round((time.monotonic() - t_start) / 60, 1),
     }
     _write(out / "scorecard.json", summary)
+    write_report(out)
     stage("done", "done", baseline=base_sc.line(), final=final_sc.line(), stop_reason=loop.stop_reason)
     return {"loop": loop, "requirements": req, "evals": es, "audit": audit, "scorecards": (base_sc, final_sc),
             "summary": summary, "llm": llm, "checks": checks, "docs": documents}

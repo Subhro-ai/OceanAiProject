@@ -20,5 +20,7 @@ Write these sections of the system prompt:
 - refusal: when to decline, naming the topics to decline and the uncovered topics, and that declining is done with a short polite sentence that points to who could help (e.g. HR, a manager) without making anything up.
 - style: tone, length and format for this audience.
 
+Emphasis for this version of the prompt: $strategy
+
 Reply with JSON only:
 {"role": "...", "scope": "...", "grounding": "...", "refusal": "...", "style": "..."}

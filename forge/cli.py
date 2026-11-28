@@ -115,6 +115,7 @@ def build(
     auto: bool = typer.Option(False, help="unattended: accept default answers to the interview"),
     max_tokens: int = typer.Option(None, help="token budget for the whole run"),
     max_minutes: float = typer.Option(None, help="time budget for the whole run"),
+    tournament: int = typer.Option(0, help="number of candidate prompts to compete (2-3), 0 to skip"),
     seed: int = typer.Option(7),
 ):
     """Run the whole factory: interview, generate, test, fix, report."""
@@ -141,10 +142,20 @@ def build(
             console.print(f"[bold]iteration {data['n']}[/bold] dev {d['passed']}/{d['n']}  {data['note']}")
 
     res = run_build(brief_text, docs_dir, out, ask=auto_answer if auto else cli_ask,
-                    budget=Budget(max_tokens=max_tokens, max_minutes=max_minutes), seed=seed, emit=emit)
+                    budget=Budget(max_tokens=max_tokens, max_minutes=max_minutes), seed=seed,
+                    tournament=tournament, emit=emit)
     base, final = res["scorecards"]
     console.print(f"\n[bold]{base.line()}[/bold]\n[bold]{final.line()}[/bold]\nstopped: {res['summary']['stop_reason']}")
     console.print(f"[green]artifacts in[/green] {out}")
+
+
+@app.command()
+def report(run: Path = typer.Argument(..., help="finished run directory")):
+    """(Re)render report.md from a run's artifacts."""
+    from forge.report import write_report
+
+    p = write_report(run)
+    console.print(Markdown(p.read_text(encoding="utf-8")))
 
 
 @app.command()

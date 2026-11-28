@@ -132,3 +132,16 @@ def test_loop_reverts_regressions_and_stops_when_flat():
     assert "reverted" in res.iterations[1].note
     assert res.stop_reason.startswith("stopped early")
     assert len(res.iterations) == 3  # baseline + 2 flat iterations, then patience runs out
+
+
+def test_tournament_picks_best_and_shares_config():
+    from forge.optimize.tournament import run_tournament, stratified_sample
+
+    sections = {"role": "r", "scope": "s", "grounding": "g", "refusal": "Decline legal advice and salary bands.", "style": "st"}
+    llm = ScriptedLLM({"generate:prompt:": lambda m: {**sections, "style": "strict" if "precision first" in m[-1]["content"] else "helpful"}})
+    judge = FakeJudge(lambda c, s: s.prompt_sections["style"] == "helpful" or c.id == "dev-0")
+    winner, res = run_tournament(llm, judge, FakeAgent, spec(), req(), [], cases(6), n_candidates=3, sample_size=4)
+    assert res.winner == "helpful"
+    assert [e.passed for e in res.entries] == [1, 1, 4]
+    assert winner.retrieval == spec().retrieval and winner.prompt_sections["output"] == "JSON."
+    assert len(stratified_sample(cases(6), 4)) == 4
