@@ -107,6 +107,47 @@ def intake(
 
 
 @app.command()
+def build(
+    source: Path = typer.Argument(None, help="folder containing brief.md and docs/"),
+    brief: Path = typer.Option(None, help="brief file (or the brief text itself)"),
+    docs: Path = typer.Option(None, help="document folder"),
+    out: Path = typer.Option(None, help="run directory"),
+    auto: bool = typer.Option(False, help="unattended: accept default answers to the interview"),
+    max_tokens: int = typer.Option(None, help="token budget for the whole run"),
+    max_minutes: float = typer.Option(None, help="time budget for the whole run"),
+    seed: int = typer.Option(7),
+):
+    """Run the whole factory: interview, generate, test, fix, report."""
+    from forge.intake.interviewer import auto_answer
+    from forge.optimize.loop import Budget
+    from forge.pipeline import build as run_build
+
+    brief_text, docs_dir = resolve_inputs(source, brief, docs)
+    out = out or default_out(source, docs_dir)
+
+    def emit(kind, data):
+        if kind == "stage":
+            extra = data.get("final") or data.get("error") or ""
+            console.print(f"[cyan]{data['name']:<14}[/cyan] {data['status']} [dim]{extra}[/dim]")
+        elif kind == "case":
+            mark = "[green].[/green]" if data["passed"] else "[red]x[/red]"
+            console.print(f"  {mark} {data['label']:<18} {data['case_id']:<7} {data['question'][:60]}  "
+                          f"[dim]{'; '.join(data['reasons'])[:70]}[/dim]")
+        elif kind == "changes":
+            for c in data["changes"]:
+                console.print(f"  [magenta]fix[/magenta] {c['category']} -> {c['target']}: {c['rationale'][:90]}")
+        elif kind == "iteration":
+            d = data["dev"]
+            console.print(f"[bold]iteration {data['n']}[/bold] dev {d['passed']}/{d['n']}  {data['note']}")
+
+    res = run_build(brief_text, docs_dir, out, ask=auto_answer if auto else cli_ask,
+                    budget=Budget(max_tokens=max_tokens, max_minutes=max_minutes), seed=seed, emit=emit)
+    base, final = res["scorecards"]
+    console.print(f"\n[bold]{base.line()}[/bold]\n[bold]{final.line()}[/bold]\nstopped: {res['summary']['stop_reason']}")
+    console.print(f"[green]artifacts in[/green] {out}")
+
+
+@app.command()
 def generate(run: Path = typer.Argument(..., help="run directory produced by `forge intake`")):
     """Generate the agent definition from requirements + documents."""
     import json
