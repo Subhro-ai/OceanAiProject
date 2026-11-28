@@ -165,6 +165,39 @@ def evals(
         console.print(f"[dim]rejected[/dim] [{r.kind}] {r.question[:80]}  [yellow]{r.reason}[/yellow]")
 
 
+@app.command("eval")
+def eval_cmd(
+    run: Path = typer.Argument(..., help="run directory with agent.json and evals.json"),
+    agent_file: Path = typer.Option(None, "--agent", help="evaluate a different agent definition on this run's evals"),
+    split: str = typer.Option("all", help="all | dev | holdout"),
+    no_llm_judge: bool = typer.Option(False, help="deterministic checks only"),
+):
+    """Run the eval set against an agent and print the scorecard."""
+    from forge.evals.generator import EvalSet
+    from forge.evals.judge import Judge, run_cases
+    from forge.evals.scorecard import scorecard
+    from forge.llm import LLM
+    from forge.runtime import Agent
+
+    es = EvalSet.model_validate_json((run / "evals.json").read_text(encoding="utf-8"))
+    cases = es.cases if split == "all" else es.split(split)
+    llm = LLM(trace_path=run / "trace.jsonl")
+    agent = Agent.from_file(agent_file or run / "agent.json", llm)
+    judge = Judge(llm, use_llm=not no_llm_judge)
+
+    def show(r):
+        mark = "[green]pass[/green]" if r.passed else "[red]FAIL[/red]"
+        console.print(f"{mark} {r.case_id:<7} {r.question[:70]}  [dim]{'; '.join(r.reasons)}[/dim]")
+
+    results = run_cases(agent, judge, cases, on_result=show)
+    sc = scorecard(results, label=(agent_file or run / "agent.json").stem, usage=llm.usage.snapshot())
+    import json as _json
+
+    (run / "eval_results.json").write_text(_json.dumps([r.model_dump() for r in results], indent=2), encoding="utf-8")
+    console.print(f"\n[bold]{sc.line()}[/bold]")
+    console.print(sc.metrics)
+
+
 @app.command()
 def chat(
     agent_file: Path = typer.Argument(..., help="agent.json produced by the factory"),
