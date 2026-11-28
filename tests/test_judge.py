@@ -87,3 +87,28 @@ def test_pairwise_inconsistent_vote_is_a_tie():
     votes2 = iter([{"better": 1}, {"better": 2}])  # prefers A in both orders
     j2 = Judge(ScriptedLLM({"judge:pairwise": lambda m: next(votes2)}))
     assert j2.pairwise("q", "answer A", "answer B", []) == "a"
+
+
+def test_audit_perturbations():
+    from forge.evals.audit import drop_fact_sentences, swap_units, wrong_numbers
+
+    assert wrong_numbers("You get 24 days, max 5 carried.", ["24 days", "5 days"]) == "You get 48 days, max 10 carried."
+    assert swap_units("You get 24 days off.") == "You get 24 weeks off."
+    assert swap_units("Total USD 1,245.60") == "Total EUR 1,245.60"
+    assert drop_fact_sentences("You get 24 days. Ask HR.", ["24 days"]) == "Ask HR."
+    assert wrong_numbers("No numbers here.", ["24 days"]) is None
+
+
+def test_unit_swap_span_overruled():
+    from forge.evals.judge import unit_mismatch
+
+    assert unit_mismatch("24 days", "24 weeks")
+    assert unit_mismatch("USD 420.50", "EUR 420.50")
+    assert not unit_mismatch("24 days", "twenty four days, i.e. 24 days")
+    assert not unit_mismatch("Regional HR Director", "the regional hr director")
+
+    reply = {"facts": [{"fact": "24 days", "stated": True, "span": "24 weeks"},
+                       {"fact": "5 days", "stated": True, "span": "5 days"}]}
+    r = judge_with(reply).score(case(), answer("You get 24 weeks, and 5 days carry over."), fake_agent())
+    assert [f.counted for f in r.facts] == [False, True]
+    assert "different unit" in r.facts[0].note

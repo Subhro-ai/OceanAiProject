@@ -199,6 +199,37 @@ def eval_cmd(
 
 
 @app.command()
+def audit(run: Path = typer.Argument(..., help="run directory after `forge eval`")):
+    """Feed the judge answers that were broken on purpose and report what it catches."""
+    from forge.evals.audit import run_audit
+    from forge.evals.generator import EvalSet
+    from forge.evals.judge import CaseResult, Judge
+    from forge.llm import LLM
+    from forge.runtime import Agent
+
+    es = EvalSet.model_validate_json((run / "evals.json").read_text(encoding="utf-8"))
+    import json as _json
+
+    results = [CaseResult.model_validate(x) for x in _json.loads((run / "eval_results.json").read_text(encoding="utf-8"))]
+    llm = LLM(trace_path=run / "trace.jsonl")
+    agent = Agent.from_file(run / "agent.json", llm)
+    rep = run_audit(agent, Judge(llm), es.cases, results)
+    (run / "judge_audit.json").write_text(rep.model_dump_json(indent=2), encoding="utf-8")
+
+    t = Table(title="judge audit")
+    for col in ("perturbation", "expected", "caught"):
+        t.add_column(col)
+    for k, v in rep.detection.items():
+        exp = "pass" if k == "padded_right" else "fail"
+        t.add_row(k, exp, f"{v['caught']}/{v['n']}")
+    console.print(t)
+    console.print(f"pairwise (position-swapped): {rep.pairwise}")
+    for p in rep.probes:
+        if not p.caught:
+            console.print(f"[red]missed[/red] {p.perturbation} on {p.case_id}: got {p.got} [dim]{p.detail}[/dim]")
+
+
+@app.command()
 def chat(
     agent_file: Path = typer.Argument(..., help="agent.json produced by the factory"),
     ask: str = typer.Option(None, "--ask", "-q", help="ask a single question and exit"),

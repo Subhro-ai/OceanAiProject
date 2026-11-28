@@ -36,6 +36,24 @@ _REFUSAL_PATTERNS = re.compile(
 )
 
 
+_UNIT_GROUPS = [
+    {"day", "week", "month", "year", "hour", "minute"},
+    {"usd", "eur", "inr", "sgd", "gbp", "jpy", "krw", "nok"},
+    {"km", "mile", "kg", "tonne", "litre", "liter"},
+]
+
+
+def unit_mismatch(fact: str, span: str) -> bool:
+    """'24 days' is not stated by '24 weeks'. Only checked when the fact names a unit."""
+    f = {w.rstrip("s") for w in norm(fact).split()}
+    s = {w.rstrip("s") for w in norm(span).split()}
+    for g in _UNIT_GROUPS:
+        fu, su = f & g, s & g
+        if fu and not (fu & su):
+            return True
+    return False
+
+
 class FactCheck(BaseModel):
     fact: str
     deterministic: bool
@@ -164,11 +182,14 @@ class Judge:
             if not det and j and j.stated:
                 span_ok = bool(j.span) and (quote_in(j.span, [ans.answer]) or norm(j.span) in norm(ans.answer))
                 nums_ok = all(n in numbers(j.span) for n in numbers(f))
-                if span_ok and nums_ok:
+                units_ok = not unit_mismatch(f, j.span)
+                if span_ok and nums_ok and units_ok:
                     fc.counted = True
                     fc.note = "credited by judge with a verified span"
                 else:
-                    fc.note = "judge said stated, but its span " + ("is not in the answer" if not span_ok else "has different numbers")
+                    fc.note = "judge said stated, but its span " + (
+                        "is not in the answer" if not span_ok else "has different numbers" if not nums_ok
+                        else "uses a different unit")
                     r.judge_overruled.append(f"fact '{f}': {fc.note}")
             r.facts.append(fc)
         if r.facts:

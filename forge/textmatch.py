@@ -30,6 +30,14 @@ def fact_in(fact: str, text: str) -> bool:
     words = [w for w in f.split() if not w.isdigit() and len(w) > 2 and w not in _STOP]
     if not words:
         return bool(fn)
+    if fn:
+        # the fact's words must sit next to its number: "24 weeks ... 5 days" doesn't state "24 days"
+        toks = re.findall(r"\d+(?:\.\d+)?|[a-z]+", _THOUSANDS.sub("", text.lower()))
+        near: list[str] = []
+        for i, tok in enumerate(toks):
+            if tok[0].isdigit() and any(abs(float(tok) - a) < 1e-6 for a in fn):
+                near += toks[max(0, i - 2): i + 4]
+        t = " ".join(near)
     tw = set(t.split())
     hit = sum(w in tw or w.rstrip("s") in tw or w + "s" in tw for w in words)
     return hit / len(words) >= 0.6
