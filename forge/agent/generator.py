@@ -34,7 +34,8 @@ def tools_section(names: list[str]) -> str:
     lines = [
         "Tools: you may call a tool when the passages are not enough, e.g. for exact values or arithmetic. "
         'To call one, reply with only {"tool": "<name>", "args": {...}} and wait for the result. '
-        "Call at most one tool at a time. Never guess a value a tool can give you.",
+        "Call at most one tool at a time. Never guess a value a tool can give you, and when the passages lack a "
+        "value that one of these tools can look up or compute, call it instead of declining.",
     ]
     for n in names:
         t = REGISTRY[n]

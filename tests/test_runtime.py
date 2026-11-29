@@ -81,3 +81,16 @@ def test_invented_citation(monkeypatch):
     a = agent.answer("How much leave?")
     assert not a.citations[0].known_doc
     assert "cites a document that was not provided" in a.contract_errors
+
+
+def test_native_tool_call_shape_is_understood(monkeypatch):
+    agent, _ = build([
+        '{"name": "csv_lookup", "arguments": {"query": "P-100"}}',
+        '{"function": {"name": "calculator", "arguments": "{\\"expression\\": \\"2 * 420.50\\"}"}}',
+        final("2 injectors cost 841 USD.", [{"doc": "parts.csv", "quote": "part_no: P-100; price_usd: 420.50"}]),
+    ], monkeypatch)
+    a = agent.answer("What do 2 P-100 cost?")
+    assert [t.name for t in a.tool_calls] == ["csv_lookup", "calculator"]
+    assert a.tool_calls[1].result == "841"
+    assert a.contract_errors == []
+

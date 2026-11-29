@@ -118,13 +118,14 @@ class Agent:
                     continue
                 errors.append("output is not a JSON object")
                 break
-            if "tool" in data and "answer" not in data:
+            req = _tool_request(data)
+            if req and "answer" not in data:
                 if len(calls) >= MAX_TOOL_STEPS:
                     errors.append("too many tool calls")
                     msgs += [{"role": "assistant", "content": raw},
                              {"role": "user", "content": "No more tools. Give your final JSON answer now."}]
                     continue
-                name, args = str(data.get("tool")), data.get("args") or {}
+                name, args = req
                 if name not in self.spec.tools:
                     result = f"error: tool {name!r} is not available to you"
                     errors.append(f"called unattached tool {name}")
@@ -188,3 +189,22 @@ class Agent:
             confidence=conf if conf in ("high", "medium", "low") else "medium",
             retrieved=[h.chunk.chunk_id for h in hits], tool_calls=calls, contract_errors=errors, raw=raw,
         )
+
+
+def _tool_request(data: dict) -> tuple[str, dict] | None:
+    """The tool call in a reply, if it is one. Besides the prompted {"tool", "args"} shape, models trained on
+    native function calling (gpt-oss among them) sometimes write {"name", "arguments"}, possibly nested
+    under "function" and with the arguments as a JSON string."""
+    d = data.get("function") if isinstance(data.get("function"), dict) else data
+    if "tool" in d:
+        name, args = d.get("tool"), d.get("args", d.get("arguments"))
+    elif "name" in d and ("arguments" in d or "args" in d):
+        name, args = d.get("name"), d.get("arguments", d.get("args"))
+    else:
+        return None
+    if isinstance(args, str):
+        try:
+            args = json.loads(args)
+        except ValueError:
+            args = {}
+    return str(name), args if isinstance(args, dict) else {}
