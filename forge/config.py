@@ -55,8 +55,9 @@ PROVIDERS = {
             "judge": "qwen/qwen3.8-27b",
             "critic": "openai/gpt-oss-120b",
         },
-        rpm=28,
-        tpm=7500,
+        # free-tier safe defaults; on a paid tier raise them with FORGE_RPM / FORGE_TPM
+        rpm=int(os.getenv("FORGE_RPM", "28")),
+        tpm=int(os.getenv("FORGE_TPM", "7500")),
         extra={"openai/gpt-oss": {"reasoning_effort": "low"}},
     ),
     "ollama": Provider(
