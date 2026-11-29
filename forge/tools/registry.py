@@ -36,6 +36,8 @@ class Tool:
     signals: list[str]
     run: Callable[[ToolContext, dict], str]
     precondition: Callable[[ToolContext], str | None] = lambda ctx: None  # returns a reason it can't be used
+    # topics this tool answers on its own, without the documents (a forecast, today's date)
+    serves: list[str] = field(default_factory=list)
 
     def spec(self) -> dict:
         return {"name": self.name, "description": self.description, "params": self.params}
@@ -148,6 +150,7 @@ REGISTRY: dict[str, Tool] = {
             needed_when="users ask about current/forecast weather or sea/port conditions at a location",
             signals=["weather", "forecast", "wind", "rain", "temperature", "storm", "sea state", "conditions at"],
             run=_weather,
+            serves=["weather", "forecast"],
         ),
         Tool(
             name="current_date",
@@ -157,6 +160,7 @@ REGISTRY: dict[str, Tool] = {
             signals=["today", "deadline", "due date", "how many days until", "this week", "current date", "expiry",
                      "expire", "notice period", "days left", "overdue"],
             run=_today,
+            serves=["today's date", "current date", "what day it is"],
         ),
     ]
 }
@@ -176,6 +180,15 @@ def signal_hits(tool: Tool, text: str) -> list[str]:
     # whole words plus a short suffix ("prices", "calculated", "prorata") but not "sum" inside "summary"
     t = text.lower()
     return [s for s in tool.signals if re.search(r"\b" + re.escape(s) + r"\w{0,3}\b", t)]
+
+
+def serving_tool(text: str) -> str | None:
+    """The tool that can answer a topic the documents don't cover, if there is one."""
+    t = text.lower()
+    for tool in REGISTRY.values():
+        if any(re.search(r"\b" + re.escape(s) + r"\w{0,3}\b", t) for s in tool.serves):
+            return tool.name
+    return None
 
 
 @dataclass

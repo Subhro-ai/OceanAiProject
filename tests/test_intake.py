@@ -50,3 +50,20 @@ def test_markdown_mentions_defaulted_answers():
     md = interview(llm, "brief", PROFILES).to_markdown()
     assert "default assumed" in md
     assert "## Must refuse" in md
+
+
+def test_needs_copied_from_the_prompt_are_dropped():
+    from forge.intake.interviewer import grounded_needs
+
+    brief = "Tell masters who our local agent is at each port and the weather forecast there."
+    needs = ["look up exact prices by part number", "add up an order total",
+             "look up the local agent for a port", "get the weather forecast at the port"]
+    assert grounded_needs(needs, brief) == needs[2:]
+
+
+def test_needs_given_as_objects_are_flattened():
+    from forge.intake.interviewer import _Draft
+
+    d = _Draft.model_validate({"purpose": "p", "must_answer": [{"name": "x"}],
+                               "data_needs": [{"name": "Agents", "description": "look up the agent for a port"}, "dates"]})
+    assert d.data_needs == ["Agents: look up the agent for a port", "dates"]

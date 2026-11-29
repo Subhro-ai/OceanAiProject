@@ -1,4 +1,4 @@
-from forge.intake.groundability import apply_groundability
+from forge.intake.groundability import apply_groundability, settle_tool_topics
 from forge.textmatch import quote_in
 from forge.intake.requirements import Requirements, Topic
 from forge.rag.index import Index
@@ -65,3 +65,18 @@ def test_row_quote_with_columns_dropped():
     assert quote_in("part_no: P-1; supplier: Kowa; price: 10", ROWS)
     # fields mixed from two different rows must not verify
     assert not quote_in("part_no: P-1; supplier: Nord; price: 99", ROWS)
+
+
+def test_forecast_topic_kept_for_the_weather_tool():
+    llm = ScriptedLLM({"ground:": {"verdict": "unsupported", "missing": "no forecasts in the documents"}})
+    r = req()
+    r.must_answer.append(Topic(name="Weather forecast", description="conditions at the port for the next few days"))
+    checks = {c.topic: c for c in apply_groundability(llm, Index(CHUNKS, BagOfWordsEmbedder()), r)}
+    assert checks["Weather forecast"].final == "tool"
+    assert "Weather forecast" in [t.name for t in r.must_answer]
+    assert "Weather forecast" not in [t.name for t in r.must_refuse]
+
+    # if tool selection doesn't attach the weather tool after all, it becomes an ordinary gap
+    assert settle_tool_topics(r, ["csv_lookup"]) == ["Weather forecast"]
+    assert "Weather forecast" in [t.name for t in r.gaps]
+    assert "Weather forecast" in [t.name for t in r.must_refuse]

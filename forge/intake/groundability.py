@@ -18,6 +18,7 @@ from forge.llm import LLM
 from forge.prompts import render
 from forge.rag.index import Index, RetrievalConfig
 from forge.textmatch import quote_in
+from forge.tools.registry import serving_tool
 
 # bge-small cosine similarity; unrelated text sits around 0.4-0.5, real matches 0.6+
 SIM_FLOOR = 0.52
@@ -91,6 +92,10 @@ def apply_groundability(llm: LLM, index: Index, req: Requirements) -> list[Topic
     kept, gaps = [], []
     for t in req.must_answer:
         c = check_topic(llm, index, t)
+        if c.final == "unsupported" and (tool := serving_tool(f"{t.name} {t.description}")):
+            # a forecast is never in the documents; that's what the tool is for
+            c.final = "tool"
+            c.reasons = [f"not in the documents; the {tool} tool provides it"]
         checks.append(c)
         t.support = c.final
         t.evidence = c.evidence
@@ -99,12 +104,31 @@ def apply_groundability(llm: LLM, index: Index, req: Requirements) -> list[Topic
 
     req.must_answer = kept
     req.gaps = gaps
+    _refuse_gaps(req)
+    return checks
+
+
+def settle_tool_topics(req: Requirements, attached: list[str]) -> list[str]:
+    """A topic kept only because a tool could answer it becomes a gap if that tool wasn't attached."""
+    dropped = []
+    for t in list(req.must_answer):
+        if t.support == "tool" and serving_tool(f"{t.name} {t.description}") not in attached:
+            t.support = "unsupported"
+            t.note = "not in the documents, and no tool that provides it was attached"
+            req.must_answer.remove(t)
+            req.gaps.append(t)
+            dropped.append(t.name)
+    if dropped:
+        _refuse_gaps(req)
+    return dropped
+
+
+def _refuse_gaps(req: Requirements):
     refuse_names = {r.name.lower() for r in req.must_refuse}
-    for g in gaps:
+    for g in req.gaps:
         if g.name.lower() not in refuse_names:
             req.must_refuse.append(Topic(
                 name=g.name,
                 description=f"Requested in the brief, but the documents do not cover it. {g.description}",
                 note="added by groundability guard",
             ))
-    return checks

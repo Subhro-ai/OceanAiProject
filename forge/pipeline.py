@@ -88,6 +88,9 @@ def build(
     stage("generate")
     spec = generate_agent(llm, req, documents, docs_dir)
     spec.save(out / "agents" / "agent.v1.json")
+    # tool selection can turn a tool-served topic back into a gap
+    _write(out / "requirements.json", req)
+    _write(out / "requirements.md", req.to_markdown())
     stage("generate", "done", tools=[t.model_dump() for t in spec.tool_decisions], rationale=spec.config_rationale)
 
     stage("evals")

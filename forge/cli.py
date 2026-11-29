@@ -117,7 +117,7 @@ def intake(
         json.dumps([c.model_dump() for c in checks], indent=2), encoding="utf-8"
     )
     for c in checks:
-        colour = {"supported": "green", "partial": "yellow", "unsupported": "red"}[c.final]
+        colour = {"supported": "green", "partial": "yellow", "unsupported": "red", "tool": "cyan"}[c.final]
         console.print(f"[{colour}]{c.final:>11}[/{colour}]  {c.topic}  [dim]{'; '.join(c.reasons)}[/dim]")
     if req.gaps:
         console.print(f"[red]{len(req.gaps)} requested topic(s) are not covered by the documents "

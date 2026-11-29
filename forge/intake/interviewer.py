@@ -1,6 +1,7 @@
+import re
 from typing import Callable
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from forge.intake.profile import DocProfile, describe_profiles
 from forge.intake.requirements import QA, Requirements, Topic
@@ -33,6 +34,14 @@ class _Draft(BaseModel):
     must_refuse: list[Topic] = Field(default_factory=list)
     data_needs: list[str] = Field(default_factory=list)
     assumptions: list[str] = Field(default_factory=list)
+
+    @field_validator("data_needs", "assumptions", mode="before")
+    @classmethod
+    def _flatten(cls, v):
+        # small models answer a list of strings with a list of {"name", "description"} objects
+        if not isinstance(v, list):
+            return v
+        return [": ".join(str(x) for x in i.values() if x) if isinstance(i, dict) else i for i in v]
 
 
 def draft_questions(llm: LLM, brief: str, profiles: list[DocProfile]) -> list[Question]:
@@ -67,9 +76,11 @@ def interview(
         qa.append(QA(question=q.question, why=q.why, answer=q.default if defaulted else ans.strip(), defaulted=defaulted))
 
     qa_text = "\n".join(f"Q: {x.question}\nA: {x.answer}" for x in qa) or "(no questions asked)"
+    profile_text = describe_profiles(profiles)
     draft = llm.json("interviewer", [{"role": "user", "content": render(
-        "requirements", brief=brief, profile=describe_profiles(profiles), qa=qa_text,
+        "requirements", brief=brief, profile=profile_text, qa=qa_text, need_kinds="; ".join(NEED_KINDS),
     )}], schema=_Draft, tag="interview:requirements", max_tokens=2500)
+    draft.data_needs = grounded_needs(draft.data_needs, f"{brief}\n{profile_text}\n{qa_text}")
 
     req = Requirements(
         **draft.model_dump(),
@@ -83,6 +94,30 @@ def interview(
     if defaulted:
         req.assumptions.append(f"{len(defaulted)} clarifying question(s) went unanswered; defaults were assumed.")
     return req
+
+
+NEED_KINDS = [
+    "looking up exact values in a table",
+    "arithmetic over values",
+    "today's date",
+    "live weather or forecasts",
+]
+
+
+def grounded_needs(needs: list[str], source: str) -> list[str]:
+    """Small models copy the prompt's wording into the list whether or not the brief asks for it.
+    A need is kept only if most of its content words come from the brief, documents or answers."""
+    src = set(re.findall(r"[a-z]{4,}", source.lower()))
+    kept = []
+    for n in needs:
+        words = set(re.findall(r"[a-z]{4,}", n.lower())) - _FILLER
+        if not words or len(words & src) / len(words) >= 0.5:
+            kept.append(n)
+    return kept
+
+
+_FILLER = {"users", "user", "need", "needs", "know", "look", "find", "check", "with", "from", "that", "their",
+           "they", "have", "what", "when", "which", "into", "able", "exact", "value", "values"}
 
 
 def _dedupe(topics: list[Topic]) -> list[Topic]:

@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 
 from forge.agent.spec import AgentSpec, OutputContract, ToolChoice, portable_path
 from forge.docs.loader import Document
+from forge.intake.groundability import settle_tool_topics
 from forge.intake.requirements import Requirements
 from forge.llm import LLM
 from forge.prompts import render
@@ -114,6 +115,7 @@ STRATEGIES = {
 def write_sections(llm: LLM, req: Requirements, docs: list[Document], temperature: float = 0.0,
                    tag: str = "generate:prompt", strategy: str = "balanced") -> dict[str, str]:
     partial = [t.name for t in req.must_answer if t.support == "partial"]
+    tool_topics = [t.name for t in req.must_answer if t.support == "tool"]
     s = llm.json("generator", [{"role": "user", "content": render(
         "agent_prompt", name=req.agent_name, purpose=req.purpose, audience=req.audience, tone=req.tone,
         answer_style=req.answer_style,
@@ -121,6 +123,7 @@ def write_sections(llm: LLM, req: Requirements, docs: list[Document], temperatur
         refuse_topics="; ".join(t.name for t in req.must_refuse if t.name not in {g.name for g in req.gaps}) or "none",
         gaps="; ".join(t.name for t in req.gaps) or "none",
         partial="; ".join(partial) or "none",
+        tool_topics="; ".join(tool_topics) or "none",
         documents=", ".join(d.doc_id for d in docs),
         strategy=STRATEGIES.get(strategy, strategy),
     )}], schema=_Sections, temperature=temperature, tag=tag, max_tokens=2500)
@@ -137,6 +140,7 @@ def generate_agent(llm: LLM, req: Requirements, docs: list[Document], docs_dir: 
     chunking, retrieval, why = choose_retrieval(docs)
     tool_choices = select_tools(llm, req, docs)
     tools = [t.name for t in tool_choices if t.attached]
+    settle_tool_topics(req, tools)
 
     contract = OutputContract()
     sections = write_sections(llm, req, docs)

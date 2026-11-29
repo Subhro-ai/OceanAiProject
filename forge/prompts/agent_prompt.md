@@ -10,6 +10,7 @@ Requirements:
 - Topics it must decline: $refuse_topics
 - Topics users may ask about that the documents do NOT cover (must be declined, never guessed): $gaps
 - Topics only partly covered (answer what the documents say, state what they don't): $partial
+- Topics answered by calling a tool instead of the documents (answer them, never decline them): $tool_topics
 
 At answer time the assistant receives retrieved passages from these documents: $documents
 

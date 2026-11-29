@@ -2,7 +2,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-Support = Literal["unchecked", "supported", "partial", "unsupported"]
+# "tool": not in the documents, but a live tool (weather, today's date) answers it
+Support = Literal["unchecked", "supported", "partial", "unsupported", "tool"]
 
 
 class Topic(BaseModel):
