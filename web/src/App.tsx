@@ -1,0 +1,45 @@
+import { useEffect } from "react";
+import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
+
+import Home from "./pages/Home";
+import Build from "./pages/Build";
+import NotFound from "./pages/NotFound";
+import { scrollToTop, startSmoothScroll } from "./lib/motion";
+
+export default function App() {
+  const { pathname } = useLocation();
+
+  useEffect(() => startSmoothScroll(), []);
+  useEffect(() => scrollToTop(), [pathname]);
+
+  return (
+    <>
+      <header className="masthead">
+        <Link to="/" className="wordmark" aria-label="ForgeAI home">
+          <span className="wordmark-glyph" aria-hidden>F</span>
+          Forge<span className="serif">AI</span>
+        </Link>
+        <nav className="masthead-nav">
+          <NavLink to="/" end>
+            Runs
+          </NavLink>
+          <a href="/#start">New run</a>
+          <a href="https://github.com/Subhro-ai/forgeai" target="_blank" rel="noreferrer">
+            Source
+          </a>
+        </nav>
+      </header>
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/build/:job" element={<Build />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <footer className="colophon">
+        <span className="label">ForgeAI</span>
+        <span className="label">Agents built, tested and reported on small open models</span>
+      </footer>
+    </>
+  );
+}

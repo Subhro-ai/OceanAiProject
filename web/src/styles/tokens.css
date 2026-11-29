@@ -1,0 +1,54 @@
+:root {
+  /* warm graphite: the forge floor */
+  --bg: oklch(0.185 0.008 70);
+  --bg-raised: oklch(0.215 0.009 70);
+  --bg-sunk: oklch(0.16 0.007 70);
+  --ink: oklch(0.95 0.008 85);
+  --ink-2: oklch(0.78 0.012 80);
+  --ink-3: oklch(0.62 0.012 75);
+  --ink-4: oklch(0.47 0.01 70);
+  --line: oklch(0.95 0.01 85 / 0.08);
+  --line-strong: oklch(0.95 0.01 85 / 0.16);
+
+  /* one accent: molten metal, used only for what is active or important */
+  --heat: oklch(0.76 0.15 62);
+  --heat-dim: oklch(0.76 0.15 62 / 0.14);
+  --heat-glow: oklch(0.76 0.15 62 / 0.35);
+
+  /* semantic, deliberately muted so they don't compete with --heat */
+  --pass: oklch(0.76 0.09 160);
+  --pass-dim: oklch(0.76 0.09 160 / 0.13);
+  --fail: oklch(0.68 0.13 25);
+  --fail-dim: oklch(0.68 0.13 25 / 0.14);
+
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+
+  --text-display: clamp(3.2rem, 8.5vw + 0.5rem, 10.5rem);
+  --text-h1: clamp(2.4rem, 4.6vw + 0.6rem, 5rem);
+  --text-h2: clamp(1.6rem, 2.4vw + 0.6rem, 2.75rem);
+  --text-h3: clamp(1.15rem, 1vw + 0.7rem, 1.5rem);
+  --text-body: clamp(1rem, 0.35vw + 0.88rem, 1.125rem);
+  --text-sm: 0.9rem;
+  --text-label: 0.72rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --gutter: clamp(1.1rem, 3.2vw, 3rem);
+
+  --radius: 3px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-micro: 150ms;
+  --dur-small: 250ms;
+  --dur-med: 400ms;
+}
