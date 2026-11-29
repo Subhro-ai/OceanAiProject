@@ -47,7 +47,7 @@ export default function Build() {
       } else if (e.kind === "case") cases.push(d);
       else if (e.kind === "iteration") iterations.push(d);
       else if (e.kind === "changes") changes.push(d);
-      else if (e.kind === "question") question = d;
+      else if (e.kind === "question") question = { ...d, seq: e.seq };
       else if (e.kind === "answer") question = null;
       else if (e.kind === "checkpoint") checkpoint = d;
       else if (e.kind === "finished") finished = true;
@@ -104,7 +104,8 @@ export default function Build() {
       </aside>
 
       <section className="build-feed" ref={feed} aria-live="polite">
-        {state.question && <QuestionCard job={job} q={state.question} />}
+        {/* keyed per question, or the next card would inherit the previous one's "sent" state */}
+        {state.question && <QuestionCard key={state.question.seq} job={job} q={state.question} />}
         {state.checkpoint && <CheckpointCard job={job} cp={state.checkpoint} />}
 
         {events.length === 0 && <p className="label">connecting…</p>}
