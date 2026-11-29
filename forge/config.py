@@ -4,9 +4,10 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv()
-
 ROOT = Path(__file__).resolve().parent.parent
+
+# the project's .env, wherever forge is started from (an installed `forge` runs from any folder)
+load_dotenv(ROOT / ".env")
 
 # Each pipeline stage asks for a model by role, not by name. The judge is
 # deliberately a different model family from the agent so it doesn't grade
