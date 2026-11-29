@@ -77,3 +77,17 @@ def test_build_answers_the_interview_inline(monkeypatch, tmp_path):
     out = drive(f"{brief}\n{docs}\ny\nmaritime crew\n\n/quit\n")
     assert asked == ["maritime crew", ""]  # enter skips; the interviewer records the default as assumed
     assert "Who will use it?" in out
+
+
+def test_logo_static_off_terminal_and_fits_its_width():
+    from forge import logo
+
+    con = Console(width=120, force_terminal=False, color_system=None, record=True)
+    assert not logo.animated(con)
+    logo.show(con)
+    lines = [ln for ln in con.export_text().splitlines() if ln.strip()]
+    assert len(lines) == 5 and max(len(ln) for ln in lines) <= 120
+    assert logo.frame(-99).plain.strip() == ""  # before the hot band arrives nothing is drawn
+    narrow = Console(width=40, force_terminal=False, color_system=None, record=True)
+    logo.show(narrow)
+    assert "FORGE AI" in narrow.export_text()

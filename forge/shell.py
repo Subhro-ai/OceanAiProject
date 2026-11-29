@@ -292,16 +292,28 @@ class Shell:
                     f"{self.tokens():,} tokens this session · <b>/help</b>")
 
     def banner(self):
+        from rich import box
+
+        from forge import logo
+
         s = self.settings()
         n = len(run_names())
-        body = Text.assemble(
-            ("◆ ForgeAI", f"bold {ACCENT}"), ("   the agent that builds agents\n\n", "dim"),
-            ("  provider  ", "dim"), (f"{s.provider.name} ({s.model('agent')} answers, {s.model('judge')} judges)\n", ""),
-            ("  runs      ", "dim"), (f"{n} in {_short(RUNS)}/\n\n", ""),
-            ("  Describe the agent you need to start a new build, or try ", "dim"),
-            ("/runs", "bold"), (", ", "dim"), ("/chat", "bold"), (", ", "dim"), ("/help", "bold"), (".", "dim"),
-        )
-        self.console.print(Panel(body, border_style=ACCENT, padding=(1, 2), expand=False))
+        self.console.print()
+        logo.show(self.console)
+        self.console.print()
+        self.console.print(Text.assemble(("  the agent that builds agents", "italic #9a9184"),
+                                         ("  ·  brief in, tested agent out", "#6b645b")))
+        self.console.print()
+        info = Table.grid(padding=(0, 2))
+        info.add_column(style="#9a9184")
+        info.add_column()
+        info.add_row("provider", f"{s.provider.name}  [#9a9184]{s.model('agent')} answers · {s.model('judge')} judges[/]")
+        info.add_row("runs", f"{n} finished in {_short(RUNS)}/")
+        info.add_row("", "")
+        info.add_row("start", Text.assemble(("describe the agent you need, or try ", "#9a9184"), ("/runs", f"bold {ACCENT}"),
+                                            (" ", ""), ("/chat", f"bold {ACCENT}"), (" ", ""), ("/help", f"bold {ACCENT}")))
+        self.console.print(Padding(Panel(info, box=box.ROUNDED, border_style="#5a4630", padding=(1, 2), expand=False),
+                                   (0, 0, 1, 2)))
 
     def prompt_text(self):
         if self.agent:
