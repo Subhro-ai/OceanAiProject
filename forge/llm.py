@@ -20,6 +20,15 @@ class BudgetExceeded(RuntimeError):
     pass
 
 
+class GenerationRejected(RuntimeError):
+    """The provider refused to return what the model wrote (Groq: 'Parsing failed', usually a
+    gpt-oss reply that looked like a malformed tool call). The raw text is often attached."""
+
+    def __init__(self, text: str):
+        super().__init__("provider could not parse the model's output")
+        self.text = text
+
+
 @dataclass
 class RoleUsage:
     calls: int = 0
@@ -158,7 +167,15 @@ class LLM:
             raise BudgetExceeded(f"token budget of {self.budget} used up")
 
         t0 = time.monotonic()
-        resp = self._call_with_retries(model, messages, temperature, max_tokens)
+        try:
+            resp = self._call_with_retries(model, messages, temperature, max_tokens)
+        except GenerationRejected as e:
+            # use what the model wrote; callers already cope with malformed output. Not cached.
+            out = strip_think(e.text)
+            ru.calls += 1
+            self._trace({"role": role, "model": model, "tag": tag, "cached": False, "rejected_by_provider": True,
+                         "seconds": round(time.monotonic() - t0, 2), "messages": messages, "output": out})
+            return out
         dt = time.monotonic() - t0
 
         raw = resp.choices[0].message.content or ""
@@ -192,6 +209,7 @@ class LLM:
         delay = 2.0
         limiter = self._limiter(model)
         extra = self.settings.provider.extra_for(model)
+        rejected = 0
         for i in range(attempts):
             slot = limiter.acquire(_estimate_tokens(messages, max_tokens))
             try:
@@ -205,6 +223,16 @@ class LLM:
                 err, wait = e, max(_retry_after(e) or 0, delay)
             except (openai.APIConnectionError, openai.APITimeoutError, openai.InternalServerError) as e:
                 err, wait = e, delay
+            except openai.BadRequestError as e:
+                text = _failed_generation(e)
+                if text is None:
+                    raise
+                # sampling differs between calls on Groq, so one more try often comes back clean
+                limiter.settle(slot, 0)
+                rejected += 1
+                if rejected >= 2:
+                    raise GenerationRejected(text) from e
+                continue
             limiter.settle(slot, 0)
             if i == attempts - 1:
                 raise err
@@ -238,6 +266,15 @@ class LLM:
                     {"role": "assistant", "content": text},
                     {"role": "user", "content": f"That was not valid. Error:\n{err}\n\nReply with only the corrected JSON."},
                 ]
+
+
+def _failed_generation(e: openai.BadRequestError) -> str | None:
+    """The raw model text Groq attaches to a 'could not be parsed' error, or None for other 400s."""
+    body = e.body if isinstance(e.body, dict) else {}
+    body = body.get("error", body) if isinstance(body.get("error", body), dict) else body
+    if "failed_generation" in body:
+        return str(body.get("failed_generation") or "")
+    return "" if "parsing failed" in str(e).lower() else None
 
 
 def _retry_after(e: openai.RateLimitError) -> float | None:

@@ -45,6 +45,8 @@ class _Ds(BaseModel):
 
 def classify(r: CaseResult) -> tuple[Category, str]:
     in_ctx = r.facts_in_context
+    if any(x.startswith("agent error") for x in r.reasons):
+        return "prompt_defect", r.reasons[0]
     if r.expect == "refuse":
         return "wrong_refusal", "answered a question it should have declined"
     if r.refused:

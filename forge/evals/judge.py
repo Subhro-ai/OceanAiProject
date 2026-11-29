@@ -17,10 +17,12 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from typing import Callable
 
+import openai
+
 from pydantic import BaseModel, Field
 
 from forge.evals.generator import EvalCase
-from forge.llm import LLM
+from forge.llm import LLM, BudgetExceeded
 from forge.prompts import render
 from forge.runtime.agent import Agent, AgentAnswer
 from forge.textmatch import fact_in, norm, numbers, quote_in
@@ -260,7 +262,17 @@ class Judge:
 def run_cases(agent: Agent, judge: Judge, cases: list[EvalCase], workers: int = 3,
               on_result: Callable[[CaseResult], None] | None = None) -> list[CaseResult]:
     def one(case: EvalCase) -> CaseResult:
-        ans = agent.answer(case.question)
+        try:
+            ans = agent.answer(case.question)
+        except (BudgetExceeded, openai.RateLimitError):
+            raise
+        except Exception as e:  # one broken generation is one failed case, not a lost run
+            res = CaseResult(case_id=case.id, kind=case.kind, expect=case.expect, split=case.split,
+                             question=case.question, answer="", refused=False, passed=False,
+                             reasons=[f"agent error: {type(e).__name__}: {str(e)[:160]}"])
+            if on_result:
+                on_result(res)
+            return res
         res = judge.score(case, ans, agent)
         if on_result:
             on_result(res)

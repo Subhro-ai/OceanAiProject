@@ -110,3 +110,48 @@ def test_retries_then_raises_the_real_error(tmp_path, monkeypatch):
     with pytest.raises(openai.APIConnectionError):
         llm.chat("agent", [{"role": "user", "content": "x"}])
     assert calls["n"] == 8
+
+
+def _parse_failure(text):
+    import httpx
+    import openai
+
+    req = httpx.Request("POST", "http://x")
+    return openai.BadRequestError(
+        "Error code: 400 - Parsing failed. The model generated output that could not be parsed.",
+        response=httpx.Response(400, request=req),
+        body={"error": {"message": "Parsing failed", "failed_generation": text}},
+    )
+
+
+def test_unparseable_generation_is_retried_then_returned(tmp_path):
+    import json
+
+    llm, _ = make_llm(tmp_path, [])
+    calls = {"n": 0}
+
+    def flaky(**kw):
+        calls["n"] += 1
+        raise _parse_failure('{"answer": "42 days"')
+
+    llm.client.chat.completions.create = flaky
+    out = llm.chat("agent", [{"role": "user", "content": "x"}])
+    assert out == '{"answer": "42 days"' and calls["n"] == 2
+    assert json.loads((tmp_path / "trace.jsonl").read_text().splitlines()[-1])["rejected_by_provider"]
+    assert not list((tmp_path / "cache").rglob("*.json"))  # never cached
+
+
+def test_other_bad_requests_still_raise(tmp_path):
+    import httpx
+    import openai
+    import pytest
+
+    llm, _ = make_llm(tmp_path, [])
+
+    def bad(**kw):
+        raise openai.BadRequestError("model not found", response=httpx.Response(400, request=httpx.Request("POST", "http://x")),
+                                     body={"error": {"message": "model not found"}})
+
+    llm.client.chat.completions.create = bad
+    with pytest.raises(openai.BadRequestError):
+        llm.chat("agent", [{"role": "user", "content": "x"}])
