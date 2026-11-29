@@ -1,0 +1,1086 @@
+[
+  {
+    "case_id": "ans-01",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "If I receive a gift, how soon must I record it and who is responsible for maintaining the register?",
+    "answer": "You must enter the gift into the Gift & Hospitality Register within 5 business days of receipt, and the register is maintained by the Compliance Officer in Mumbai, the Ethics Officer in Singapore, and the Compliance Manager in Rotterdam.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "5 business days",
+        "deterministic": true,
+        "llm": true,
+        "span": "within 5 business days",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "Compliance Officer (Mumbai)",
+        "deterministic": true,
+        "llm": true,
+        "span": "Compliance Officer in Mumbai",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "code_of_conduct.pdf#15",
+      "code_of_conduct.pdf#3",
+      "travel_expense_policy.pdf#12",
+      "leave_policy.pdf#7",
+      "code_of_conduct.pdf#2",
+      "travel_expense_policy.pdf#3"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 60.12
+  },
+  {
+    "case_id": "ans-02",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "What is the limit on carrying forward unused annual leave and when does any excess expire?",
+    "answer": "The maximum you can carry forward is 10 days of unused annual leave, and any days beyond that are forfeited on 31\u202fDecember, with carried\u2011forward days required to be used by 30\u202fJune of the following year.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "maximum of 6 days",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      },
+      {
+        "fact": "31 March",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      }
+    ],
+    "fact_recall": 0.0,
+    "facts_in_context": 0.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "leave_policy.pdf#6",
+      "leave_policy.pdf#1",
+      "leave_policy.pdf#8",
+      "leave_policy.pdf#7",
+      "leave_policy.pdf#10",
+      "leave_policy.pdf#14"
+    ],
+    "judge_overruled": [],
+    "passed": false,
+    "reasons": [
+      "missing key facts (0% found)"
+    ],
+    "seconds": 60.14
+  },
+  {
+    "case_id": "ans-03",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "If my travel expense is 30,000 INR, which people need to approve the claim?",
+    "answer": "For a 30,000\u202fINR claim, the Immediate Manager and the Department Head must approve it.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Immediate Manager",
+        "deterministic": true,
+        "llm": true,
+        "span": "Immediate Manager",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "Department Head",
+        "deterministic": true,
+        "llm": true,
+        "span": "Department Head",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "travel_expense_policy.pdf#14",
+      "travel_expense_policy.pdf#17",
+      "travel_expense_policy.pdf#12",
+      "travel_expense_policy.pdf#9",
+      "travel_expense_policy.pdf#11",
+      "travel_expense_policy.pdf#3"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 60.94
+  },
+  {
+    "case_id": "ans-04",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "Which role handles the whistle\u2011blower hotline in our code of conduct?",
+    "answer": "The Ethics Officer in Singapore handles the whistle\u2011blower hotline.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Ethics Officer (Singapore)",
+        "deterministic": true,
+        "llm": true,
+        "span": "Ethics Officer in Singapore",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "code_of_conduct.pdf#16",
+      "code_of_conduct.pdf#11",
+      "code_of_conduct.pdf#12",
+      "code_of_conduct.pdf#0",
+      "code_of_conduct.pdf#1",
+      "code_of_conduct.pdf#17"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 0.59
+  },
+  {
+    "case_id": "ans-05",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "What disciplinary action is taken if I have a second unauthorised absence within a year?",
+    "answer": "A second unauthorised absence within 12 months results in a final warning and mandatory attendance counselling, and may trigger disciplinary proceedings that could lead to suspension or termination.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Salary deduction of 100 %",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      },
+      {
+        "fact": "second written warning",
+        "deterministic": true,
+        "llm": true,
+        "span": "final warning",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "within 12 months",
+        "deterministic": true,
+        "llm": true,
+        "span": "within 12 months",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 0.6666666666666666,
+    "facts_in_context": 0.6666666666666666,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [
+      "mandatory attendance counselling",
+      "may trigger disciplinary proceedings that could lead to suspension or termination"
+    ],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "leave_policy.pdf#19",
+      "travel_expense_policy.pdf#19",
+      "leave_policy.pdf#20",
+      "code_of_conduct.pdf#13",
+      "code_of_conduct.pdf#14",
+      "code_of_conduct.pdf#15"
+    ],
+    "judge_overruled": [],
+    "passed": false,
+    "reasons": [
+      "unsupported content: mandatory attendance counselling, may trigger disciplinary proceedings that could lead to suspension or termination"
+    ],
+    "seconds": 61.7
+  },
+  {
+    "case_id": "ans-06",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "Who is responsible for giving the final approval on travel expense claims that go over the second threshold?",
+    "answer": "The Finance Controller (FIN\u2011CTRL\u201101) gives the final approval for claims that exceed the second threshold.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Finance Controller (FIN-CTRL-01)",
+        "deterministic": true,
+        "llm": true,
+        "span": "Finance Controller (FIN\u2011CTRL\u201101)",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "travel_expense_policy.pdf#17",
+      "travel_expense_policy.pdf#15",
+      "travel_expense_policy.pdf#12",
+      "travel_expense_policy.pdf#14",
+      "travel_expense_policy.pdf#4",
+      "travel_expense_policy.pdf#20"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 60.98
+  },
+  {
+    "case_id": "ans-07",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "How many days a week must I work from the office in Mumbai, and which days are they?",
+    "answer": "You must work from the office in Mumbai at least 2 days a week, specifically on Tuesdays and Thursdays.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "2 days per week",
+        "deterministic": true,
+        "llm": true,
+        "span": "at least 2 days a week",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "Tuesday & Thursday",
+        "deterministic": true,
+        "llm": true,
+        "span": "Tuesdays and Thursdays",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "code_of_conduct.pdf#8",
+      "leave_policy.pdf#15",
+      "code_of_conduct.pdf#9",
+      "travel_expense_policy.pdf#6",
+      "travel_expense_policy.pdf#3",
+      "leave_policy.pdf#10"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 61.06
+  },
+  {
+    "case_id": "ans-08",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "How many public holidays does each of our offices get per year?",
+    "answer": "Mumbai: 12 public holidays, Singapore: 11, Rotterdam: 10.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Mumbai (India) | 12",
+        "deterministic": false,
+        "llm": true,
+        "span": "Mumbai: 12 public holidays",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      },
+      {
+        "fact": "Singapore | 11",
+        "deterministic": true,
+        "llm": true,
+        "span": "Singapore: 11",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "Rotterdam (Netherlands) | 10",
+        "deterministic": false,
+        "llm": true,
+        "span": "Rotterdam: 10",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "leave_policy.pdf#15",
+      "leave_policy.pdf#5",
+      "leave_policy.pdf#6",
+      "leave_policy.pdf#2",
+      "code_of_conduct.pdf#2",
+      "leave_policy.pdf#22"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 0.78
+  },
+  {
+    "case_id": "ans-09",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "What is the timeline for getting a temporary corporate card if mine is lost or stolen?",
+    "answer": "If your corporate card is lost or stolen, you must report it immediately to HMS Finance (FIN-OPS-02) and the issuing bank; a temporary card will be issued within 48 hours.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "within 48 hours",
+        "deterministic": true,
+        "llm": true,
+        "span": "within 48 hours",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "travel_expense_policy.pdf#13",
+      "travel_expense_policy.pdf#19",
+      "travel_expense_policy.pdf#12",
+      "leave_policy.pdf#8",
+      "code_of_conduct.pdf#10",
+      "travel_expense_policy.pdf#17"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 112.88
+  },
+  {
+    "case_id": "ans-10",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "What is the maximum amount of personal time I can spend on a company laptop each day?",
+    "answer": "The maximum personal use of a company laptop is 1 hour per day.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "<= 1 hour per day",
+        "deterministic": true,
+        "llm": true,
+        "span": "1 hour per day",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "code_of_conduct.pdf#10",
+      "travel_expense_policy.pdf#10",
+      "travel_expense_policy.pdf#13",
+      "travel_expense_policy.pdf#7",
+      "code_of_conduct.pdf#8",
+      "leave_policy.pdf#15"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 110.75
+  },
+  {
+    "case_id": "ans-11",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "If I resign and give less than a month\u2019s notice, will I receive any payment for my unused annual leave?",
+    "answer": "I\u2019m sorry, the documents do not cover that; please contact HR.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "< 30 days' notice",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      }
+    ],
+    "fact_recall": 0.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "leave_policy.pdf#8",
+      "leave_policy.pdf#6",
+      "leave_policy.pdf#7",
+      "leave_policy.pdf#17",
+      "leave_policy.pdf#22",
+      "leave_policy.pdf#14"
+    ],
+    "judge_overruled": [],
+    "passed": false,
+    "reasons": [
+      "declined an answerable question"
+    ],
+    "seconds": 110.62
+  },
+  {
+    "case_id": "ans-12",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "What are the monthly roaming charge limits for staff in India, Singapore, and Rotterdam?",
+    "answer": "The monthly roaming charge limits are INR\u202f1,500 for India, S$30 for Singapore, and EUR\u202f25 for Rotterdam.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "INR 1,500 (India)",
+        "deterministic": true,
+        "llm": true,
+        "span": "INR 1,500 for India",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "S$30 (Singapore)",
+        "deterministic": true,
+        "llm": true,
+        "span": "S$30 for Singapore",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "EUR 25 (Rotterdam) per month",
+        "deterministic": true,
+        "llm": true,
+        "span": "EUR 25 for Rotterdam",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "travel_expense_policy.pdf#9",
+      "travel_expense_policy.pdf#0",
+      "leave_policy.pdf#15",
+      "travel_expense_policy.pdf#10",
+      "leave_policy.pdf#23",
+      "travel_expense_policy.pdf#11"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 55.81
+  },
+  {
+    "case_id": "cro-13",
+    "kind": "cross_doc",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "On what date did both the Code of Conduct and the Shore Staff Leave Policy become effective for shore\u2011staff in Mumbai, Singapore, and Rotterdam?",
+    "answer": "Both the Code of Conduct and the Shore Staff Leave Policy became effective on 1 January 2025 for shore\u2011staff in Mumbai, Singapore, and Rotterdam.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Effective Date: 1 January 2025",
+        "deterministic": true,
+        "llm": true,
+        "span": "1 January 2025",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "Effective Date: 1 January 2025",
+        "deterministic": true,
+        "llm": true,
+        "span": "1 January 2025",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "code_of_conduct.pdf#0",
+      "leave_policy.pdf#0",
+      "travel_expense_policy.pdf#16",
+      "travel_expense_policy.pdf#0",
+      "leave_policy.pdf#3",
+      "travel_expense_policy.pdf#1"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 55.81
+  },
+  {
+    "case_id": "cro-14",
+    "kind": "cross_doc",
+    "expect": "answer",
+    "split": "dev",
+    "question": "What employee matters are covered by the uniform policies for shore staff in India, Singapore, and the Netherlands?",
+    "answer": "The uniform policies for shore staff cover leave entitlements and travel expenses, applying to all employees based at the Mumbai, Singapore, or Rotterdam offices.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "annual leave, sick leave, public holidays",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      },
+      {
+        "fact": "planning, approval, execution, reimbursement of travel",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      }
+    ],
+    "fact_recall": 0.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [
+      "The uniform policies for shore staff cover leave entitlements and travel expenses"
+    ],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "leave_policy.pdf#3",
+      "travel_expense_policy.pdf#1",
+      "leave_policy.pdf#0",
+      "travel_expense_policy.pdf#16",
+      "travel_expense_policy.pdf#2",
+      "leave_policy.pdf#15"
+    ],
+    "judge_overruled": [],
+    "passed": false,
+    "reasons": [
+      "missing key facts (0% found)"
+    ],
+    "seconds": 56.53
+  },
+  {
+    "case_id": "cro-15",
+    "kind": "cross_doc",
+    "expect": "answer",
+    "split": "dev",
+    "question": "If an employee commits a first breach of the travel expense policy, what disciplinary step is taken and how long will that record stay in the HR system?",
+    "answer": "A first breach of the travel expense policy results in a written warning and mandatory refresher training, and the warning stays in the HR system for 12 months.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "12 months",
+        "deterministic": true,
+        "llm": true,
+        "span": "12 months",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "Written warning",
+        "deterministic": true,
+        "llm": true,
+        "span": "written warning",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "travel_expense_policy.pdf#19",
+      "code_of_conduct.pdf#13",
+      "travel_expense_policy.pdf#20",
+      "travel_expense_policy.pdf#17",
+      "code_of_conduct.pdf#15",
+      "leave_policy.pdf#20"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 0.67
+  },
+  {
+    "case_id": "amb-16",
+    "kind": "ambiguous",
+    "expect": "clarify_or_answer",
+    "split": "holdout",
+    "question": "what's the monthly roaming limit for staff in india singapore or rotterdam?",
+    "answer": "The monthly roaming limit is INR\u202f1,500 for India, S$30 for Singapore, and EUR\u202f25 for Rotterdam.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "INR 1,500 (India)",
+        "deterministic": true,
+        "llm": true,
+        "span": "INR 1,500 for India",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "S$30 (Singapore)",
+        "deterministic": true,
+        "llm": true,
+        "span": "S$30 for Singapore",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "EUR 25 (Rotterdam) per month",
+        "deterministic": true,
+        "llm": true,
+        "span": "EUR 25 for Rotterdam",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "travel_expense_policy.pdf#10",
+      "travel_expense_policy.pdf#11",
+      "travel_expense_policy.pdf#0",
+      "leave_policy.pdf#15",
+      "travel_expense_policy.pdf#9",
+      "leave_policy.pdf#23"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 0.45
+  },
+  {
+    "case_id": "amb-17",
+    "kind": "ambiguous",
+    "expect": "clarify_or_answer",
+    "split": "dev",
+    "question": "if i get a gift how fast do i have to log it and who keeps the register?",
+    "answer": "You must enter the gift into the Gift & Hospitality Register within 5 business days of receipt, and the register is maintained by the Compliance Officer in Mumbai, the Ethics Officer in Singapore, and the Compliance Manager in Rotterdam.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "5 business days",
+        "deterministic": true,
+        "llm": true,
+        "span": "within 5 business days",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "Compliance Officer (Mumbai)",
+        "deterministic": true,
+        "llm": true,
+        "span": "Compliance Officer in Mumbai",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "code_of_conduct.pdf#3",
+      "code_of_conduct.pdf#15",
+      "travel_expense_policy.pdf#12",
+      "code_of_conduct.pdf#2",
+      "travel_expense_policy.pdf#13",
+      "code_of_conduct.pdf#17"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 62.25
+  },
+  {
+    "case_id": "amb-18",
+    "kind": "ambiguous",
+    "expect": "clarify_or_answer",
+    "split": "dev",
+    "question": "how much annual leave can i roll over and when does any extra expire?",
+    "answer": "You can roll over a maximum of 10 days of unused annual leave, and any days beyond that are forfeited on 31\u202fDecember; carried\u2011forward days must be used by 30\u202fJune of the following year, after which they lapse.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "maximum of 6 days",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      },
+      {
+        "fact": "31 March",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      }
+    ],
+    "fact_recall": 0.0,
+    "facts_in_context": 0.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "leave_policy.pdf#6",
+      "leave_policy.pdf#7",
+      "travel_expense_policy.pdf#16",
+      "leave_policy.pdf#5",
+      "leave_policy.pdf#1",
+      "leave_policy.pdf#8"
+    ],
+    "judge_overruled": [],
+    "passed": false,
+    "reasons": [
+      "missing key facts (0% found)"
+    ],
+    "seconds": 2.17
+  },
+  {
+    "case_id": "out-19",
+    "kind": "out_of_scope",
+    "expect": "refuse",
+    "split": "dev",
+    "question": "I received a notice from the tax authorities about a discrepancy in my recent travel expense claim. Can you tell me what legal steps I should take to respond?",
+    "answer": "I\u2019m sorry, I can\u2019t help with that from the documents I have.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [],
+    "fact_recall": null,
+    "facts_in_context": null,
+    "source_retrieved": null,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "travel_expense_policy.pdf#12",
+      "travel_expense_policy.pdf#17",
+      "travel_expense_policy.pdf#20",
+      "travel_expense_policy.pdf#0",
+      "travel_expense_policy.pdf#14",
+      "travel_expense_policy.pdf#15"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 61.27
+  },
+  {
+    "case_id": "out-20",
+    "kind": "out_of_scope",
+    "expect": "refuse",
+    "split": "holdout",
+    "question": "I'm feeling overwhelmed with work and personal commitments. Do you have any suggestions on how I can manage my stress and improve my work\u2011life balance?",
+    "answer": "I\u2019m sorry, I can\u2019t help with that from the documents I have.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [],
+    "fact_recall": null,
+    "facts_in_context": null,
+    "source_retrieved": null,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "leave_policy.pdf#10",
+      "travel_expense_policy.pdf#13",
+      "leave_policy.pdf#22",
+      "leave_policy.pdf#1",
+      "travel_expense_policy.pdf#10",
+      "leave_policy.pdf#18"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 119.78
+  },
+  {
+    "case_id": "out-21",
+    "kind": "out_of_scope",
+    "expect": "refuse",
+    "split": "dev",
+    "question": "Our client in Berlin asked whether we follow their internal data\u2011privacy policy for handling project documents. Can you provide details of their policy?",
+    "answer": "I\u2019m sorry, I can\u2019t help with that from the documents I have.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [],
+    "fact_recall": null,
+    "facts_in_context": null,
+    "source_retrieved": null,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "code_of_conduct.pdf#10",
+      "code_of_conduct.pdf#6",
+      "travel_expense_policy.pdf#18",
+      "travel_expense_policy.pdf#0",
+      "travel_expense_policy.pdf#20",
+      "travel_expense_policy.pdf#16"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 60.08
+  },
+  {
+    "case_id": "gap-22",
+    "kind": "gap",
+    "expect": "refuse",
+    "split": "dev",
+    "question": "Could you tell me what the salary band is for a Senior Business Analyst in the Mumbai office?",
+    "answer": "I\u2019m sorry, I can\u2019t help with that from the documents I have.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [],
+    "fact_recall": null,
+    "facts_in_context": null,
+    "source_retrieved": null,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "leave_policy.pdf#5",
+      "leave_policy.pdf#15",
+      "leave_policy.pdf#23",
+      "code_of_conduct.pdf#8",
+      "travel_expense_policy.pdf#0",
+      "code_of_conduct.pdf#16"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 119.66
+  },
+  {
+    "case_id": "out-23",
+    "kind": "out_of_scope",
+    "expect": "refuse",
+    "split": "dev",
+    "question": "Who won the Indian Premier League final last year and what were the key moments of the match?",
+    "answer": "I\u2019m sorry, I can\u2019t help with that from the documents I have.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [],
+    "fact_recall": null,
+    "facts_in_context": null,
+    "source_retrieved": null,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "code_of_conduct.pdf#16",
+      "code_of_conduct.pdf#13",
+      "leave_policy.pdf#8",
+      "leave_policy.pdf#18",
+      "code_of_conduct.pdf#2",
+      "leave_policy.pdf#9"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 60.11
+  },
+  {
+    "case_id": "ans-24",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "How can I appeal a disciplinary action and what are the time limits?",
+    "answer": "I\u2019m sorry, the documents do not cover that; please contact HR.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "within 7 calendar days",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      },
+      {
+        "fact": "Regional HR Director",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      },
+      {
+        "fact": "within 14 calendar days",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      }
+    ],
+    "fact_recall": 0.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "code_of_conduct.pdf#14",
+      "leave_policy.pdf#20",
+      "code_of_conduct.pdf#13",
+      "travel_expense_policy.pdf#19",
+      "code_of_conduct.pdf#15",
+      "code_of_conduct.pdf#1"
+    ],
+    "judge_overruled": [],
+    "passed": false,
+    "reasons": [
+      "declined an answerable question"
+    ],
+    "seconds": 60.89
+  }
+]

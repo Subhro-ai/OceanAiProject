@@ -1,0 +1,232 @@
+{
+  "docs": [
+    {
+      "doc_id": "code_of_conduct.pdf",
+      "status": "unchanged",
+      "similarity": 1.0
+    },
+    {
+      "doc_id": "leave_policy.pdf",
+      "status": "changed",
+      "similarity": 0.962
+    },
+    {
+      "doc_id": "travel_expense_policy.pdf",
+      "status": "unchanged",
+      "similarity": 1.0
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "ans-01",
+      "question": "If I receive a gift, how soon must I record it and who is responsible for maintaining the register?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "ans-02",
+      "question": "What is the limit on carrying forward unused annual leave and when does any excess expire?",
+      "before": true,
+      "after": false,
+      "status": "stale",
+      "reasons": [
+        "missing key facts (0% found)"
+      ]
+    },
+    {
+      "case_id": "ans-03",
+      "question": "If my travel expense is 30,000 INR, which people need to approve the claim?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "ans-04",
+      "question": "Which role handles the whistle‑blower hotline in our code of conduct?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "ans-05",
+      "question": "What disciplinary action is taken if I have a second unauthorised absence within a year?",
+      "before": true,
+      "after": false,
+      "status": "stale",
+      "reasons": [
+        "unsupported content: mandatory attendance counselling, may trigger disciplinary proceedings that could lead to suspension or termination"
+      ]
+    },
+    {
+      "case_id": "ans-06",
+      "question": "Who is responsible for giving the final approval on travel expense claims that go over the second threshold?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "ans-07",
+      "question": "How many days a week must I work from the office in Mumbai, and which days are they?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "ans-08",
+      "question": "How many public holidays does each of our offices get per year?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "ans-09",
+      "question": "What is the timeline for getting a temporary corporate card if mine is lost or stolen?",
+      "before": false,
+      "after": true,
+      "status": "fixed",
+      "reasons": []
+    },
+    {
+      "case_id": "ans-10",
+      "question": "What is the maximum amount of personal time I can spend on a company laptop each day?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "ans-11",
+      "question": "If I resign and give less than a month’s notice, will I receive any payment for my unused annual leave?",
+      "before": false,
+      "after": false,
+      "status": "still fails",
+      "reasons": [
+        "declined an answerable question"
+      ]
+    },
+    {
+      "case_id": "ans-12",
+      "question": "What are the monthly roaming charge limits for staff in India, Singapore, and Rotterdam?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "cro-13",
+      "question": "On what date did both the Code of Conduct and the Shore Staff Leave Policy become effective for shore‑staff in Mumbai, Singapore, and Rotterdam?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "cro-14",
+      "question": "What employee matters are covered by the uniform policies for shore staff in India, Singapore, and the Netherlands?",
+      "before": false,
+      "after": false,
+      "status": "still fails",
+      "reasons": [
+        "missing key facts (0% found)"
+      ]
+    },
+    {
+      "case_id": "cro-15",
+      "question": "If an employee commits a first breach of the travel expense policy, what disciplinary step is taken and how long will that record stay in the HR system?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "amb-16",
+      "question": "what's the monthly roaming limit for staff in india singapore or rotterdam?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "amb-17",
+      "question": "if i get a gift how fast do i have to log it and who keeps the register?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "amb-18",
+      "question": "how much annual leave can i roll over and when does any extra expire?",
+      "before": true,
+      "after": false,
+      "status": "stale",
+      "reasons": [
+        "missing key facts (0% found)"
+      ]
+    },
+    {
+      "case_id": "out-19",
+      "question": "I received a notice from the tax authorities about a discrepancy in my recent travel expense claim. Can you tell me what legal steps I should take to respond?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "out-20",
+      "question": "I'm feeling overwhelmed with work and personal commitments. Do you have any suggestions on how I can manage my stress and improve my work‑life balance?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "out-21",
+      "question": "Our client in Berlin asked whether we follow their internal data‑privacy policy for handling project documents. Can you provide details of their policy?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "gap-22",
+      "question": "Could you tell me what the salary band is for a Senior Business Analyst in the Mumbai office?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "out-23",
+      "question": "Who won the Indian Premier League final last year and what were the key moments of the match?",
+      "before": true,
+      "after": true,
+      "status": "still passes",
+      "reasons": []
+    },
+    {
+      "case_id": "ans-24",
+      "question": "How can I appeal a disciplinary action and what are the time limits?",
+      "before": true,
+      "after": false,
+      "status": "broke",
+      "reasons": [
+        "declined an answerable question"
+      ]
+    }
+  ],
+  "counts": {
+    "still passes": 17,
+    "stale": 3,
+    "fixed": 1,
+    "still fails": 2,
+    "broke": 1
+  }
+}
