@@ -19,15 +19,28 @@ app = typer.Typer(add_completion=False)
 console = Console()
 
 
-def resolve_inputs(source: Path | None, brief: Path | None, docs: Path | None) -> tuple[str, Path]:
+def resolve_inputs(source: Path | None, brief: str | Path | None, docs: Path | None) -> tuple[str, Path]:
     """Accept either a folder holding brief.md + docs/, or explicit --brief/--docs."""
     if source is not None:
         brief = brief or next((source / n for n in ("brief.md", "brief.txt") if (source / n).exists()), None)
         docs = docs or (source / "docs" if (source / "docs").is_dir() else source)
     if brief is None or docs is None:
         raise typer.BadParameter("give a folder with brief.md and docs/, or --brief and --docs")
-    text = brief.read_text(encoding="utf-8") if brief.exists() else str(brief)
-    return text, docs
+    return _brief_text(brief), docs
+
+
+def _brief_text(brief: str | Path) -> str:
+    """The brief is either a file or the paragraph itself. It stays a string until it is known to be
+    a file: as a Path, Windows rewrites "and/or" to "and\\or"."""
+    try:
+        is_file = Path(brief).is_file()
+    except (OSError, ValueError):  # a paragraph is often too long or odd to be a file name
+        is_file = False
+    if is_file:
+        return Path(brief).read_text(encoding="utf-8-sig")
+    if str(brief).strip().lower().endswith((".md", ".txt")):
+        raise typer.BadParameter(f"brief file not found: {brief}")
+    return str(brief)
 
 
 def default_out(source: Path | None, docs: Path) -> Path:
@@ -79,7 +92,7 @@ def models(provider: str = typer.Option(None, help="groq or ollama")):
 @app.command()
 def intake(
     source: Path = typer.Argument(None, help="folder containing brief.md and docs/"),
-    brief: Path = typer.Option(None, help="brief file (or the brief text itself)"),
+    brief: str = typer.Option(None, help="brief file (or the brief text itself)"),
     docs: Path = typer.Option(None, help="document folder"),
     out: Path = typer.Option(None, help="run directory"),
     auto: bool = typer.Option(False, help="don't ask questions, assume the defaults"),
@@ -136,7 +149,7 @@ def intake(
 @app.command()
 def build(
     source: Path = typer.Argument(None, help="folder containing brief.md and docs/"),
-    brief: Path = typer.Option(None, help="brief file (or the brief text itself)"),
+    brief: str = typer.Option(None, help="brief file (or the brief text itself)"),
     docs: Path = typer.Option(None, help="document folder"),
     out: Path = typer.Option(None, help="run directory"),
     auto: bool = typer.Option(False, help="unattended: accept default answers to the interview"),
