@@ -1,15 +1,17 @@
 import { useEffect } from "react";
-import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { Link, NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 
 import Home from "./pages/Home";
 import Build from "./pages/Build";
 import Run from "./pages/Run";
 import Chat from "./pages/Chat";
 import NotFound from "./pages/NotFound";
+import { STATIC } from "./lib/api";
 import { scrollToTop, startSmoothScroll } from "./lib/motion";
 
 export default function App() {
   const { pathname } = useLocation();
+  const nav = useNavigate();
 
   useEffect(() => startSmoothScroll(), []);
   useEffect(() => scrollToTop(), [pathname]);
@@ -25,8 +27,22 @@ export default function App() {
           <NavLink to="/" end>
             Runs
           </NavLink>
-          <a href="/#start">New run</a>
-          <a href="https://github.com/Subhro-ai/forgeai" target="_blank" rel="noreferrer">
+          {STATIC ? (
+            <a
+              href="#start"
+              onClick={(e) => {
+                // hash routing owns the fragment here, so scroll by hand
+                e.preventDefault();
+                nav("/");
+                setTimeout(() => document.getElementById("start")?.scrollIntoView(), 250);
+              }}
+            >
+              Run it
+            </a>
+          ) : (
+            <a href="/#start">New run</a>
+          )}
+          <a href="https://github.com/Subhro-ai/OceanAiProject" target="_blank" rel="noreferrer">
             Source
           </a>
         </nav>

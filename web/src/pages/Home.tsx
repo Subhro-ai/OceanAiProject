@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 import AssemblyLine from "../components/AssemblyLine";
 import { ScoreDelta } from "../components/Score";
-import { api, RunSummary } from "../lib/api";
+import { api, RunSummary, STATIC } from "../lib/api";
 import { useLineReveal, useScrollReveal } from "../lib/motion";
 
 const DEMOS = [
@@ -39,8 +39,20 @@ export default function Home() {
             ForgeAI interviews you, writes the agent, generates its own exam from your documents, grades the
             answers, fixes what fails, and tells you plainly what it couldn't fix.
           </p>
-          <a href="#start" className="btn btn-heat">
-            Start a run <span aria-hidden>→</span>
+          <a
+            href="#start"
+            className="btn btn-heat"
+            onClick={
+              STATIC
+                ? (e) => {
+                    // with hash routing the fragment is a route, so scroll by hand
+                    e.preventDefault();
+                    document.getElementById("start")?.scrollIntoView();
+                  }
+                : undefined
+            }
+          >
+            {STATIC ? "Run it yourself" : "Start a run"} <span aria-hidden>→</span>
           </a>
         </div>
       </section>
@@ -89,8 +101,36 @@ export default function Home() {
         </ul>
       </section>
 
-      <StartRun />
+      {STATIC ? <RunItYourself /> : <StartRun />}
     </div>
+  );
+}
+
+function RunItYourself() {
+  return (
+    <section className="section start" id="start" aria-labelledby="start-title">
+      <div className="start-intro">
+        <h2 className="h1" id="start-title" data-reveal>
+          Run it <em className="serif heat">yourself</em>
+        </h2>
+        <p className="section-aside" data-reveal>
+          This is a static copy: the runs above are the committed demo runs, and their chat pages replay the answers each
+          agent gave when it was graded. Building a new agent needs the full app and a free Groq key (or Ollama). A run
+          takes 20 to 40 minutes.
+        </p>
+      </div>
+      <div className="start-form" data-reveal>
+        <pre className="mono small">{`git clone https://github.com/Subhro-ai/OceanAiProject forgeai
+cd forgeai && uv sync
+cp .env.example .env     # GROQ_API_KEY, or FORGE_PROVIDER=ollama
+uv run forge build demos/hr-policy
+uv run forge chat runs/hr-policy
+
+# or the web app
+docker build -t forgeai .
+docker run -p 7860:7860 -e GROQ_API_KEY=... forgeai`}</pre>
+      </div>
+    </section>
   );
 }
 

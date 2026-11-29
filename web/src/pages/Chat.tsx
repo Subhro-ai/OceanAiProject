@@ -2,7 +2,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import gsap from "gsap";
 
-import { AgentAnswer, api } from "../lib/api";
+import { AgentAnswer, api, recordedAnswers, STATIC } from "../lib/api";
 import { reducedMotion } from "../lib/motion";
 import { markdown } from "../lib/text";
 
@@ -49,11 +49,14 @@ export default function Chat() {
   };
 
   // a few of the run's own eval questions, one of each kind, as starting points
+  // (the static copy can only replay graded answers, so it offers more of them)
   const suggestions: string[] = [];
-  const seen = new Set<string>();
-  for (const c of run?.evals?.cases ?? []) {
-    if (!seen.has(c.kind) && suggestions.length < 4) {
-      seen.add(c.kind);
+  const perKind: Record<string, number> = {};
+  const limit = STATIC ? 10 : 4;
+  for (const c of STATIC ? recordedAnswers(run) : run?.evals?.cases ?? []) {
+    const k = c.kind;
+    if ((perKind[k] ?? 0) < (STATIC ? 2 : 1) && suggestions.length < limit) {
+      perKind[k] = (perKind[k] ?? 0) + 1;
       suggestions.push(c.question);
     }
   }
@@ -75,7 +78,7 @@ export default function Chat() {
         </div>
         {suggestions.length > 0 && (
           <div className="chat-suggest">
-            <p className="label">Try a question from its eval set</p>
+            <p className="label">{STATIC ? "Replay an answer from its final evaluation" : "Try a question from its eval set"}</p>
             {suggestions.map((s) => (
               <button key={s} className="suggest" onClick={() => ask(s)} disabled={pending}>
                 {s}
@@ -89,7 +92,11 @@ export default function Chat() {
         <ol className="chat-log" ref={log} aria-live="polite">
           {turns.length === 0 && (
             <li className="chat-empty">
-              <p className="serif">Ask it something its documents cover, then something they don't.</p>
+              <p className="serif">
+                {STATIC
+                  ? "This copy has no server. Pick a question to see the answer the agent gave when it was graded."
+                  : "Ask it something its documents cover, then something they don't."}
+              </p>
             </li>
           )}
           {turns.map((t, i) => (
@@ -105,6 +112,12 @@ export default function Chat() {
             </li>
           ))}
         </ol>
+        {STATIC ? (
+          <p className="chat-form notice">
+            Live chat needs the full app: <span className="mono">docker run -p 7860:7860 -e GROQ_API_KEY=… forgeai</span>, or see
+            the README.
+          </p>
+        ) : (
         <form className="chat-form" onSubmit={submit}>
           <label className="visually-hidden" htmlFor="msg">
             Message
@@ -126,6 +139,7 @@ export default function Chat() {
             Send <span aria-hidden>→</span>
           </button>
         </form>
+        )}
       </section>
     </div>
   );
@@ -140,8 +154,8 @@ function Answer({ a }: { a: AgentAnswer }) {
         <ul className="trace">
           {a.tool_calls.map((t, i) => (
             <li key={i} className="mono">
-              <span className="heat">{t.name}</span>({JSON.stringify(t.args)}) → {t.result.slice(0, 140)}
-              {t.result.length > 140 ? "…" : ""}
+              <span className="heat">{t.name}</span>({typeof t.args === "string" ? t.args : JSON.stringify(t.args)})
+              {t.result && ` → ${t.result.slice(0, 140)}${t.result.length > 140 ? "…" : ""}`}
             </li>
           ))}
         </ul>
@@ -158,7 +172,19 @@ function Answer({ a }: { a: AgentAnswer }) {
         </ul>
       )}
       <p className="turn-foot label mono">
-        {a.confidence} confidence · {a.seconds}s · {a.retrieved.length} passages
+        {a.recorded ? (
+          <>
+            recorded in the final evaluation ·{" "}
+            <span className={a.recorded.passed ? "" : "fail"}>
+              {a.recorded.passed ? "passed" : `failed: ${a.recorded.reasons.join("; ")}`}
+            </span>{" "}
+            ·{" "}
+          </>
+        ) : (
+          `${a.confidence} confidence · `
+        )}
+        {!a.recorded && `${a.seconds}s · `}
+        {a.retrieved.length} passages
         {a.contract_errors.length > 0 && <span className="fail"> · {a.contract_errors.join("; ")}</span>}
       </p>
     </div>

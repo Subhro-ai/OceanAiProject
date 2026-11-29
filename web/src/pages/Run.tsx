@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import { CiBar, ScoreDelta } from "../components/Score";
-import { api, pct } from "../lib/api";
+import { api, downloadUrl, pct } from "../lib/api";
 import { useLineReveal, useScrollReveal } from "../lib/motion";
 import { diffLines, markdown } from "../lib/text";
 
@@ -55,10 +55,10 @@ export default function Run() {
             <Link to={`/runs/${run.name}/chat`} className="btn btn-heat">
               Talk to this agent <span aria-hidden>→</span>
             </Link>
-            <a className="btn" href={`/api/runs/${run.name}/download/agent.json`}>
+            <a className="btn" href={downloadUrl(run.name, "agent.json")} download>
               agent.json
             </a>
-            <a className="btn" href={`/api/runs/${run.name}/download/report.md`}>
+            <a className="btn" href={downloadUrl(run.name, "report.md")} download>
               report.md
             </a>
           </div>
