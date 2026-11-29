@@ -144,6 +144,7 @@ def build(
 ):
     """Run the whole factory: interview, generate, test, fix, report."""
     from forge.intake.interviewer import auto_answer
+    from forge.llm import BudgetExceeded
     from forge.optimize.loop import Budget
     from forge.pipeline import build as run_build
 
@@ -165,10 +166,16 @@ def build(
             d = data["dev"]
             console.print(f"[bold]iteration {data['n']}[/bold] dev {d['passed']}/{d['n']}  {data['note']}")
 
-    res = run_build(brief_text, docs_dir, out, ask=auto_answer if auto else cli_ask,
-                    approve=None if auto else cli_approve,
-                    budget=Budget(max_tokens=max_tokens, max_minutes=max_minutes), seed=seed,
-                    tournament=tournament, emit=emit)
+    try:
+        res = run_build(brief_text, docs_dir, out, ask=auto_answer if auto else cli_ask,
+                        approve=None if auto else cli_approve,
+                        budget=Budget(max_tokens=max_tokens, max_minutes=max_minutes), seed=seed,
+                        tournament=tournament, emit=emit)
+    except BudgetExceeded as e:
+        # ran out before there was anything to report; finished calls are cached, so a rerun resumes cheaply
+        console.print(f"[red]stopped before a report could be written:[/red] {e}\n"
+                      f"rerun the same command later; completed model calls replay from the cache")
+        raise typer.Exit(2)
     base, final = res["scorecards"]
     console.print(f"\n[bold]{base.line()}[/bold]\n[bold]{final.line()}[/bold]\nstopped: {res['summary']['stop_reason']}")
     console.print(f"[green]artifacts in[/green] {out}")

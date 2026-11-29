@@ -20,6 +20,11 @@ class BudgetExceeded(RuntimeError):
     pass
 
 
+class QuotaExhausted(BudgetExceeded):
+    """The provider's daily allowance is used up (Groq free tier: tokens/requests per day). Retrying
+    for minutes or hours won't help a run, so it is treated like the run's own token budget."""
+
+
 class GenerationRejected(RuntimeError):
     """The provider refused to return what the model wrote (Groq: 'Parsing failed', usually a
     gpt-oss reply that looked like a malformed tool call). The raw text is often attached."""
@@ -220,6 +225,9 @@ class LLM:
                 limiter.settle(slot, resp.usage.total_tokens if resp.usage else 0)
                 return resp
             except openai.RateLimitError as e:
+                if _daily_limit(e):
+                    limiter.settle(slot, 0)
+                    raise QuotaExhausted(f"{model}: provider daily limit reached") from e
                 err, wait = e, max(_retry_after(e) or 0, delay)
             except (openai.APIConnectionError, openai.APITimeoutError, openai.InternalServerError) as e:
                 err, wait = e, delay
@@ -275,6 +283,11 @@ def _failed_generation(e: openai.BadRequestError) -> str | None:
     if "failed_generation" in body:
         return str(body.get("failed_generation") or "")
     return "" if "parsing failed" in str(e).lower() else None
+
+
+def _daily_limit(e: openai.RateLimitError) -> bool:
+    msg = str(e).lower()
+    return "per day" in msg or "(tpd)" in msg or "(rpd)" in msg
 
 
 def _retry_after(e: openai.RateLimitError) -> float | None:

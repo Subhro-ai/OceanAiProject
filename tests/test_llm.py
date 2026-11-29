@@ -155,3 +155,26 @@ def test_other_bad_requests_still_raise(tmp_path):
     llm.client.chat.completions.create = bad
     with pytest.raises(openai.BadRequestError):
         llm.chat("agent", [{"role": "user", "content": "x"}])
+
+
+def test_daily_limit_stops_instead_of_retrying(tmp_path):
+    import httpx
+    import openai
+    import pytest
+
+    from forge.llm import BudgetExceeded
+
+    llm, _ = make_llm(tmp_path, [])
+    calls = {"n": 0}
+
+    def tpd(**kw):
+        calls["n"] += 1
+        raise openai.RateLimitError(
+            "Rate limit reached for model on tokens per day (TPD): Limit 200000, Used 199474",
+            response=httpx.Response(429, request=httpx.Request("POST", "http://x")), body=None)
+
+    llm.client.chat.completions.create = tpd
+    with pytest.raises(BudgetExceeded):
+        llm.chat("agent", [{"role": "user", "content": "x"}])
+    assert calls["n"] == 1
+
