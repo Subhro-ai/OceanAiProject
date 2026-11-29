@@ -113,7 +113,7 @@ class LLM:
     ):
         self.settings = settings or load_settings()
         p = self.settings.provider
-        self.client = openai.OpenAI(base_url=p.base_url, api_key=p.api_key, max_retries=0, timeout=120)
+        self.client = openai.OpenAI(base_url=p.base_url, api_key=p.api_key, max_retries=0, timeout=p.timeout)
         self._limiters: dict[str, _RateLimiter] = {}
         self.usage = Usage()
         self.trace_path = trace_path

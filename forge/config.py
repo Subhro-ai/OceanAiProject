@@ -23,6 +23,8 @@ class Provider:
     # requests / tokens per minute we allow ourselves per model; free tiers are strict
     rpm: int = 0
     tpm: int = 0
+    # seconds per request; local models can take minutes to load on first use
+    timeout: float = 120
     # extra request params keyed by model-name prefix
     extra: dict[str, dict] = field(default_factory=dict)
 
@@ -71,6 +73,7 @@ PROVIDERS = {
             "judge": "llama3.2:3b",
             "critic": "qwen2.5:3b",
         },
+        timeout=600,
     ),
 }
 
