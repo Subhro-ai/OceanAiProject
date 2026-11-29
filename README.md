@@ -130,7 +130,7 @@ for a single role):
 Groq's free tier allows about 8k tokens per minute and 200k tokens per day per model, so roles are spread over three
 models and the client paces itself. A full run takes 20-40 minutes, most of it waiting on the agent model's per-minute
 limit, and uses 100-180k agent tokens: about one full run per day on a free key. `--max-tokens` stops a run cleanly
-before that (no new iteration starts past the budget, and one cut off by the hard limit is discarded, never half-applied). On a paid tier raise the
+before that (no new iteration starts past the budget, and one cut off by the hard limit is discarded, never half-applied). If a run can't finish after the agent has been\ngenerated (daily limit, budget, a crash), it still saves `agent.json` and a partial `report.md` saying how far it got. On a paid tier raise the
 pacing with `FORGE_RPM` / `FORGE_TPM`.
 
 Small models fail in mundane ways, and a run is expected to survive them: replies that aren't valid JSON are repaired

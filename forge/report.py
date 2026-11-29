@@ -226,3 +226,40 @@ def write_report(run: Path) -> Path:
     p = run / "report.md"
     p.write_text(render(run), encoding="utf-8")
     return p
+
+
+def write_partial_report(run: Path, stage: str, reason: str, graded: list[dict]) -> Path:
+    """report.md for a run that stopped after its agent was generated."""
+    req = _load(run / "requirements.json", {})
+    agent = AgentSpec.load(run / "agent.json")
+    evals = _load(run / "evals.json")
+    o = [f"# ForgeAI partial report: {agent.name}", "", f"> {req.get('brief', '').strip()}", "",
+         "## The run did not finish", "",
+         f"It stopped during the **{stage}** stage: {reason}", "",
+         "A finished run reports scores, failure diagnoses and a judge audit. This one has no final score, "
+         "so do not treat the agent as tested.", "",
+         "## What there is", "",
+         f"- `agent.json` (version {agent.version}), which the chat runner loads like any other: `forge chat <this folder>`",
+         "- `requirements.md`",
+         f"- `evals.json`, {len(evals['cases'])} cases" if evals else "- no eval set: the run stopped before one was written",
+         ""]
+    if gaps := req.get("gaps"):
+        o += ["## What the documents do not cover", "", "The agent is told to refuse these:", ""]
+        o += [f"- {g['topic']}" for g in gaps] + [""]
+
+    o += ["## What was graded", ""]
+    if graded:
+        failed = [g for g in graded if not g["passed"]]
+        total = sum(c["split"] == "dev" for c in evals["cases"]) if evals else len(graded)
+        o += [f"{len(graded) - len(failed)} of {len(graded)} graded cases passed on the first version of the agent, "
+              f"out of {total} dev cases. This is not a score: the rest were never run.", ""]
+        o += [f"- failed: {g['question']} ({'; '.join(g['reasons'])})" for g in failed]
+    else:
+        o.append("No eval case was graded.")
+
+    o += ["", "## To finish", "",
+          "Run the same command again; finished model calls replay from the cache. After a provider's daily limit, "
+          "wait for the allowance to refill first, or set `FORGE_PROVIDER=ollama` to start again on local models.", ""]
+    p = run / "report.md"
+    p.write_text("\n".join(o), encoding="utf-8")
+    return p

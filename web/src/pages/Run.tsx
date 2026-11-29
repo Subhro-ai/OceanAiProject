@@ -39,6 +39,11 @@ export default function Run() {
   const base = sc.baseline ?? {};
   const fin = sc.final ?? {};
   const agent = run.agent ?? {};
+  // a regression replay, or a run stopped after the agent was generated: no scores, and nothing here "passed"
+  const scored = Boolean(run.scorecard);
+  const sections = ["iterations", "failing", "agent", "evals", "judge", "report"].filter((s) =>
+    s === "evals" ? run.evals : scored || s === "agent" || s === "report",
+  );
 
   return (
     <div className="runpage" ref={page}>
@@ -50,7 +55,7 @@ export default function Run() {
               <span>{agent.name}</span>
             </span>
           </h1>
-          <blockquote className="brief serif">“{run.requirements?.brief}”</blockquote>
+          {run.requirements?.brief && <blockquote className="brief serif">“{run.requirements.brief}”</blockquote>}
           <div className="run-actions">
             <Link to={`/runs/${run.name}/chat`} className="btn btn-heat">
               Talk to this agent <span aria-hidden>→</span>
@@ -64,40 +69,53 @@ export default function Run() {
           </div>
         </div>
         <div className="run-hero-score">
-          <p className="label">Final score, all cases</p>
-          <ScoreDelta baseline={base.overall} final={fin.overall} size="xl" />
-          <dl className="splits">
-            <div>
-              <dt className="label">dev · optimizer saw these</dt>
-              <dd>{fin.dev && <CiBar bucket={fin.dev} baseline={base.dev} />}</dd>
-            </div>
-            <div>
-              <dt className="label">holdout · never shown to it</dt>
-              <dd>{fin.holdout?.n ? <CiBar bucket={fin.holdout} baseline={base.holdout} /> : <span className="label">none</span>}</dd>
-            </div>
-          </dl>
-          <p className="section-aside">Stopped: {sc.stop_reason}</p>
+          {!scored && (
+            <p className="notice">
+              {run.regression
+                ? "A replay of an earlier eval set after the documents changed, so it has no score of its own."
+                : "This run stopped before it finished, so the agent has no score. The report says how far it got."}
+            </p>
+          )}
+          {scored && (
+            <>
+              <p className="label">Final score, all cases</p>
+              <ScoreDelta baseline={base.overall} final={fin.overall} size="xl" />
+              <dl className="splits">
+                <div>
+                  <dt className="label">dev · optimizer saw these</dt>
+                  <dd>{fin.dev && <CiBar bucket={fin.dev} baseline={base.dev} />}</dd>
+                </div>
+                <div>
+                  <dt className="label">holdout · never shown to it</dt>
+                  <dd>{fin.holdout?.n ? <CiBar bucket={fin.holdout} baseline={base.holdout} /> : <span className="label">none</span>}</dd>
+                </div>
+              </dl>
+              <p className="section-aside">Stopped: {sc.stop_reason}</p>
+            </>
+          )}
         </div>
       </section>
 
-      <section className="metrics" aria-label="Metrics before and after">
-        {METRICS.map(([k, label, higherBetter]) => {
-          const b = base.metrics?.[k];
-          const f = fin.metrics?.[k];
-          const better = b != null && f != null && (higherBetter ? f > b : f < b);
-          const worse = b != null && f != null && (higherBetter ? f < b : f > b);
-          return (
-            <div className="metric" key={k} data-reveal>
-              <span className="label">{label}</span>
-              <span className={`mono metric-val ${better ? "up" : worse ? "down" : ""}`}>{pct(f)}</span>
-              <span className="mono metric-base">was {pct(b)}</span>
-            </div>
-          );
-        })}
-      </section>
+      {scored && (
+        <section className="metrics" aria-label="Metrics before and after">
+          {METRICS.map(([k, label, higherBetter]) => {
+            const b = base.metrics?.[k];
+            const f = fin.metrics?.[k];
+            const better = b != null && f != null && (higherBetter ? f > b : f < b);
+            const worse = b != null && f != null && (higherBetter ? f < b : f > b);
+            return (
+              <div className="metric" key={k} data-reveal>
+                <span className="label">{label}</span>
+                <span className={`mono metric-val ${better ? "up" : worse ? "down" : ""}`}>{pct(f)}</span>
+                <span className="mono metric-base">was {pct(b)}</span>
+              </div>
+            );
+          })}
+        </section>
+      )}
 
       <nav className="subnav" aria-label="Sections">
-        {["iterations", "failing", "agent", "evals", "judge", "report"].map((s) => (
+        {sections.map((s) => (
           <a key={s} href={`#${s}`}>
             {s === "failing" ? "still failing" : s}
           </a>
@@ -105,10 +123,10 @@ export default function Run() {
       </nav>
 
       {run.tournament && <Tournament t={run.tournament} />}
-      <Iterations its={run.iterations} />
-      <Failing results={[...run.results.final_dev, ...run.results.holdout]} />
+      {scored && <Iterations its={run.iterations} />}
+      {scored && <Failing results={[...run.results.final_dev, ...run.results.holdout]} />}
       <AgentSection run={run} />
-      <Evals evals={run.evals} />
+      {run.evals && <Evals evals={run.evals} />}
       <Judge audit={run.audit} overrules={fin.metrics?.judge_overrules_per_case} />
 
       <section className="section" id="report">

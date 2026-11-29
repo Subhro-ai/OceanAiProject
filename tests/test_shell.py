@@ -1,5 +1,6 @@
 """The interactive session, driven through a pipe like a person typing at the prompt."""
 
+import pytest
 from prompt_toolkit.application import create_app_session
 from prompt_toolkit.input import create_pipe_input
 from prompt_toolkit.output import DummyOutput
@@ -91,3 +92,40 @@ def test_logo_static_off_terminal_and_fits_its_width():
     narrow = Console(width=40, force_terminal=False, color_system=None, record=True)
     logo.show(narrow)
     assert "FORGE AI" in narrow.export_text()
+
+
+def test_a_run_cut_short_still_leaves_an_agent_and_a_report(monkeypatch, tmp_path):
+    from forge.agent.spec import AgentSpec
+    from forge.llm import QuotaExhausted
+    from forge.pipeline import Incomplete
+
+    def stops_while_grading(brief, docs_dir, out, ask, approve, budget, seed, tournament, emit, progress):
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "requirements.json").write_text('{"brief": "answer leave questions", "gaps": [{"topic": "payroll"}]}')
+        (out / "scorecard.json").write_text("{}")  # left by an earlier run in the same folder
+        progress["spec"] = AgentSpec(name="Leave helper", description="d", prompt_sections={}, docs_dir=".")
+        emit("stage", {"name": "baseline", "status": "start"})
+        emit("case", {"label": "iter0", "passed": False, "question": "How long is leave?", "reasons": ["missing facts"]})
+        raise QuotaExhausted("some-model: provider daily limit reached")
+
+    monkeypatch.setattr(forge.pipeline, "_run", stops_while_grading)
+    with pytest.raises(Incomplete) as stopped:
+        forge.pipeline.build("answer leave questions", tmp_path, tmp_path / "run")
+
+    assert stopped.value.reason == "some-model: provider daily limit reached"
+    run = tmp_path / "run"
+    assert AgentSpec.load(run / "agent.json").name == "Leave helper"
+    assert not (run / "scorecard.json").exists()
+    report = (run / "report.md").read_text(encoding="utf-8")
+    assert "stopped during the **baseline** stage" in report and "- payroll" in report
+    assert "0 of 1 graded cases passed" in report and "failed: How long is leave? (missing facts)" in report
+
+
+def test_a_failure_before_any_agent_exists_is_raised_as_is(monkeypatch, tmp_path):
+    def stops_at_once(*args):
+        raise BudgetExceeded("out of tokens")
+
+    monkeypatch.setattr(forge.pipeline, "_run", stops_at_once)
+    with pytest.raises(BudgetExceeded):
+        forge.pipeline.build("brief", tmp_path, tmp_path / "run")
+    assert not (tmp_path / "run").exists()

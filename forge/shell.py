@@ -463,6 +463,7 @@ class Shell:
         from forge.intake.interviewer import auto_answer
         from forge.llm import BudgetExceeded
         from forge.optimize.loop import Budget
+        from forge.pipeline import Incomplete
         from forge.pipeline import build as run_build
 
         out = default_out(source, docs_dir)
@@ -489,6 +490,11 @@ class Shell:
             res = run_build(brief, docs_dir, out, ask=paused(self._ask_inline) if interactive else auto_answer,
                             approve=paused(self._approve_inline) if interactive else None,
                             budget=Budget(max_tokens=max_tokens), tournament=tournament, emit=view.on_event)
+        except Incomplete as e:
+            self.build_tokens += view.tokens
+            self.run = out
+            raise Cancelled(f"stopped before the run finished: {e.reason}. The agent and a partial report are saved: "
+                            f"/report shows how far it got, /chat talks to the agent")
         except BudgetExceeded as e:
             self.build_tokens += view.tokens
             raise Cancelled(f"stopped before a report could be written: {e}. Rerun later; finished calls replay from the cache")

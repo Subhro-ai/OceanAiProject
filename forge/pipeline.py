@@ -19,12 +19,12 @@ from forge.intake.groundability import apply_groundability
 from forge.intake.interviewer import AskFn, auto_answer, interview
 from forge.intake.profile import profile_documents
 from forge.intake.requirements import Requirements
-from forge.llm import LLM
+from forge.llm import LLM, BudgetExceeded
 from forge.optimize.loop import Budget, optimize
 from forge.optimize.tournament import run_tournament
 from forge.rag.chunker import ChunkingConfig, chunk_all
 from forge.rag.index import Index
-from forge.report import write_report
+from forge.report import write_partial_report, write_report
 from forge.runtime.agent import Agent
 
 Emit = Callable[[str, dict], None]
@@ -41,6 +41,14 @@ def _write(path: Path, data):
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
 
 
+class Incomplete(RuntimeError):
+    """The run stopped after an agent had been generated. The agent and a partial report are on disk."""
+
+    def __init__(self, reason: str, out: Path):
+        super().__init__(f"{reason}. The agent and a partial report are in {out}")
+        self.reason, self.out = reason, out
+
+
 def build(
     brief: str,
     docs_dir: Path,
@@ -52,6 +60,41 @@ def build(
     tournament: int = 0,
     emit: Emit = lambda kind, data: None,
 ) -> dict:
+    """Run the whole factory. Once an agent exists, a run that can't finish (daily limit, budget,
+    a crash) still leaves that agent on disk with a report of how far it got."""
+    progress = {"stage": "intake", "spec": None, "evals": False, "looped": False, "scored": False, "graded": []}
+
+    def track(kind, data):
+        if kind == "stage" and data["status"] == "start":
+            progress["stage"] = data["name"]
+        elif kind == "case" and data["label"] == "iter0":
+            progress["graded"].append(data)
+        emit(kind, data)
+
+    try:
+        return _run(brief, docs_dir, out, ask, approve, budget, seed, tournament, track, progress)
+    except Exception as e:
+        if progress["spec"] is None:
+            raise
+        reason = str(e) if isinstance(e, BudgetExceeded) else f"{type(e).__name__}: {e}"
+        _keep_partial(out, progress, reason)
+        raise Incomplete(reason, out) from e
+
+
+def _keep_partial(out: Path, progress: dict, reason: str):
+    # left over from an earlier run in the same folder, these would describe a different agent
+    stale = [] if progress["scored"] else [out / "scorecard.json", out / "judge_audit.json"]
+    if not progress["looped"]:
+        stale += [out / "iterations.jsonl", out / "final_diagnoses.json", *(out / "results").glob("*.json")]
+    if not progress["evals"]:
+        stale.append(out / "evals.json")
+    for path in stale:
+        path.unlink(missing_ok=True)
+    progress["spec"].save(out / "agent.json")
+    write_partial_report(out, progress["stage"], reason, progress["graded"])
+
+
+def _run(brief, docs_dir, out, ask, approve, budget, seed, tournament, emit, progress) -> dict:
     t_start = time.monotonic()
     out.mkdir(parents=True, exist_ok=True)
     budget = budget or Budget()
@@ -92,6 +135,7 @@ def build(
     spec = generate_agent(llm, req, documents, docs_dir)
     spec.ignored_files = brief_copies
     spec.save(out / "agents" / "agent.v1.json")
+    progress["spec"] = spec
     # tool selection can turn a tool-served topic back into a gap
     _write(out / "requirements.json", req)
     _write(out / "requirements.md", req.to_markdown())
@@ -100,6 +144,7 @@ def build(
     stage("evals")
     es = build_evals(llm, req, documents, spec.tools, seed=seed)
     _write(out / "evals.json", es)
+    progress["evals"] = True
     stage("evals", "done", **es.summary())
 
     judge = Judge(llm)
@@ -109,6 +154,7 @@ def build(
         spec, tour = run_tournament(llm, judge, make_agent, spec, req, documents, es.split("dev"), n_candidates=tournament)
         _write(out / "tournament.json", tour)
         spec.save(out / "agents" / "agent.v1.json")
+        progress["spec"] = spec
         stage("tournament", "done", winner=tour.winner, entries=[e.model_dump() for e in tour.entries])
 
     loop = optimize(llm, judge, make_agent, spec, req,
@@ -116,6 +162,7 @@ def build(
 
     best = loop.best_spec
     best.save(out / "agent.json")
+    progress["spec"] = best
     for n, s in loop.specs.items():
         if n:
             s.save(out / "agents" / f"agent.iter{n}.json")
@@ -127,6 +174,7 @@ def build(
     with (out / "iterations.jsonl").open("w", encoding="utf-8") as f:
         for it in loop.iterations:
             f.write(it.model_dump_json() + "\n")
+    progress["looped"] = True
 
     stage("audit")
     final_dev = next((loop.dev_results[it.n] for it in reversed(loop.iterations) if it.kept), loop.dev_results[0])
@@ -148,6 +196,7 @@ def build(
         "minutes": round((time.monotonic() - t_start) / 60, 1),
     }
     _write(out / "scorecard.json", summary)
+    progress["scored"] = True
     write_report(out)
     stage("done", "done", baseline=base_sc.line(), final=final_sc.line(), stop_reason=loop.stop_reason)
     return {"loop": loop, "requirements": req, "evals": es, "audit": audit, "scorecards": (base_sc, final_sc),

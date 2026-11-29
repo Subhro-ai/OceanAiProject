@@ -4,6 +4,7 @@ from pathlib import Path
 import typer
 from rich.console import Console
 from rich.markdown import Markdown
+from rich.markup import escape
 from rich.prompt import Prompt
 from rich.table import Table
 
@@ -148,6 +149,7 @@ def build(
     from forge.intake.interviewer import auto_answer
     from forge.llm import BudgetExceeded
     from forge.optimize.loop import Budget
+    from forge.pipeline import Incomplete
     from forge.pipeline import build as run_build
 
     brief_text, docs_dir = resolve_inputs(source, brief, docs)
@@ -173,6 +175,11 @@ def build(
                         approve=None if auto else cli_approve,
                         budget=Budget(max_tokens=max_tokens, max_minutes=max_minutes), seed=seed,
                         tournament=tournament, emit=emit)
+    except Incomplete as e:
+        console.print(f"[red]stopped before the run finished:[/red] {escape(e.reason)}\n"
+                      f"the agent (not fully tested) and a partial report are in {escape(str(e.out))}\n"
+                      f"rerun the same command later; completed model calls replay from the cache")
+        raise typer.Exit(2)
     except BudgetExceeded as e:
         # ran out before there was anything to report; finished calls are cached, so a rerun resumes cheaply
         console.print(f"[red]stopped before a report could be written:[/red] {e}\n"

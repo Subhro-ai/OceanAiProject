@@ -134,7 +134,7 @@ async def start_build(
 
     def work():
         from forge.intake.interviewer import auto_answer
-        from forge.pipeline import build
+        from forge.pipeline import Incomplete, build
 
         try:
             build(brief, docs_dir, RUNS / name,
@@ -143,6 +143,10 @@ async def start_build(
                   budget=Budget(max_minutes=max_minutes or None), tournament=tournament, emit=job.emit)
             job.status = "done"
             job.emit("finished", {"run": name})
+        except Incomplete as e:
+            job.status = "error"
+            message = f"{e.reason[:300]}. The untested agent and a partial report are saved as run {name}."
+            job.emit("error", {"message": message, "run": name})
         except Exception as e:
             job.status = "error"
             job.emit("error", {"message": str(e)[:500]})
