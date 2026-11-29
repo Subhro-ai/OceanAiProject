@@ -299,6 +299,8 @@ _LLM: LLM | None = None
 def _agent(name: str) -> Agent:
     global _LLM
     p = _run_dir(name) / "agent.json"
+    if not p.exists():
+        raise HTTPException(404, "this run has no finished agent yet")
     mtime = p.stat().st_mtime
     if name not in _AGENTS or _AGENTS[name][0] != mtime:
         _LLM = _LLM or LLM()

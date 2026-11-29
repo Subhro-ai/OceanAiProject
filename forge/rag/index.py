@@ -1,4 +1,5 @@
 import hashlib
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -41,7 +42,7 @@ class FastEmbedder:
         if cls._model is None:
             from fastembed import TextEmbedding
 
-            cls._model = TextEmbedding(EMBED_MODEL)
+            cls._model = TextEmbedding(EMBED_MODEL, cache_dir=os.getenv("FASTEMBED_CACHE_PATH"))
         return cls._model
 
     def embed(self, texts: list[str]) -> np.ndarray:

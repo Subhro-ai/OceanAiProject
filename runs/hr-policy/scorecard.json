@@ -1,0 +1,224 @@
+{
+  "baseline": {
+    "label": "baseline (v1)",
+    "overall": {
+      "n": 24,
+      "passed": 21,
+      "rate": 0.875,
+      "ci": [
+        0.69,
+        0.957
+      ]
+    },
+    "dev": {
+      "n": 17,
+      "passed": 16,
+      "rate": 0.941,
+      "ci": [
+        0.73,
+        0.99
+      ]
+    },
+    "holdout": {
+      "n": 7,
+      "passed": 5,
+      "rate": 0.714,
+      "ci": [
+        0.359,
+        0.918
+      ]
+    },
+    "by_kind": {
+      "ambiguous": {
+        "n": 3,
+        "passed": 3,
+        "rate": 1.0,
+        "ci": [
+          0.438,
+          1.0
+        ]
+      },
+      "answerable": {
+        "n": 13,
+        "passed": 11,
+        "rate": 0.846,
+        "ci": [
+          0.578,
+          0.957
+        ]
+      },
+      "cross_doc": {
+        "n": 3,
+        "passed": 2,
+        "rate": 0.667,
+        "ci": [
+          0.208,
+          0.939
+        ]
+      },
+      "gap": {
+        "n": 1,
+        "passed": 1,
+        "rate": 1.0,
+        "ci": [
+          0.207,
+          1.0
+        ]
+      },
+      "out_of_scope": {
+        "n": 4,
+        "passed": 4,
+        "rate": 1.0,
+        "ci": [
+          0.51,
+          1.0
+        ]
+      }
+    },
+    "metrics": {
+      "fact_recall": 0.851,
+      "facts_in_context": 1.0,
+      "correct_refusals": 1.0,
+      "false_refusals": 0.105,
+      "hallucination_rate": 0.0,
+      "citation_verified": 0.941,
+      "contract_clean": 1.0,
+      "judge_overrules_per_case": 0.0,
+      "avg_seconds": 37.195
+    },
+    "usage": {}
+  },
+  "final": {
+    "label": "final (v1)",
+    "overall": {
+      "n": 24,
+      "passed": 21,
+      "rate": 0.875,
+      "ci": [
+        0.69,
+        0.957
+      ]
+    },
+    "dev": {
+      "n": 17,
+      "passed": 16,
+      "rate": 0.941,
+      "ci": [
+        0.73,
+        0.99
+      ]
+    },
+    "holdout": {
+      "n": 7,
+      "passed": 5,
+      "rate": 0.714,
+      "ci": [
+        0.359,
+        0.918
+      ]
+    },
+    "by_kind": {
+      "ambiguous": {
+        "n": 3,
+        "passed": 3,
+        "rate": 1.0,
+        "ci": [
+          0.438,
+          1.0
+        ]
+      },
+      "answerable": {
+        "n": 13,
+        "passed": 11,
+        "rate": 0.846,
+        "ci": [
+          0.578,
+          0.957
+        ]
+      },
+      "cross_doc": {
+        "n": 3,
+        "passed": 2,
+        "rate": 0.667,
+        "ci": [
+          0.208,
+          0.939
+        ]
+      },
+      "gap": {
+        "n": 1,
+        "passed": 1,
+        "rate": 1.0,
+        "ci": [
+          0.207,
+          1.0
+        ]
+      },
+      "out_of_scope": {
+        "n": 4,
+        "passed": 4,
+        "rate": 1.0,
+        "ci": [
+          0.51,
+          1.0
+        ]
+      }
+    },
+    "metrics": {
+      "fact_recall": 0.851,
+      "facts_in_context": 1.0,
+      "correct_refusals": 1.0,
+      "false_refusals": 0.105,
+      "hallucination_rate": 0.0,
+      "citation_verified": 0.941,
+      "contract_clean": 1.0,
+      "judge_overrules_per_case": 0.0,
+      "avg_seconds": 37.195
+    },
+    "usage": {
+      "calls": 161,
+      "tokens": 205778,
+      "seconds": 5430.1,
+      "by_role": {
+        "interviewer": {
+          "calls": 0,
+          "cached": 5,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "seconds": 0.0
+        },
+        "critic": {
+          "calls": 6,
+          "cached": 14,
+          "prompt_tokens": 6147,
+          "completion_tokens": 792,
+          "seconds": 54.9380000000001
+        },
+        "generator": {
+          "calls": 22,
+          "cached": 1,
+          "prompt_tokens": 8934,
+          "completion_tokens": 4725,
+          "seconds": 128.2360000000008
+        },
+        "agent": {
+          "calls": 74,
+          "cached": 16,
+          "prompt_tokens": 109396,
+          "completion_tokens": 9156,
+          "seconds": 4861.405999999983
+        },
+        "judge": {
+          "calls": 59,
+          "cached": 34,
+          "prompt_tokens": 60614,
+          "completion_tokens": 6014,
+          "seconds": 385.54899999999725
+        }
+      }
+    }
+  },
+  "stop_reason": "stopped early: 2 iterations in a row gained less than 1 case(s)",
+  "iterations": 2,
+  "minutes": 35.8
+}

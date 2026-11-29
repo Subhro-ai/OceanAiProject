@@ -99,6 +99,10 @@ def render(run: Path) -> str:
             win = " (winner)" if e["strategy"] == tour["winner"] else ""
             o.append(f"| {e['strategy']}{win} | {e['passed']}/{e['n']} | {e['hallucinations']} | {e['wrong_refusals']} "
                      f"| {', '.join(e['failed_cases']) or '-'} |")
+        keys = {(e["passed"], e["hallucinations"], e["wrong_refusals"]) for e in tour["entries"]}
+        if len(keys) == 1:
+            o.append("\nAll candidates scored the same, so this sample could not separate them; the balanced prompt was "
+                     "kept as the default. A larger or harder sample would be needed to tell them apart.")
         o.append("")
 
     # what still fails
@@ -120,6 +124,12 @@ def render(run: Path) -> str:
         for d in _load(run / "final_diagnoses.json", []) or []:
             if d.get("why"):
                 diag_text[d["case_id"]] = d["why"]
+        dev_cats = {classify(r)[0] for r in final_dev if not r.passed}
+        hold_only = sorted({classify(r)[0] for r in hold_final if not r.passed} - dev_cats)
+        if hold_only:
+            o += [f"Holdout failures include {', '.join(c.replace('_', ' ') for c in hold_only)}, a category that did not "
+                  "appear among the dev failures. The optimizer only sees dev failures, so it never had the chance to target "
+                  "these; that gap is what the holdout split exists to expose.", ""]
         for cat, items in sorted(by_cat.items(), key=lambda kv: -len(kv[1])):
             o += [f"**{cat.replace('_', ' ')}** ({CATEGORY_TEXT[cat]})", ""]
             for r, detail in items:

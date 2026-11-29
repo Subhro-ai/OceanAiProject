@@ -1,0 +1,45 @@
+{
+  "entries": [
+    {
+      "strategy": "balanced",
+      "passed": 7,
+      "n": 8,
+      "hallucinations": 0,
+      "wrong_refusals": 0,
+      "failed_cases": [
+        "cro-14"
+      ]
+    },
+    {
+      "strategy": "strict",
+      "passed": 7,
+      "n": 8,
+      "hallucinations": 0,
+      "wrong_refusals": 0,
+      "failed_cases": [
+        "cro-14"
+      ]
+    },
+    {
+      "strategy": "helpful",
+      "passed": 7,
+      "n": 8,
+      "hallucinations": 0,
+      "wrong_refusals": 0,
+      "failed_cases": [
+        "cro-14"
+      ]
+    }
+  ],
+  "winner": "balanced",
+  "sample": [
+    "amb-17",
+    "ans-01",
+    "cro-14",
+    "gap-22",
+    "out-19",
+    "amb-18",
+    "ans-02",
+    "cro-15"
+  ]
+}

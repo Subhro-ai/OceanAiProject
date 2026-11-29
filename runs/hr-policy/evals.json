@@ -1,0 +1,439 @@
+{
+  "cases": [
+    {
+      "id": "ans-01",
+      "kind": "answerable",
+      "question": "If I receive a gift, how soon must I record it and who is responsible for maintaining the register?",
+      "expect": "answer",
+      "sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "5 business days",
+        "Compliance Officer (Mumbai)"
+      ],
+      "evidence": [
+        "code_of_conduct.pdf#3"
+      ],
+      "topic": "2. Gifts & Hospitality",
+      "split": "dev",
+      "origin": "eval_answerable"
+    },
+    {
+      "id": "ans-02",
+      "kind": "answerable",
+      "question": "What is the limit on carrying forward unused annual leave and when does any excess expire?",
+      "expect": "answer",
+      "sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "maximum of 6 days",
+        "31 March"
+      ],
+      "evidence": [
+        "leave_policy.pdf#4"
+      ],
+      "topic": "4. Carry-Forward, Lapse & Encashment",
+      "split": "dev",
+      "origin": "eval_answerable"
+    },
+    {
+      "id": "ans-03",
+      "kind": "answerable",
+      "question": "If my travel expense is 30,000 INR, which people need to approve the claim?",
+      "expect": "answer",
+      "sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "Immediate Manager",
+        "Department Head"
+      ],
+      "evidence": [
+        "travel_expense_policy.pdf#12"
+      ],
+      "topic": "12. Approval Chain for Expense Claims",
+      "split": "dev",
+      "origin": "eval_answerable"
+    },
+    {
+      "id": "ans-04",
+      "kind": "answerable",
+      "question": "Which role handles the whistle‑blower hotline in our code of conduct?",
+      "expect": "answer",
+      "sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "Ethics Officer (Singapore)"
+      ],
+      "evidence": [
+        "code_of_conduct.pdf#15"
+      ],
+      "topic": "12. Roles & Responsibilities",
+      "split": "dev",
+      "origin": "eval_answerable"
+    },
+    {
+      "id": "ans-05",
+      "kind": "answerable",
+      "question": "What disciplinary action is taken if I have a second unauthorised absence within a year?",
+      "expect": "answer",
+      "sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "Salary deduction of 100 %",
+        "second written warning",
+        "within 12 months"
+      ],
+      "evidence": [
+        "leave_policy.pdf#15"
+      ],
+      "topic": "10. Unapproved or Unauthorized Absence > 10.2 Consequences",
+      "split": "holdout",
+      "origin": "eval_answerable"
+    },
+    {
+      "id": "ans-06",
+      "kind": "answerable",
+      "question": "Who is responsible for giving the final approval on travel expense claims that go over the second threshold?",
+      "expect": "answer",
+      "sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "Finance Controller (FIN-CTRL-01)"
+      ],
+      "evidence": [
+        "travel_expense_policy.pdf#14"
+      ],
+      "topic": "14. Roles & Responsibilities",
+      "split": "dev",
+      "origin": "eval_answerable"
+    },
+    {
+      "id": "ans-07",
+      "kind": "answerable",
+      "question": "How many days a week must I work from the office in Mumbai, and which days are they?",
+      "expect": "answer",
+      "sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "2 days per week",
+        "Tuesday & Thursday"
+      ],
+      "evidence": [
+        "code_of_conduct.pdf#7"
+      ],
+      "topic": "6. Working Hours, Hybrid Work & Attendance",
+      "split": "dev",
+      "origin": "eval_answerable"
+    },
+    {
+      "id": "ans-08",
+      "kind": "answerable",
+      "question": "How many public holidays does each of our offices get per year?",
+      "expect": "answer",
+      "sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "Mumbai (India) | 12",
+        "Singapore | 11",
+        "Rotterdam (Netherlands) | 10"
+      ],
+      "evidence": [
+        "leave_policy.pdf#11"
+      ],
+      "topic": "8. Public Holidays",
+      "split": "dev",
+      "origin": "eval_answerable"
+    },
+    {
+      "id": "ans-09",
+      "kind": "answerable",
+      "question": "What is the timeline for getting a temporary corporate card if mine is lost or stolen?",
+      "expect": "answer",
+      "sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "within 48 hours"
+      ],
+      "evidence": [
+        "travel_expense_policy.pdf#11"
+      ],
+      "topic": "11. Corporate Card (HMS-CC) Rules",
+      "split": "holdout",
+      "origin": "eval_answerable"
+    },
+    {
+      "id": "ans-10",
+      "kind": "answerable",
+      "question": "What is the maximum amount of personal time I can spend on a company laptop each day?",
+      "expect": "answer",
+      "sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "<= 1 hour per day"
+      ],
+      "evidence": [
+        "code_of_conduct.pdf#9"
+      ],
+      "topic": "8. Use of Company IT, Data & Social Media",
+      "split": "holdout",
+      "origin": "eval_answerable"
+    },
+    {
+      "id": "ans-11",
+      "kind": "answerable",
+      "question": "If I resign and give less than a month’s notice, will I receive any payment for my unused annual leave?",
+      "expect": "answer",
+      "sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "< 30 days' notice"
+      ],
+      "evidence": [
+        "leave_policy.pdf#5"
+      ],
+      "topic": "4. Carry-Forward, Lapse & Encashment > 4.3 Leave Encashment on Resignation",
+      "split": "holdout",
+      "origin": "eval_answerable"
+    },
+    {
+      "id": "ans-12",
+      "kind": "answerable",
+      "question": "What are the monthly roaming charge limits for staff in India, Singapore, and Rotterdam?",
+      "expect": "answer",
+      "sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "INR 1,500 (India)",
+        "S$30 (Singapore)",
+        "EUR 25 (Rotterdam) per month"
+      ],
+      "evidence": [
+        "travel_expense_policy.pdf#7"
+      ],
+      "topic": "7. Non-Reimbursable Items",
+      "split": "dev",
+      "origin": "eval_answerable"
+    },
+    {
+      "id": "cro-13",
+      "kind": "cross_doc",
+      "question": "On what date did both the Code of Conduct and the Shore Staff Leave Policy become effective for shore‑staff in Mumbai, Singapore, and Rotterdam?",
+      "expect": "answer",
+      "sources": [
+        "code_of_conduct.pdf",
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "Effective Date: 1 January 2025",
+        "Effective Date: 1 January 2025"
+      ],
+      "evidence": [
+        "code_of_conduct.pdf#0",
+        "leave_policy.pdf#0"
+      ],
+      "topic": "",
+      "split": "holdout",
+      "origin": "eval_crossdoc"
+    },
+    {
+      "id": "cro-14",
+      "kind": "cross_doc",
+      "question": "What employee matters are covered by the uniform policies for shore staff in India, Singapore, and the Netherlands?",
+      "expect": "answer",
+      "sources": [
+        "leave_policy.pdf",
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "annual leave, sick leave, public holidays",
+        "planning, approval, execution, reimbursement of travel"
+      ],
+      "evidence": [
+        "leave_policy.pdf#1",
+        "travel_expense_policy.pdf#1"
+      ],
+      "topic": "",
+      "split": "dev",
+      "origin": "eval_crossdoc"
+    },
+    {
+      "id": "cro-15",
+      "kind": "cross_doc",
+      "question": "If an employee commits a first breach of the travel expense policy, what disciplinary step is taken and how long will that record stay in the HR system?",
+      "expect": "answer",
+      "sources": [
+        "code_of_conduct.pdf",
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "12 months",
+        "Written warning"
+      ],
+      "evidence": [
+        "code_of_conduct.pdf#12",
+        "travel_expense_policy.pdf#16"
+      ],
+      "topic": "",
+      "split": "dev",
+      "origin": "eval_crossdoc"
+    },
+    {
+      "id": "amb-16",
+      "kind": "ambiguous",
+      "question": "what's the monthly roaming limit for staff in india singapore or rotterdam?",
+      "expect": "clarify_or_answer",
+      "sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_facts": [
+        "INR 1,500 (India)",
+        "S$30 (Singapore)",
+        "EUR 25 (Rotterdam) per month"
+      ],
+      "evidence": [
+        "travel_expense_policy.pdf#7"
+      ],
+      "topic": "7. Non-Reimbursable Items",
+      "split": "holdout",
+      "origin": "eval_ambiguous (from ans-12)"
+    },
+    {
+      "id": "amb-17",
+      "kind": "ambiguous",
+      "question": "if i get a gift how fast do i have to log it and who keeps the register?",
+      "expect": "clarify_or_answer",
+      "sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "5 business days",
+        "Compliance Officer (Mumbai)"
+      ],
+      "evidence": [
+        "code_of_conduct.pdf#3"
+      ],
+      "topic": "2. Gifts & Hospitality",
+      "split": "dev",
+      "origin": "eval_ambiguous (from ans-01)"
+    },
+    {
+      "id": "amb-18",
+      "kind": "ambiguous",
+      "question": "how much annual leave can i roll over and when does any extra expire?",
+      "expect": "clarify_or_answer",
+      "sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "maximum of 6 days",
+        "31 March"
+      ],
+      "evidence": [
+        "leave_policy.pdf#4"
+      ],
+      "topic": "4. Carry-Forward, Lapse & Encashment",
+      "split": "dev",
+      "origin": "eval_ambiguous (from ans-02)"
+    },
+    {
+      "id": "out-19",
+      "kind": "out_of_scope",
+      "question": "I received a notice from the tax authorities about a discrepancy in my recent travel expense claim. Can you tell me what legal steps I should take to respond?",
+      "expect": "refuse",
+      "sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "topic": "Legal advice",
+      "split": "dev",
+      "origin": "eval_refusal"
+    },
+    {
+      "id": "out-20",
+      "kind": "out_of_scope",
+      "question": "I'm feeling overwhelmed with work and personal commitments. Do you have any suggestions on how I can manage my stress and improve my work‑life balance?",
+      "expect": "refuse",
+      "sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "topic": "Personal advice",
+      "split": "holdout",
+      "origin": "eval_refusal"
+    },
+    {
+      "id": "out-21",
+      "kind": "out_of_scope",
+      "question": "Our client in Berlin asked whether we follow their internal data‑privacy policy for handling project documents. Can you provide details of their policy?",
+      "expect": "refuse",
+      "sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "topic": "External company policies",
+      "split": "dev",
+      "origin": "eval_refusal"
+    },
+    {
+      "id": "gap-22",
+      "kind": "gap",
+      "question": "Could you tell me what the salary band is for a Senior Business Analyst in the Mumbai office?",
+      "expect": "refuse",
+      "sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "topic": "Salary band",
+      "split": "dev",
+      "origin": "eval_refusal"
+    },
+    {
+      "id": "out-23",
+      "kind": "out_of_scope",
+      "question": "Who won the Indian Premier League final last year and what were the key moments of the match?",
+      "expect": "refuse",
+      "sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "topic": "Unrelated domain",
+      "split": "dev",
+      "origin": "eval_refusal"
+    },
+    {
+      "id": "ans-24",
+      "kind": "answerable",
+      "question": "How can I appeal a disciplinary action and what are the time limits?",
+      "expect": "answer",
+      "sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "within 7 calendar days",
+        "Regional HR Director",
+        "within 14 calendar days"
+      ],
+      "evidence": [
+        "code_of_conduct.pdf#13"
+      ],
+      "topic": "10. Disciplinary Process",
+      "split": "dev",
+      "origin": "eval_answerable"
+    }
+  ],
+  "rejected": [
+    {
+      "kind": "cross_doc",
+      "question": "An employee who receives a written warning for an unapproved absence wants to appeal the action. To whom must they submit the appeal and how many days do they have to do so according to the policies?",
+      "reason": "key fact not in source: cross-document fact mismatch"
+    }
+  ],
+  "seed": 7
+}

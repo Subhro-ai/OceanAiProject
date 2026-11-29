@@ -1,0 +1,142 @@
+[
+  {
+    "topic": "Annual leave",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.758,
+    "quote_found": true,
+    "evidence": [
+      "leave_policy.pdf#3",
+      "leave_policy.pdf#4",
+      "leave_policy.pdf#5",
+      "leave_policy.pdf#2"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Sick leave",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.789,
+    "quote_found": true,
+    "evidence": [
+      "leave_policy.pdf#6"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Maternity leave",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.778,
+    "quote_found": true,
+    "evidence": [
+      "leave_policy.pdf#7",
+      "leave_policy.pdf#12"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Paternity leave",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.785,
+    "quote_found": true,
+    "evidence": [
+      "leave_policy.pdf#8"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Travel booking approval",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.824,
+    "quote_found": true,
+    "evidence": [
+      "travel_expense_policy.pdf#3",
+      "travel_expense_policy.pdf#4"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Hotel accommodation limits",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.742,
+    "quote_found": true,
+    "evidence": [
+      "travel_expense_policy.pdf#5",
+      "travel_expense_policy.pdf#5"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Per diem",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.827,
+    "quote_found": true,
+    "evidence": [
+      "travel_expense_policy.pdf#2"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Non‑reimbursable items",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.825,
+    "quote_found": true,
+    "evidence": [
+      "travel_expense_policy.pdf#7"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Gift policy",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.818,
+    "quote_found": true,
+    "evidence": [
+      "code_of_conduct.pdf#2",
+      "code_of_conduct.pdf#3",
+      "code_of_conduct.pdf#13"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Harassment reporting",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.799,
+    "quote_found": true,
+    "evidence": [
+      "code_of_conduct.pdf#6"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Disciplinary steps",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.725,
+    "quote_found": true,
+    "evidence": [
+      "code_of_conduct.pdf#12"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Salary band",
+    "llm_verdict": "unsupported",
+    "final": "unsupported",
+    "max_similarity": 0.662,
+    "quote_found": false,
+    "evidence": [],
+    "reasons": [
+      "missing: information about salary bands, salary ranges, promotion eligibility criteria"
+    ]
+  }
+]

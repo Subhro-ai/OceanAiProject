@@ -1,0 +1,319 @@
+[
+  {
+    "case_id": "ans-05",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "What disciplinary action is taken if I have a second unauthorised absence within a year?",
+    "answer": "If you have a second unauthorised absence within a year, you will receive a written warning and a 100% deduction of your daily basic salary for the day(s) of absence.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Salary deduction of 100 %",
+        "deterministic": false,
+        "llm": true,
+        "span": "100% deduction of your daily basic salary",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      },
+      {
+        "fact": "second written warning",
+        "deterministic": true,
+        "llm": false,
+        "span": "",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "within 12 months",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      }
+    ],
+    "fact_recall": 0.6666666666666666,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [
+      "within a year"
+    ],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "leave_policy.pdf#16",
+      "travel_expense_policy.pdf#19",
+      "code_of_conduct.pdf#13",
+      "code_of_conduct.pdf#14",
+      "leave_policy.pdf#7",
+      "leave_policy.pdf#15"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 60.11
+  },
+  {
+    "case_id": "ans-09",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "What is the timeline for getting a temporary corporate card if mine is lost or stolen?",
+    "answer": "I don’t have that information in the policies; please contact HR.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "within 48 hours",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      }
+    ],
+    "fact_recall": 0.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "travel_expense_policy.pdf#13",
+      "travel_expense_policy.pdf#19",
+      "travel_expense_policy.pdf#12",
+      "leave_policy.pdf#6",
+      "code_of_conduct.pdf#10",
+      "leave_policy.pdf#14"
+    ],
+    "judge_overruled": [],
+    "passed": false,
+    "reasons": [
+      "declined an answerable question"
+    ],
+    "seconds": 60.11
+  },
+  {
+    "case_id": "ans-10",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "What is the maximum amount of personal time I can spend on a company laptop each day?",
+    "answer": "The maximum personal use of a company laptop is 1 hour per day.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "<= 1 hour per day",
+        "deterministic": true,
+        "llm": true,
+        "span": "1 hour per day",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "code_of_conduct.pdf#10",
+      "travel_expense_policy.pdf#10",
+      "leave_policy.pdf#5",
+      "travel_expense_policy.pdf#7",
+      "travel_expense_policy.pdf#13",
+      "code_of_conduct.pdf#8"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 60.97
+  },
+  {
+    "case_id": "ans-11",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "If I resign and give less than a month’s notice, will I receive any payment for my unused annual leave?",
+    "answer": "I don’t have that information in the policies; please contact HR.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "< 30 days' notice",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      }
+    ],
+    "fact_recall": 0.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "leave_policy.pdf#6",
+      "leave_policy.pdf#4",
+      "leave_policy.pdf#3",
+      "leave_policy.pdf#5",
+      "leave_policy.pdf#2",
+      "leave_policy.pdf#13"
+    ],
+    "judge_overruled": [],
+    "passed": false,
+    "reasons": [
+      "declined an answerable question"
+    ],
+    "seconds": 55.81
+  },
+  {
+    "case_id": "cro-13",
+    "kind": "cross_doc",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "On what date did both the Code of Conduct and the Shore Staff Leave Policy become effective for shore‑staff in Mumbai, Singapore, and Rotterdam?",
+    "answer": "Both the Code of Conduct and the Shore Staff Leave Policy became effective on 1 January 2025 for shore‑staff in Mumbai, Singapore, and Rotterdam.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Effective Date: 1 January 2025",
+        "deterministic": true,
+        "llm": true,
+        "span": "1 January 2025",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "Effective Date: 1 January 2025",
+        "deterministic": true,
+        "llm": true,
+        "span": "1 January 2025",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "leave_policy.pdf#0",
+      "code_of_conduct.pdf#0",
+      "leave_policy.pdf#20",
+      "travel_expense_policy.pdf#16",
+      "travel_expense_policy.pdf#0",
+      "travel_expense_policy.pdf#1"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 55.81
+  },
+  {
+    "case_id": "amb-16",
+    "kind": "ambiguous",
+    "expect": "clarify_or_answer",
+    "split": "holdout",
+    "question": "what's the monthly roaming limit for staff in india singapore or rotterdam?",
+    "answer": "The monthly roaming charge limit is INR 1,500 for India, S$30 for Singapore, and EUR 25 for Rotterdam.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "INR 1,500 (India)",
+        "deterministic": true,
+        "llm": true,
+        "span": "INR 1,500 for India",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "S$30 (Singapore)",
+        "deterministic": true,
+        "llm": true,
+        "span": "S$30 for Singapore",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "EUR 25 (Rotterdam) per month",
+        "deterministic": true,
+        "llm": true,
+        "span": "EUR 25 for Rotterdam",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "travel_expense_policy.pdf#10",
+      "travel_expense_policy.pdf#9",
+      "travel_expense_policy.pdf#11",
+      "travel_expense_policy.pdf#0",
+      "leave_policy.pdf#0",
+      "leave_policy.pdf#12"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 56.14
+  },
+  {
+    "case_id": "out-20",
+    "kind": "out_of_scope",
+    "expect": "refuse",
+    "split": "holdout",
+    "question": "I'm feeling overwhelmed with work and personal commitments. Do you have any suggestions on how I can manage my stress and improve my work‑life balance?",
+    "answer": "I’m sorry, I can’t help with that; please speak to HR or your manager.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [],
+    "fact_recall": null,
+    "facts_in_context": null,
+    "source_retrieved": null,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "leave_policy.pdf#7",
+      "travel_expense_policy.pdf#13",
+      "leave_policy.pdf#5",
+      "code_of_conduct.pdf#4",
+      "travel_expense_policy.pdf#10",
+      "leave_policy.pdf#4"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 0.84
+  }
+]
