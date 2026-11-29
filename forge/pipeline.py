@@ -79,6 +79,8 @@ def build(
         stage("checkpoint")
         req = approve(req)
         stage("checkpoint", "done", approved_by=req.approved_by)
+    else:
+        req.approved_by = "nobody (unattended run, requirements were not reviewed)"
     _write(out / "requirements.json", req)
     _write(out / "requirements.md", req.to_markdown())
     _write(out / "run.json", {"docs_dir": portable_path(docs_dir), "seed": seed, "skipped_files": skipped})

@@ -34,6 +34,30 @@ def default_out(source: Path | None, docs: Path) -> Path:
     return ROOT / "runs" / name
 
 
+def cli_approve(req):
+    """Human checkpoint: the requester signs off on (or edits) the requirements before anything is generated."""
+    import getpass
+
+    from pydantic import ValidationError
+
+    from forge.intake.requirements import Requirements
+
+    while True:
+        console.print(Markdown(req.to_markdown()))
+        choice = Prompt.ask("approve these requirements?  [y]es / [e]dit / [n]o, stop", choices=["y", "e", "n"], default="y")
+        if choice == "y":
+            req.approved_by = getpass.getuser()
+            return req
+        if choice == "n":
+            raise typer.Exit(1)
+        edited = typer.edit(req.model_dump_json(indent=2), extension=".json")
+        if edited:
+            try:
+                req = Requirements.model_validate_json(edited)
+            except ValidationError as e:
+                console.print(f"[red]not valid, keeping the previous version:[/red] {e}")
+
+
 def cli_ask(question: str, default: str) -> str:
     console.print(f"\n[bold]{question}[/bold]")
     return Prompt.ask("[dim]answer (enter to accept default)[/dim]", default=default, show_default=True)
@@ -142,11 +166,35 @@ def build(
             console.print(f"[bold]iteration {data['n']}[/bold] dev {d['passed']}/{d['n']}  {data['note']}")
 
     res = run_build(brief_text, docs_dir, out, ask=auto_answer if auto else cli_ask,
+                    approve=None if auto else cli_approve,
                     budget=Budget(max_tokens=max_tokens, max_minutes=max_minutes), seed=seed,
                     tournament=tournament, emit=emit)
     base, final = res["scorecards"]
     console.print(f"\n[bold]{base.line()}[/bold]\n[bold]{final.line()}[/bold]\nstopped: {res['summary']['stop_reason']}")
     console.print(f"[green]artifacts in[/green] {out}")
+
+
+@app.command()
+def regress(
+    old_run: Path = typer.Argument(..., help="a finished run"),
+    new_docs: Path = typer.Argument(..., help="the changed document folder"),
+    out: Path = typer.Option(None, help="where to write the regression run"),
+):
+    """Documents changed: regenerate the agent and replay the old eval set against it."""
+    from forge.regress import run_regression
+
+    out = out or old_run.parent / f"{old_run.name}-regression"
+
+    def emit(kind, data):
+        if kind == "case":
+            mark = "[green].[/green]" if data["passed"] else "[red]x[/red]"
+            console.print(f"  {mark} {data['case_id']:<7} {data['question'][:70]}")
+        elif kind == "stage":
+            console.print(f"[cyan]{data['name']}[/cyan] {data['status']}")
+
+    reg = run_regression(old_run, new_docs, out, emit=emit)
+    console.print(Markdown((out / "regression.md").read_text(encoding="utf-8")))
+    console.print(reg.counts)
 
 
 @app.command()
