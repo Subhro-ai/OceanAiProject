@@ -159,11 +159,14 @@ class Agent:
         by_doc: dict[str, list[str]] = {}
         for h in hits:
             by_doc.setdefault(h.chunk.doc_id, []).append(h.chunk.text)
-        # rows returned by csv_lookup count as evidence for the table they came from
+        # rows returned by csv_lookup count as evidence for the table they came from;
+        # any other attached tool (a forecast, today's date) can be cited by its own name
         for call in calls:
             if call.name == "csv_lookup":
                 for d in self.tool_ctx.tables:
                     by_doc.setdefault(d, []).append(call.result)
+            elif call.name in self.spec.tools:
+                by_doc.setdefault(call.name, []).append(call.result)
 
         cites = []
         for item in data.get("citations") or []:

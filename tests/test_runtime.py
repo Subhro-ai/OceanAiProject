@@ -83,6 +83,16 @@ def test_invented_citation(monkeypatch):
     assert "cites a document that was not provided" in a.contract_errors
 
 
+def test_live_tool_can_be_cited(monkeypatch):
+    agent, _ = build([
+        '{"tool": "calculator", "args": {"expression": "6 * 7"}}',
+        final("It is 42.", [{"doc": "calculator: 6 * 7", "quote": "42"}]),
+    ], monkeypatch)
+    a = agent.answer("What is 6 times 7?")
+    assert a.citations[0].known_doc
+    assert a.contract_errors == []
+
+
 def test_native_tool_call_shape_is_understood(monkeypatch):
     agent, _ = build([
         '{"name": "csv_lookup", "arguments": {"query": "P-100"}}',

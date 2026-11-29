@@ -118,7 +118,7 @@ def _cap(text: str, n: int) -> str:
 def context_texts(agent: Agent, ans: AgentAnswer) -> list[str]:
     by_id = {c.chunk_id: c for c in agent.index.chunks}
     out = [by_id[i].text for i in ans.retrieved if i in by_id]
-    out += [t.result for t in ans.tool_calls]
+    out += [f"{t.args} {t.result}" for t in ans.tool_calls]  # "2 days" asked for is not made up
     return out
 
 
