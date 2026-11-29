@@ -9,6 +9,10 @@ Everything runs on small open models (gpt-oss-20b/120b and Qwen 3.8 27B on Groq'
 Ollama). The design assumption throughout is that every one of those models will sometimes be wrong, including the ones
 doing the grading, so each stage is checked by something other than the model that produced it.
 
+**Demo video:** [watch on Google Drive](https://drive.google.com/file/d/1s_iC-aevsenMmJyOgazvS0aDg1lyB2Bu/view?usp=sharing)
+
+![ForgeAI home page](docs/screenshots/home.jpg)
+
 ## Results
 
 Both demo runs are committed in full under `runs/`, unattended (`--auto`), on Groq's free tier.
@@ -35,6 +39,29 @@ The stretch goals have their own committed evidence:
 - **Factory vs hand-written agent** (`runs/hr-policy/factory_vs_human.md`): the hand-written HR agent scored 23/24 against the factory's 21/24 on the same eval set. The factory lost the two holdout cases above by declining with the facts in its context, which the hand-written agent answered; the factory won no case the hand-written agent lost, and both missed the same cross-document question. The factory's prompt is more cautious than it needs to be, and that caution costs it on unseen questions.
 - **Regression** (`runs/hr-policy-regression/`): after the leave policy was revised, replaying the old eval set against the regenerated agent found 17 cases still passing, 1 that broke, 1 that got fixed, 2 still failing, and 3 that went stale because the policy text they tested had changed.
 - **Unseen brief rehearsal:** a port-operations brief and document set the factory was never tuned on, run unattended on local Ollama models (3B/7B), finished at 20/24 (83%). It is not committed (it was a rehearsal, not a demo), but it is where several fixes in the history came from.
+
+## Screenshots
+
+A live build on a port-operations brief: the interviewer asks its questions one at a time, then the requirements,
+with each must-answer topic already checked against the documents, wait for sign-off before anything is generated.
+
+| | |
+|---|---|
+| ![Interview question](docs/screenshots/interview.jpg) | ![Requirements sign-off](docs/screenshots/sign-off.jpg) |
+
+A finished run (HR policy): the score with its interval and the dev/holdout split, what the critic changed in each
+iteration, what still fails with the evidence for each category, and how often the judge caught answers that were
+broken on purpose.
+
+![HR run report](docs/screenshots/run-report.jpg)
+
+| | |
+|---|---|
+| ![What the critic changed](docs/screenshots/critic.jpg) | ![What still fails](docs/screenshots/still-failing.jpg) |
+| ![Judge audit](docs/screenshots/judge-audit.jpg) | ![Ship spares chat](docs/screenshots/chat.jpg) |
+
+The last one is the ship-spares agent answering a price question with `csv_lookup` and `calculator`, its tool calls
+shown under the answer and the quoted catalogue row verified against the file.
 
 ## Quick start
 
