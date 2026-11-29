@@ -23,6 +23,8 @@ from sse_starlette.sse import EventSourceResponse
 from forge.agent.spec import AgentSpec
 from forge.config import ROOT
 from forge.docs.loader import SUPPORTED
+from forge.evals.judge import CaseResult
+from forge.optimize.critic import classify
 from forge.intake.requirements import Requirements
 from forge.llm import LLM
 from forge.optimize.loop import Budget
@@ -248,6 +250,17 @@ def get_run(name: str):
     if (d / "iterations.jsonl").exists():
         its = [json.loads(x) for x in (d / "iterations.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
     report = (d / "report.md").read_text(encoding="utf-8") if (d / "report.md").exists() else ""
+    best = max([i["n"] for i in its if i["kept"]] or [0])
+    why = {x["case_id"]: x for it in its for x in it.get("diagnoses", [])}
+    why.update({x["case_id"]: x for x in _read(d / "final_diagnoses.json", []) or []})
+
+    def annotate(rows):
+        for r in rows:
+            if not r.get("passed"):
+                r["category"], r["evidence"] = classify(CaseResult.model_validate(r))
+                r["why"] = why.get(r["case_id"], {}).get("why", "")
+        return rows
+
     return {
         "name": name,
         "requirements": _read(d / "requirements.json"),
@@ -261,8 +274,8 @@ def get_run(name: str):
         "tournament": _read(d / "tournament.json"),
         "regression": _read(d / "regression.json"),
         "results": {
-            "final_dev": _read(d / "results" / f"dev_iter{max([i['n'] for i in its if i['kept']] or [0])}.json", []),
-            "holdout": _read(d / "results" / "holdout_final.json", []),
+            "final_dev": annotate(_read(d / "results" / f"dev_iter{best}.json", [])),
+            "holdout": annotate(_read(d / "results" / "holdout_final.json", [])),
         },
         "report": report,
     }

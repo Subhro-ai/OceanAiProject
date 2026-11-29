@@ -3,6 +3,8 @@ import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 
 import Home from "./pages/Home";
 import Build from "./pages/Build";
+import Run from "./pages/Run";
+import Chat from "./pages/Chat";
 import NotFound from "./pages/NotFound";
 import { scrollToTop, startSmoothScroll } from "./lib/motion";
 
@@ -33,6 +35,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/build/:job" element={<Build />} />
+          <Route path="/runs/:name" element={<Run />} />
+          <Route path="/runs/:name/chat" element={<Chat />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

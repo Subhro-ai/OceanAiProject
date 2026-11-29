@@ -117,6 +117,9 @@ def render(run: Path) -> str:
         for it in its:
             for d in it.get("diagnoses", []):
                 diag_text[d["case_id"]] = d.get("why", "")
+        for d in _load(run / "final_diagnoses.json", []) or []:
+            if d.get("why"):
+                diag_text[d["case_id"]] = d["why"]
         for cat, items in sorted(by_cat.items(), key=lambda kv: -len(kv[1])):
             o += [f"**{cat.replace('_', ' ')}** ({CATEGORY_TEXT[cat]})", ""]
             for r, detail in items:

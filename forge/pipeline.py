@@ -116,6 +116,7 @@ def build(
         _write(out / "results" / f"dev_iter{n}.json", [r.model_dump() for r in rs])
     _write(out / "results" / "holdout_baseline.json", [r.model_dump() for r in loop.holdout_baseline])
     _write(out / "results" / "holdout_final.json", [r.model_dump() for r in loop.holdout_final])
+    _write(out / "final_diagnoses.json", [d.model_dump() for d in loop.final_diagnoses])
     with (out / "iterations.jsonl").open("w", encoding="utf-8") as f:
         for it in loop.iterations:
             f.write(it.model_dump_json() + "\n")
