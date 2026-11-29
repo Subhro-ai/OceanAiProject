@@ -198,6 +198,22 @@ def regress(
 
 
 @app.command()
+def compare(
+    run: Path = typer.Argument(..., help="a finished run"),
+    agent_file: Path = typer.Argument(..., help="another agent definition, e.g. a hand-written one"),
+):
+    """Score another agent on a run's eval set and write factory_vs_human.md."""
+    from forge.compare import compare as run_compare
+
+    def show(r):
+        mark = "[green]pass[/green]" if r.passed else "[red]FAIL[/red]"
+        console.print(f"{mark} {r.case_id:<7} {r.question[:70]}")
+
+    out = run_compare(run, agent_file, emit=show)
+    console.print(Markdown(out.read_text(encoding="utf-8")))
+
+
+@app.command()
 def report(run: Path = typer.Argument(..., help="finished run directory")):
     """(Re)render report.md from a run's artifacts."""
     from forge.report import write_report

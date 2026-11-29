@@ -1,0 +1,11 @@
+{
+  "company": "Company: Halcyon Maritime Services Pvt. Ltd., a ship-management company headquartered in Mumbai with shore offices in Singapore and Rotterdam. About 420 shore staff (office employees, not seafarers). Currency for India: INR; Singapore: SGD; Rotterdam: EUR.",
+  "note": "Revision 4 of the leave policy, used to demonstrate regression mode. travel_expense_policy.pdf and code_of_conduct.pdf are copied unchanged from demos/hr-policy.",
+  "documents": [
+    {
+      "file": "leave_policy.pdf",
+      "title": "Shore Staff Leave Policy (HR-POL-004, rev. 4)",
+      "prompt": "Write the full Shore Staff Leave Policy as markdown with numbered sections (## headings). About 1300 words. Cover: eligibility and probation (no paid annual leave during the first 3 months), annual leave entitlement that grows with years of service (give a small table with three service bands), how leave accrues monthly, carry-forward cap and the date unused leave lapses, leave encashment rules on resignation, sick leave days and when a medical certificate is needed, maternity leave weeks, paternity leave days, adoption leave, bereavement/compassionate leave days for immediate family vs extended family, public holidays per office (number only), how to apply (portal name, notice period in working days), who approves, and what happens with unapproved absence. Use distinct, specific numbers for every rule. This is revision 4, which changes several rules compared with the previous version: annual leave is now 20, 24 and 28 days for the three service bands; up to 10 unused days may be carried forward and they lapse on 30 June; paternity leave is 15 working days; sick leave beyond 3 consecutive days needs a medical certificate. Start with a short 'What changed in revision 4' section."
+    }
+  ]
+}
