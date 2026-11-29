@@ -87,7 +87,7 @@ def intake(
     import json
 
     from forge.agent.spec import portable_path
-    from forge.docs import load_folder
+    from forge.docs import load_folder, separate_brief
     from forge.intake.groundability import apply_groundability
     from forge.intake.interviewer import auto_answer, interview
     from forge.rag.chunker import ChunkingConfig, chunk_all
@@ -100,6 +100,8 @@ def intake(
     out.mkdir(parents=True, exist_ok=True)
 
     documents, skipped = load_folder(docs_dir)
+    documents, brief_copies = separate_brief(documents, brief_text)
+    skipped += [f"{name}: same text as the brief, not used as a source" for name in brief_copies]
     for s in skipped:
         console.print(f"[yellow]skipped[/yellow] {s}")
     if not documents:
@@ -123,7 +125,7 @@ def intake(
         console.print(f"[red]{len(req.gaps)} requested topic(s) are not covered by the documents "
                       f"and will be refused, not guessed.[/red]")
 
-    (out / "run.json").write_text(json.dumps({"docs_dir": portable_path(docs_dir)}, indent=2), encoding="utf-8")
+    (out / "run.json").write_text(json.dumps({"docs_dir": portable_path(docs_dir), "ignored_files": brief_copies}, indent=2), encoding="utf-8")
     (out / "requirements.json").write_text(req.model_dump_json(indent=2), encoding="utf-8")
     (out / "requirements.md").write_text(req.to_markdown(), encoding="utf-8")
     console.print(Markdown(req.to_markdown()))
@@ -243,10 +245,12 @@ def generate(run: Path = typer.Argument(..., help="run directory produced by `fo
     req = Requirements.model_validate_json((run / "requirements.json").read_text(encoding="utf-8"))
     meta = json.loads((run / "run.json").read_text(encoding="utf-8"))
     docs_dir = AgentSpec.model_construct(docs_dir=meta["docs_dir"]).docs_path()
-    documents, _ = load_folder(docs_dir)
+    ignored = meta.get("ignored_files", [])
+    documents, _ = load_folder(docs_dir, ignored)
 
     llm = LLM(trace_path=run / "trace.jsonl")
     spec = generate_agent(llm, req, documents, docs_dir)
+    spec.ignored_files = ignored
     spec.save(run / "agent.json")
 
     for t in spec.tool_decisions:
@@ -272,7 +276,7 @@ def evals(
 
     req = Requirements.model_validate_json((run / "requirements.json").read_text(encoding="utf-8"))
     spec = AgentSpec.load(run / "agent.json")
-    documents, _ = load_folder(spec.docs_path())
+    documents, _ = load_folder(spec.docs_path(), spec.ignored_files)
     llm = LLM(trace_path=run / "trace.jsonl")
     es = build_evals(llm, req, documents, spec.tools, seed=seed)
     (run / "evals.json").write_text(es.model_dump_json(indent=2), encoding="utf-8")

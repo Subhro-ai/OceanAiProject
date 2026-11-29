@@ -56,10 +56,10 @@ class AgentAnswer(BaseModel):
         return {r.split("#")[0] for r in self.retrieved}
 
 
-def load_docs(path: Path) -> list[Document]:
-    key = str(path.resolve())
+def load_docs(path: Path, ignore: list[str] | None = None) -> list[Document]:
+    key = (str(path.resolve()), tuple(ignore or ()))
     if key not in _DOC_CACHE:
-        _DOC_CACHE[key], _ = load_folder(path)
+        _DOC_CACHE[key], _ = load_folder(path, ignore or ())
     return _DOC_CACHE[key]
 
 
@@ -67,7 +67,7 @@ class Agent:
     def __init__(self, spec: AgentSpec, llm: LLM, docs: list[Document] | None = None):
         self.spec = spec
         self.llm = llm
-        self.docs = docs if docs is not None else load_docs(spec.docs_path())
+        self.docs = docs if docs is not None else load_docs(spec.docs_path(), spec.ignored_files)
         key = (tuple(sorted(d.doc_id for d in self.docs)), spec.chunking.model_dump_json())
         if key not in _INDEX_CACHE:
             _INDEX_CACHE[key] = Index(chunk_all(self.docs, spec.chunking))

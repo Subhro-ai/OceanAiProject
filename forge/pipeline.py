@@ -10,7 +10,7 @@ from typing import Callable
 
 from forge.agent.generator import generate_agent
 from forge.agent.spec import AgentSpec, portable_path
-from forge.docs import load_folder
+from forge.docs import load_folder, separate_brief
 from forge.evals.audit import run_audit
 from forge.evals.generator import build_evals
 from forge.evals.judge import Judge
@@ -64,6 +64,8 @@ def build(
 
     stage("intake")
     documents, skipped = load_folder(docs_dir)
+    documents, brief_copies = separate_brief(documents, brief)
+    skipped += [f"{name}: same text as the brief, not used as a source" for name in brief_copies]
     if not documents:
         raise RuntimeError(f"no usable documents in {docs_dir}")
     profiles = profile_documents(documents, llm)
@@ -83,10 +85,12 @@ def build(
         req.approved_by = "nobody (unattended run, requirements were not reviewed)"
     _write(out / "requirements.json", req)
     _write(out / "requirements.md", req.to_markdown())
-    _write(out / "run.json", {"docs_dir": portable_path(docs_dir), "seed": seed, "skipped_files": skipped})
+    _write(out / "run.json", {"docs_dir": portable_path(docs_dir), "seed": seed, "skipped_files": skipped,
+                              "ignored_files": brief_copies})
 
     stage("generate")
     spec = generate_agent(llm, req, documents, docs_dir)
+    spec.ignored_files = brief_copies
     spec.save(out / "agents" / "agent.v1.json")
     # tool selection can turn a tool-served topic back into a gap
     _write(out / "requirements.json", req)

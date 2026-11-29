@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 
 from forge.agent.generator import generate_agent
 from forge.agent.spec import AgentSpec
-from forge.docs import load_folder
+from forge.docs import load_folder, separate_brief
 from forge.docs.loader import Document
 from forge.evals.generator import EvalSet
 from forge.evals.judge import CaseResult, Judge, run_cases
@@ -83,13 +83,15 @@ def run_regression(old_run: Path, new_docs_dir: Path, out: Path, emit=lambda k, 
     req = Requirements.model_validate_json((old_run / "requirements.json").read_text(encoding="utf-8"))
     es = EvalSet.model_validate_json((old_run / "evals.json").read_text(encoding="utf-8"))
     old_spec = AgentSpec.load(old_run / "agent.json")
-    old_docs, _ = load_folder(old_spec.docs_path())
-    new_docs, _ = load_folder(new_docs_dir)
+    old_docs, _ = load_folder(old_spec.docs_path(), old_spec.ignored_files)
+    new_docs, _ = load_folder(new_docs_dir, old_spec.ignored_files)
+    new_docs, brief_copies = separate_brief(new_docs, req.brief)
     before = _old_outcomes(old_run)
 
     llm = LLM(trace_path=out / "trace.jsonl")
     emit("stage", {"name": "regenerate", "status": "start"})
     spec = generate_agent(llm, req, new_docs, new_docs_dir)
+    spec.ignored_files = sorted(set(old_spec.ignored_files + brief_copies))
     spec.save(out / "agent.json")
 
     emit("stage", {"name": "replay", "status": "start"})

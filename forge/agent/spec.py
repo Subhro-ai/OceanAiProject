@@ -49,6 +49,8 @@ class AgentSpec(BaseModel):
     answer_topics: list[str] = Field(default_factory=list)
     refuse_topics: list[str] = Field(default_factory=list)
     docs_dir: str
+    # files in docs_dir that are not sources, such as a copy of the brief
+    ignored_files: list[str] = Field(default_factory=list)
     config_rationale: list[str] = Field(default_factory=list)
     provenance: dict = Field(default_factory=dict)
     kind: Literal["generated", "hand-written"] = "generated"

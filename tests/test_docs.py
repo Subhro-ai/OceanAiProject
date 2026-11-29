@@ -1,4 +1,4 @@
-from forge.docs import load_folder
+from forge.docs import load_folder, separate_brief
 from forge.docs.loader import Document
 from forge.rag.chunker import ChunkingConfig, chunk_document
 
@@ -122,3 +122,19 @@ def test_no_overlap_only_chunks():
     texts = [c.text for c in chunks]
     assert len(texts) == len(set(texts))
     assert chunks[-1].text == "Short tail."
+
+
+def test_brief_beside_the_documents_is_not_a_source(tmp_path):
+    brief = "# Brief\n\nAnswer questions about port fees and berth booking.\n"
+    (tmp_path / "brief.md").write_text(brief, encoding="utf-8")
+    (tmp_path / "request.txt").write_text(brief, encoding="utf-8-sig")  # same brief under another name
+    (tmp_path / "gate.md").write_text("Gate passes are issued from 0800 to 1700.", encoding="utf-8")
+
+    docs, skipped = load_folder(tmp_path)
+    assert [d.doc_id for d in docs] == ["gate.md", "request.txt"]
+    assert skipped == ["brief.md: taken to be the brief, not a source (rename it if it is a document)"]
+
+    docs, copies = separate_brief(docs, brief)
+    assert [d.doc_id for d in docs] == ["gate.md"] and copies == ["request.txt"]
+    # the chat runner reloads the folder later and has to leave the same files out
+    assert [d.doc_id for d in load_folder(tmp_path, ignore=copies)[0]] == ["gate.md"]

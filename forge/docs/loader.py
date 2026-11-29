@@ -3,8 +3,10 @@ import io
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Iterable
 
 SUPPORTED = {".pdf", ".md", ".markdown", ".txt", ".docx", ".csv"}
+BRIEF_SUFFIXES = {".md", ".markdown", ".txt", ".docx"}
 
 
 @dataclass
@@ -94,11 +96,16 @@ def load_document(path: Path) -> Document | None:
     return Document(path.name, kind, [(1, _clean(path.read_text(encoding="utf-8", errors="replace")))])
 
 
-def load_folder(folder: Path) -> tuple[list[Document], list[str]]:
+def load_folder(folder: Path, ignore: Iterable[str] = ()) -> tuple[list[Document], list[str]]:
     """Returns (documents, skipped). Skipped files are reported, not silently dropped."""
+    folder = Path(folder)
+    ignore = set(ignore)
     docs, skipped = [], []
-    for p in sorted(Path(folder).rglob("*")):
-        if not p.is_file() or p.name.startswith("."):
+    for p in sorted(folder.rglob("*")):
+        if not p.is_file() or p.name.startswith(".") or p.name in ignore:
+            continue
+        if p.parent == folder and p.stem.lower() == "brief" and p.suffix.lower() in BRIEF_SUFFIXES:
+            skipped.append(f"{p.name}: taken to be the brief, not a source (rename it if it is a document)")
             continue
         try:
             d = load_document(p)
@@ -112,3 +119,15 @@ def load_folder(folder: Path) -> tuple[list[Document], list[str]]:
         else:
             docs.append(d)
     return docs, skipped
+
+
+def _squash(text: str) -> str:
+    return " ".join(text.replace("\ufeff", "").split())
+
+
+def separate_brief(docs: list[Document], brief: str) -> tuple[list[Document], list[str]]:
+    """Returns (documents, names of files that are only a copy of the brief). Left in, such a file
+    would "support" whatever the brief asks for, whether or not the real documents cover it."""
+    want = _squash(_clean(brief))
+    copies = [d.doc_id for d in docs if _squash(d.text) == want]
+    return [d for d in docs if d.doc_id not in copies], copies
