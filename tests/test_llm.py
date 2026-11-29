@@ -88,3 +88,25 @@ def test_token_window_tracks_actual_usage():
     lim.acquire(500)  # would block if the 800 estimate were still counted
     assert time.monotonic() - t0 < 0.5
     assert lim._used(time.monotonic()) == 620
+
+
+def test_retries_then_raises_the_real_error(tmp_path, monkeypatch):
+    import httpx
+    import openai
+    import pytest
+
+    import forge.llm as llm_mod
+
+    monkeypatch.setattr(llm_mod.time, "sleep", lambda s: None)
+    llm, _ = make_llm(tmp_path, [])
+
+    calls = {"n": 0}
+
+    def boom(**kw):
+        calls["n"] += 1
+        raise openai.APIConnectionError(request=httpx.Request("POST", "http://x"))
+
+    llm.client.chat.completions.create = boom
+    with pytest.raises(openai.APIConnectionError):
+        llm.chat("agent", [{"role": "user", "content": "x"}])
+    assert calls["n"] == 8

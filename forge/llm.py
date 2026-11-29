@@ -188,7 +188,7 @@ class LLM:
             self._limiters[model] = _RateLimiter(p.rpm, p.tpm)
         return self._limiters[model]
 
-    def _call_with_retries(self, model, messages, temperature, max_tokens, attempts=6):
+    def _call_with_retries(self, model, messages, temperature, max_tokens, attempts=8):
         delay = 2.0
         limiter = self._limiter(model)
         extra = self.settings.provider.extra_for(model)
@@ -202,11 +202,12 @@ class LLM:
                 limiter.settle(slot, resp.usage.total_tokens if resp.usage else 0)
                 return resp
             except openai.RateLimitError as e:
-                wait = _retry_after(e) or delay
-            except (openai.APIConnectionError, openai.APITimeoutError, openai.InternalServerError):
-                wait = delay
+                err, wait = e, max(_retry_after(e) or 0, delay)
+            except (openai.APIConnectionError, openai.APITimeoutError, openai.InternalServerError) as e:
+                err, wait = e, delay
+            limiter.settle(slot, 0)
             if i == attempts - 1:
-                raise
+                raise err
             time.sleep(wait)
             delay = min(delay * 2, 60)
 
