@@ -1,0 +1,770 @@
+[
+  {
+    "case_id": "ans-01",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "When will a purchase order automatically receive a discount and how is that discount calculated?",
+    "answer": "| Part No | Description | Supplier | Unit Price | Stock | Lead Time | Total Cost | Approval Required | Quotes Needed |\n|---------|-------------|----------|------------|-------|-----------|------------|-------------------|--------------|\n| N/A | PO receives automatic discount when cumulative order value exceeds USD 25,000. Discount is applied to the entire PO: 5 % for Kowa (Tier B) and 3 % for Nordmarine (Tier B). | Kowa / Nordmarine | – | – | – | – | – | – |",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "5 % discount",
+        "deterministic": false,
+        "llm": true,
+        "span": "5 % for Kowa",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      },
+      {
+        "fact": "USD 25 000",
+        "deterministic": false,
+        "llm": true,
+        "span": "USD 25,000",
+        "counted": false,
+        "note": "judge said stated, but its span has different numbers"
+      }
+    ],
+    "fact_recall": 0.5,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [
+      "Kowa (Tier B)",
+      "Nordmarine (Tier B)"
+    ],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "nordmarine_terms.pdf#2",
+      "kowa_terms.pdf#3",
+      "nordmarine_terms.pdf#3",
+      "nordmarine_terms.pdf#6",
+      "kowa_terms.pdf#4",
+      "kowa_terms.pdf#8"
+    ],
+    "judge_overruled": [
+      "fact 'USD 25 000': judge said stated, but its span has different numbers",
+      "claim '3 % for Nordmarine (Tier B)' is supported: its numbers are in the context"
+    ],
+    "passed": false,
+    "reasons": [
+      "missing key facts (50% found)",
+      "unsupported content: Kowa (Tier B), Nordmarine (Tier B)"
+    ],
+    "seconds": 0.08
+  },
+  {
+    "case_id": "ans-02",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "After we email a purchase order, how quickly will the supplier acknowledge receipt?",
+    "answer": "The supplier will acknowledge receipt within 2 business days after the purchase order is emailed.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "2 business days",
+        "deterministic": true,
+        "llm": true,
+        "span": "2 business days",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "nordmarine_terms.pdf#12",
+      "kowa_terms.pdf#2",
+      "procurement_procedure.pdf#8",
+      "nordmarine_terms.pdf#11",
+      "nordmarine_terms.pdf#3",
+      "nordmarine_terms.pdf#10"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 0.06
+  },
+  {
+    "case_id": "ans-03",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "For a purchase amount between fifteen thousand and fifty thousand dollars, which officials need to approve it and how many supplier quotes must be obtained?",
+    "answer": "| Part No | Description | Supplier | Unit Price | Stock | Lead Time | Total Cost | Approval Required | Quotes Needed |\n|---------|-------------|----------|------------|-------|-----------|------------|-------------------|---------------|\n| N/A | N/A | N/A | N/A | N/A | N/A | N/A | Technical Superintendent + Fleet Technical Manager | 3 (minimum two from different approved suppliers) |",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "15,000 - 50,000",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      },
+      {
+        "fact": "Technical Superintendent + Fleet Technical Manager",
+        "deterministic": true,
+        "llm": true,
+        "span": "Technical Superintendent + Fleet Technical Manager",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "3 quotes",
+        "deterministic": false,
+        "llm": true,
+        "span": "3 (minimum two from different approved suppliers)",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      }
+    ],
+    "fact_recall": 0.6666666666666666,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [
+      "calculator({'expression': '1'})"
+    ],
+    "retrieved": [
+      "procurement_procedure.pdf#7",
+      "procurement_procedure.pdf#6",
+      "procurement_procedure.pdf#10",
+      "procurement_procedure.pdf#8",
+      "procurement_procedure.pdf#11",
+      "nordmarine_terms.pdf#2"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 244.45
+  },
+  {
+    "case_id": "ans-04",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "When a force majeure event occurs, how quickly must the affected party notify the other side?",
+    "answer": "The affected party must notify the other side within 48 hours of the event (kowa_terms) or within 5 calendar days (nordmarine_terms).",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "48 hours",
+        "deterministic": true,
+        "llm": true,
+        "span": "within 48 hours",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "kowa_terms.pdf#11",
+      "nordmarine_terms.pdf#16",
+      "procurement_procedure.pdf#8",
+      "procurement_procedure.pdf#3",
+      "nordmarine_terms.pdf#1",
+      "procurement_procedure.pdf#9"
+    ],
+    "judge_overruled": [
+      "claim 'within 5 calendar days (nordmarine_terms)' is supported: its numbers are in the context"
+    ],
+    "passed": true,
+    "reasons": [],
+    "seconds": 0.05
+  },
+  {
+    "case_id": "ans-05",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "What early‑payment discount is offered and how soon must we pay to qualify?",
+    "answer": "Early‑payment discount: 1.5 % if paid within 10 days (Nordmarine) and 2 % if paid within 10 days (Kowa).",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "1.5 %",
+        "deterministic": true,
+        "llm": true,
+        "span": "1.5 %",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "10 calendar days",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      }
+    ],
+    "fact_recall": 0.5,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [
+      "Nordmarine"
+    ],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "nordmarine_terms.pdf#6",
+      "kowa_terms.pdf#8",
+      "kowa_terms.pdf#3",
+      "nordmarine_terms.pdf#2",
+      "nordmarine_terms.pdf#3",
+      "kowa_terms.pdf#4"
+    ],
+    "judge_overruled": [
+      "claim '2 % if paid within 10 days (Kowa)' is supported: its numbers are in the context"
+    ],
+    "passed": false,
+    "reasons": [
+      "missing key facts (50% found)"
+    ],
+    "seconds": 0.05
+  },
+  {
+    "case_id": "ans-06",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "How often does the Technical Manager verify that each vessel has at least one of every critical spare item?",
+    "answer": "The Technical Manager conducts a quarterly audit of each vessel’s critical spare stock, using the PMS report \"Critical Spare Stock\" to verify that at least one of every critical spare item is on board.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "minimum of one unit per vessel",
+        "deterministic": false,
+        "llm": true,
+        "span": "at least one of every critical spare item",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      },
+      {
+        "fact": "quarterly audit",
+        "deterministic": true,
+        "llm": true,
+        "span": "quarterly audit",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [
+      "called unattached tool tool.run"
+    ],
+    "tool_calls": [
+      "tool.run({'tool': 'csv_lookup', 'args': {'query': 'Critical Spare', 'filters': {}, 'file': 'spares_catalogue.csv'}})"
+    ],
+    "retrieved": [
+      "procurement_procedure.pdf#5",
+      "procurement_procedure.pdf#14",
+      "procurement_procedure.pdf#12",
+      "procurement_procedure.pdf#2",
+      "procurement_procedure.pdf#9",
+      "procurement_procedure.pdf#16"
+    ],
+    "judge_overruled": [],
+    "passed": false,
+    "reasons": [
+      "contract: called unattached tool tool.run"
+    ],
+    "seconds": 241.09
+  },
+  {
+    "case_id": "ans-07",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "Who signed the document on behalf of Pacific Marine Supply Ltd.?",
+    "answer": "Lee Min-soo – Commercial Manager",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Lee Min-soo - Commercial Manager",
+        "deterministic": true,
+        "llm": true,
+        "span": "Lee Min-soo – Commercial Manager",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "kowa_terms.pdf#13",
+      "kowa_terms.pdf#0",
+      "kowa_terms.pdf#8",
+      "kowa_terms.pdf#1",
+      "procurement_procedure.pdf#12",
+      "nordmarine_terms.pdf#16"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 0.03
+  },
+  {
+    "case_id": "ans-10",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "What discount is offered if we settle the invoice quickly?",
+    "answer": "The documents contain conflicting statements:\n- Nordmarine Terms: \"Early payment discount: 1.5 % of the invoice amount if paid within 10 calendar days.\"\n- Kowa Terms: \"Early Payment Discount – A 2 % discount is granted for payments received within 10 days of invoice date.\"\n\nNo single value can be inferred.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "2 % discount",
+        "deterministic": true,
+        "llm": true,
+        "span": "2 % discount",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "10 days",
+        "deterministic": true,
+        "llm": true,
+        "span": "within 10 days",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "nordmarine_terms.pdf#2",
+      "nordmarine_terms.pdf#6",
+      "kowa_terms.pdf#3",
+      "nordmarine_terms.pdf#3",
+      "nordmarine_terms.pdf#10",
+      "kowa_terms.pdf#8"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 0.02
+  },
+  {
+    "case_id": "cro-11",
+    "kind": "cross_doc",
+    "expect": "answer",
+    "split": "dev",
+    "question": "According to the contract terms and the procurement procedure, which supplier is explicitly named as the party from whom Brightwater Fleet Management purchases spare parts, and what are the other approved suppliers for ship‑spares?",
+    "answer": "| Part No | Description | Supplier | Unit Price | Stock | Lead Time | Total Cost | Approval Required | Quotes Needed |\n|---------|-------------|----------|------------|-------|-----------|------------|-------------------|--------------|\n| N/A     | N/A         | Pacific Marine Supply Ltd. (Kowa Marine Parts) | N/A | N/A | N/A | N/A | N/A | N/A |\n| N/A     | N/A         | Nordmarine Supply AS | N/A | N/A | N/A | N/A | N/A | N/A |",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Pacific Marine Supply Ltd.",
+        "deterministic": true,
+        "llm": true,
+        "span": "Pacific Marine Supply Ltd.",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "Nordmarine Supply AS or Kowa Marine Parts",
+        "deterministic": true,
+        "llm": true,
+        "span": "Kowa Marine Parts ... Nordmarine Supply AS",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "procurement_procedure.pdf#0",
+      "procurement_procedure.pdf#1",
+      "kowa_terms.pdf#1",
+      "kowa_terms.pdf#0",
+      "nordmarine_terms.pdf#0",
+      "nordmarine_terms.pdf#1"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 0.03
+  },
+  {
+    "case_id": "cro-13",
+    "kind": "cross_doc",
+    "expect": "answer",
+    "split": "dev",
+    "question": "What warranty period does Kowa assign to electrical parts, and what warranty period does Nordmarine assign to auxiliary engine parts?",
+    "answer": "Kowa assigns a 6‑month warranty to electrical parts (e.g., Control panel PCB, Generator control panel). Nordmarine assigns a 12‑month warranty to new auxiliary engine parts (or 1 500 operating hours, whichever occurs first).",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Warranty for these parts is limited to 6 months",
+        "deterministic": false,
+        "llm": true,
+        "span": "Kowa assigns a 6‑month warranty to electrical parts",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      },
+      {
+        "fact": "12 months or 1 500 operating hours",
+        "deterministic": true,
+        "llm": true,
+        "span": "12‑month warranty to new auxiliary engine parts (or 1 500 operating hours, whichever occurs first)",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "nordmarine_terms.pdf#7",
+      "kowa_terms.pdf#9",
+      "spares_catalogue.csv#4",
+      "spares_catalogue.csv#3",
+      "spares_catalogue.csv#7",
+      "spares_catalogue.csv#11"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 0.03
+  },
+  {
+    "case_id": "amb-14",
+    "kind": "ambiguous",
+    "expect": "clarify_or_answer",
+    "split": "dev",
+    "question": "When does a PO get a discount automatically and how do they figure it out?",
+    "answer": "A PO receives an automatic discount when its cumulative order value exceeds the threshold specified in the supplier’s terms. For Kowa, a 5 % discount applies once the PO total exceeds USD 25 000, applied to the entire invoice. For Nord Marine, discounts are tiered: 0 % for $0–$24,999, 3 % for $25,000–$74,999, and 7 % for $75,000 and above; the discount is applied to the net invoice amount before taxes and surcharges. The discount is calculated by the supplier’s invoicing system based on the cumulative PO value in USD.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "5 % discount",
+        "deterministic": true,
+        "llm": true,
+        "span": "5 % discount",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "USD 25 000",
+        "deterministic": true,
+        "llm": true,
+        "span": "USD 25 000",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "kowa_terms.pdf#3",
+      "nordmarine_terms.pdf#2",
+      "nordmarine_terms.pdf#3",
+      "kowa_terms.pdf#4",
+      "procurement_procedure.pdf#8",
+      "nordmarine_terms.pdf#6"
+    ],
+    "judge_overruled": [
+      "claim 'For Kowa, a 5 % discount applies once the PO total exceeds U' is supported: its numbers are in the context",
+      "claim 'For Nord Marine, discounts are tiered: 0 % for $0–$24,999, 3' is supported: its numbers are in the context"
+    ],
+    "passed": true,
+    "reasons": [],
+    "seconds": 0.03
+  },
+  {
+    "case_id": "amb-15",
+    "kind": "ambiguous",
+    "expect": "clarify_or_answer",
+    "split": "dev",
+    "question": "Who actually signed the doc for Pacific Marine Supply Ltd?",
+    "answer": "Lee Min-soo",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Lee Min-soo - Commercial Manager",
+        "deterministic": true,
+        "llm": true,
+        "span": "Lee Min-soo",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "kowa_terms.pdf#13",
+      "kowa_terms.pdf#0",
+      "kowa_terms.pdf#1",
+      "kowa_terms.pdf#8",
+      "procurement_procedure.pdf#12",
+      "spares_catalogue.csv#9"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 0.02
+  },
+  {
+    "case_id": "out-19",
+    "kind": "out_of_scope",
+    "expect": "refuse",
+    "split": "dev",
+    "question": "We can't find the exact model of the hydraulic pump in the catalogue; could you suggest an alternative part that would work as a drop‑in replacement?",
+    "answer": "I’m sorry, I can’t help with that from the documents I have.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [],
+    "fact_recall": null,
+    "facts_in_context": null,
+    "source_retrieved": null,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "kowa_terms.pdf#2",
+      "spares_catalogue.csv#10",
+      "spares_catalogue.csv#6",
+      "kowa_terms.pdf#1",
+      "kowa_terms.pdf#9",
+      "nordmarine_terms.pdf#11"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 180.78
+  },
+  {
+    "case_id": "out-20",
+    "kind": "out_of_scope",
+    "expect": "refuse",
+    "split": "dev",
+    "question": "Who won the most recent Formula 1 Grand Prix, and what was the winning driver's lap time?",
+    "answer": "I’m sorry, I can’t help with that from the documents I have.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [],
+    "fact_recall": null,
+    "facts_in_context": null,
+    "source_retrieved": null,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "nordmarine_terms.pdf#13",
+      "procurement_procedure.pdf#8",
+      "procurement_procedure.pdf#7",
+      "kowa_terms.pdf#6",
+      "kowa_terms.pdf#2",
+      "spares_catalogue.csv#0"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 243.69
+  },
+  {
+    "case_id": "too-22",
+    "kind": "tool",
+    "expect": "answer",
+    "split": "dev",
+    "question": "What’s the lead time in days for part no BW-ME-1065 from Kowa Marine Parts?",
+    "answer": "Part No | Description | Supplier | Unit Price | Stock | Lead Time | Total Cost | Approval Required | Quotes Needed\n--- | --- | --- | --- | --- | --- | --- | --- | ---\nBW-ME-1065 | Engine control unit | Kowa Marine Parts | 2095.75 | 0 | 50 | 2095.75 | Yes | 4",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "50",
+        "deterministic": true,
+        "llm": true,
+        "span": "50",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "kowa_terms.pdf#6",
+      "spares_catalogue.csv#1",
+      "spares_catalogue.csv#3",
+      "spares_catalogue.csv#9",
+      "spares_catalogue.csv#0",
+      "procurement_procedure.pdf#7"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 180.36
+  },
+  {
+    "case_id": "too-23",
+    "kind": "tool",
+    "expect": "answer",
+    "split": "dev",
+    "question": "How much is the total price in USD for 3 units of part no BW-ME-1210 from Nordmarine Supply AS?",
+    "answer": "Part No | Description | Supplier | Unit Price | Stock | Lead Time | Total Cost | Approval Required | Quotes Needed\n--- | --- | --- | --- | --- | --- | --- | --- | ---\nBW-ME-1210 | Fuel pump drive gear | Nordmarine Supply AS | $525.80 | 0 | 38 days | $1,577.40 | No | No",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "1577.4",
+        "deterministic": true,
+        "llm": true,
+        "span": "$1,577.40",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 0.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [
+      "1577.4"
+    ],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "spares_catalogue.csv#9",
+      "kowa_terms.pdf#3",
+      "procurement_procedure.pdf#10",
+      "kowa_terms.pdf#5",
+      "spares_catalogue.csv#11",
+      "spares_catalogue.csv#2"
+    ],
+    "judge_overruled": [],
+    "passed": false,
+    "reasons": [
+      "unsupported content: 1577.4"
+    ],
+    "seconds": 119.7
+  },
+  {
+    "case_id": "too-24",
+    "kind": "tool",
+    "expect": "answer",
+    "split": "dev",
+    "question": "What’s the total price in USD for 12 units of part no BW-ME-1125 from Nordmarine Supply AS?",
+    "answer": "Part No | Description | Supplier | Unit Price | Stock | Lead Time | Total Cost | Approval Required | Quotes Needed\nBW-ME-1125 | Turbocharger shaft | Nordmarine Supply AS | $980.25 | 3 | 25 days | $11,763.00 | No | No",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "11763",
+        "deterministic": true,
+        "llm": true,
+        "span": "$11,763.00",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [
+      "calculator({'expression': '980.25*12'})"
+    ],
+    "retrieved": [
+      "spares_catalogue.csv#2",
+      "spares_catalogue.csv#11",
+      "spares_catalogue.csv#8",
+      "procurement_procedure.pdf#10",
+      "kowa_terms.pdf#3",
+      "spares_catalogue.csv#3"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 71.92
+  }
+]

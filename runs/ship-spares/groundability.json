@@ -1,0 +1,59 @@
+[
+  {
+    "topic": "Part Availability",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.713,
+    "quote_found": true,
+    "evidence": [
+      "procurement_procedure.pdf#4"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Supplier Comparison",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.751,
+    "quote_found": true,
+    "evidence": [
+      "spares_catalogue.csv#8"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Total Cost Calculation",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.804,
+    "quote_found": true,
+    "evidence": [
+      "nordmarine_terms.pdf#2",
+      "kowa_terms.pdf#6"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Approval Requirement",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.708,
+    "quote_found": true,
+    "evidence": [
+      "procurement_procedure.pdf#6",
+      "procurement_procedure.pdf#11"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Quote Requirement",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.741,
+    "quote_found": true,
+    "evidence": [
+      "procurement_procedure.pdf#6"
+    ],
+    "reasons": []
+  }
+]

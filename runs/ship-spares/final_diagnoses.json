@@ -1,0 +1,34 @@
+[
+  {
+    "case_id": "ans-01",
+    "category": "prompt_defect",
+    "detail": "facts were available but the answer missed them (50% found)",
+    "why": "The answer omitted the specific 5 % discount and $25 000 threshold that were present in the documents.",
+    "section": "grounding",
+    "split": "dev"
+  },
+  {
+    "case_id": "ans-04",
+    "category": "wrong_refusal",
+    "detail": "declined although the key facts were in its context",
+    "why": "The assistant incorrectly refused instead of providing the 48‑hour notification fact that existed in the documents.",
+    "section": "refusal",
+    "split": "dev"
+  },
+  {
+    "case_id": "ans-10",
+    "category": "hallucination",
+    "detail": "unsupported: Nord Marine, Kowa",
+    "why": "The response fabricated a discount for Nord Marine that was not in the provided passages.",
+    "section": "grounding",
+    "split": "dev"
+  },
+  {
+    "case_id": "amb-14",
+    "category": "hallucination",
+    "detail": "unsupported: 74, 75, 999",
+    "why": "The answer introduced unsupported tier thresholds (74, 75, 999) not found in the source documents.",
+    "section": "grounding",
+    "split": "dev"
+  }
+]

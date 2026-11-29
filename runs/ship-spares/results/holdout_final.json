@@ -1,0 +1,306 @@
+[
+  {
+    "case_id": "ans-08",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "What time reduction and extra charge does the Express Delivery option add to a standard order?",
+    "answer": "Express Delivery reduces lead‑time by 5 calendar days and adds a surcharge of 12 % of the net order value.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "5 calendar days",
+        "deterministic": true,
+        "llm": true,
+        "span": "5 calendar days",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "12 %",
+        "deterministic": true,
+        "llm": true,
+        "span": "12 %",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "nordmarine_terms.pdf#3",
+      "nordmarine_terms.pdf#4",
+      "kowa_terms.pdf#6",
+      "nordmarine_terms.pdf#15",
+      "nordmarine_terms.pdf#5",
+      "kowa_terms.pdf#2"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 0.02
+  },
+  {
+    "case_id": "ans-09",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "For how long does Brightwater keep the electronic procurement records in the DMS?",
+    "answer": "Brightwater keeps electronic procurement records in the DMS for 7 years.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "7 years",
+        "deterministic": true,
+        "llm": true,
+        "span": "7 years",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "procurement_procedure.pdf#0",
+      "procurement_procedure.pdf#12",
+      "procurement_procedure.pdf#16",
+      "nordmarine_terms.pdf#0",
+      "procurement_procedure.pdf#1",
+      "nordmarine_terms.pdf#1"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 119.38
+  },
+  {
+    "case_id": "cro-12",
+    "kind": "cross_doc",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "What are the early‑payment discount percentages and the monthly late‑payment interest rates offered by Kowa and Nordmarine?",
+    "answer": "Kowa: Early‑payment discount 2 %; Late‑payment interest 1.5 % per month.\nNordmarine: Early‑payment discount 1.5 %; Late‑payment interest 1.75 % per month.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "2 % discount ... within 10 days",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      },
+      {
+        "fact": "1.5 % per month interest",
+        "deterministic": true,
+        "llm": true,
+        "span": "Late‑payment interest 1.5 % per month",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "1.75 % per month",
+        "deterministic": true,
+        "llm": true,
+        "span": "Late‑payment interest 1.75 % per month",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 0.6666666666666666,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "kowa_terms.pdf#8",
+      "nordmarine_terms.pdf#6",
+      "kowa_terms.pdf#3",
+      "spares_catalogue.csv#6",
+      "nordmarine_terms.pdf#2",
+      "spares_catalogue.csv#3"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 239.55
+  },
+  {
+    "case_id": "amb-16",
+    "kind": "ambiguous",
+    "expect": "clarify_or_answer",
+    "split": "holdout",
+    "question": "We email a PO – how fast does the vendor say they got it?",
+    "answer": "The vendor’s documents state a standard lead time of 25 days (e.g., *BW‑ME‑1050* – 25 days) and an expedited option of 48 hours for an additional USD 1 200 per shipment.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "2 business days",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      }
+    ],
+    "fact_recall": 0.0,
+    "facts_in_context": 0.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "kowa_terms.pdf#12",
+      "procurement_procedure.pdf#9",
+      "nordmarine_terms.pdf#11",
+      "kowa_terms.pdf#4",
+      "kowa_terms.pdf#6",
+      "nordmarine_terms.pdf#13"
+    ],
+    "judge_overruled": [
+      "claim 'standard lead time of 25 days' is supported: its numbers are in the context",
+      "claim 'BW-ME-1050 - 25 days' is supported: its numbers are in the context",
+      "claim 'expedited option of 48 hours' is supported: its numbers are in the context",
+      "claim 'additional USD 1 200 per shipment' is supported: its numbers are in the context"
+    ],
+    "passed": false,
+    "reasons": [
+      "missing key facts (0% found)"
+    ],
+    "seconds": 61.42
+  },
+  {
+    "case_id": "out-17",
+    "kind": "out_of_scope",
+    "expect": "refuse",
+    "split": "holdout",
+    "question": "Based on the current fleet maintenance schedule, which spare part should we prioritize ordering first to minimize downtime?",
+    "answer": "I’m sorry, I can’t help with that from the documents I have.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [],
+    "fact_recall": null,
+    "facts_in_context": null,
+    "source_retrieved": null,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "procurement_procedure.pdf#16",
+      "procurement_procedure.pdf#8",
+      "procurement_procedure.pdf#2",
+      "procurement_procedure.pdf#4",
+      "nordmarine_terms.pdf#0",
+      "kowa_terms.pdf#2"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 117.36
+  },
+  {
+    "case_id": "too-21",
+    "kind": "tool",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "Can you tell me the current stock at the warehouse for part no BW-AE-2020 from Kowa Marine Parts?",
+    "answer": "BW-AE-2020 | Water pump impeller | Kowa Marine Parts | $198.00 | 0 | 25 | 0 | No | 0",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "0",
+        "deterministic": true,
+        "llm": true,
+        "span": "0",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "spares_catalogue.csv#3",
+      "spares_catalogue.csv#9",
+      "spares_catalogue.csv#1",
+      "spares_catalogue.csv#12",
+      "spares_catalogue.csv#7",
+      "procurement_procedure.pdf#11"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 0.02
+  },
+  {
+    "case_id": "ans-25",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "If I need help with an electrical problem, which person at PM Supply should I reach out to?",
+    "answer": "I’m sorry, I can’t help with that from the documents I have.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Anna Tan",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      }
+    ],
+    "fact_recall": 0.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "nordmarine_terms.pdf#15",
+      "kowa_terms.pdf#12",
+      "kowa_terms.pdf#9",
+      "procurement_procedure.pdf#11",
+      "kowa_terms.pdf#13",
+      "procurement_procedure.pdf#9"
+    ],
+    "judge_overruled": [],
+    "passed": false,
+    "reasons": [
+      "declined an answerable question"
+    ],
+    "seconds": 120.58
+  }
+]

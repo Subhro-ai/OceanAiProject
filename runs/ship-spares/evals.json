@@ -1,0 +1,460 @@
+{
+  "cases": [
+    {
+      "id": "ans-01",
+      "kind": "answerable",
+      "question": "When will a purchase order automatically receive a discount and how is that discount calculated?",
+      "expect": "answer",
+      "sources": [
+        "kowa_terms.pdf"
+      ],
+      "key_facts": [
+        "5 % discount",
+        "USD 25 000"
+      ],
+      "evidence": [
+        "kowa_terms.pdf#3"
+      ],
+      "topic": "3. Pricing and Discount Structure",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-02",
+      "kind": "answerable",
+      "question": "After we email a purchase order, how quickly will the supplier acknowledge receipt?",
+      "expect": "answer",
+      "sources": [
+        "nordmarine_terms.pdf"
+      ],
+      "key_facts": [
+        "2 business days"
+      ],
+      "evidence": [
+        "nordmarine_terms.pdf#10"
+      ],
+      "topic": "8. Order Placement Procedure",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-03",
+      "kind": "answerable",
+      "question": "For a purchase amount between fifteen thousand and fifty thousand dollars, which officials need to approve it and how many supplier quotes must be obtained?",
+      "expect": "answer",
+      "sources": [
+        "procurement_procedure.pdf"
+      ],
+      "key_facts": [
+        "15,000 - 50,000",
+        "Technical Superintendent + Fleet Technical Manager",
+        "3 quotes"
+      ],
+      "evidence": [
+        "procurement_procedure.pdf#6"
+      ],
+      "topic": "5. Approval Matrix & Quote Requirements",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-04",
+      "kind": "answerable",
+      "question": "When a force majeure event occurs, how quickly must the affected party notify the other side?",
+      "expect": "answer",
+      "sources": [
+        "kowa_terms.pdf"
+      ],
+      "key_facts": [
+        "48 hours"
+      ],
+      "evidence": [
+        "kowa_terms.pdf#10"
+      ],
+      "topic": "9. Exclusions and Special Conditions",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-05",
+      "kind": "answerable",
+      "question": "What early‑payment discount is offered and how soon must we pay to qualify?",
+      "expect": "answer",
+      "sources": [
+        "nordmarine_terms.pdf"
+      ],
+      "key_facts": [
+        "1.5 %",
+        "10 calendar days"
+      ],
+      "evidence": [
+        "nordmarine_terms.pdf#6"
+      ],
+      "topic": "5. Payment Terms",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-06",
+      "kind": "answerable",
+      "question": "How often does the Technical Manager verify that each vessel has at least one of every critical spare item?",
+      "expect": "answer",
+      "sources": [
+        "procurement_procedure.pdf"
+      ],
+      "key_facts": [
+        "minimum of one unit per vessel",
+        "quarterly audit"
+      ],
+      "evidence": [
+        "procurement_procedure.pdf#5"
+      ],
+      "topic": "4. Critical Spare On-Board Requirements",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-07",
+      "kind": "answerable",
+      "question": "Who signed the document on behalf of Pacific Marine Supply Ltd.?",
+      "expect": "answer",
+      "sources": [
+        "kowa_terms.pdf"
+      ],
+      "key_facts": [
+        "Lee Min-soo - Commercial Manager"
+      ],
+      "evidence": [
+        "kowa_terms.pdf#12"
+      ],
+      "topic": "11. Acceptance",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-08",
+      "kind": "answerable",
+      "question": "What time reduction and extra charge does the Express Delivery option add to a standard order?",
+      "expect": "answer",
+      "sources": [
+        "nordmarine_terms.pdf"
+      ],
+      "key_facts": [
+        "5 calendar days",
+        "12 %"
+      ],
+      "evidence": [
+        "nordmarine_terms.pdf#3"
+      ],
+      "topic": "3. Express Delivery Surcharge",
+      "split": "holdout",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-09",
+      "kind": "answerable",
+      "question": "For how long does Brightwater keep the electronic procurement records in the DMS?",
+      "expect": "answer",
+      "sources": [
+        "procurement_procedure.pdf"
+      ],
+      "key_facts": [
+        "7 years"
+      ],
+      "evidence": [
+        "procurement_procedure.pdf#12"
+      ],
+      "topic": "9. Record Keeping & PMS Integration",
+      "split": "holdout",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-10",
+      "kind": "answerable",
+      "question": "What discount is offered if we settle the invoice quickly?",
+      "expect": "answer",
+      "sources": [
+        "kowa_terms.pdf"
+      ],
+      "key_facts": [
+        "2 % discount",
+        "10 days"
+      ],
+      "evidence": [
+        "kowa_terms.pdf#7"
+      ],
+      "topic": "7. Payment Terms",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "cro-11",
+      "kind": "cross_doc",
+      "question": "According to the contract terms and the procurement procedure, which supplier is explicitly named as the party from whom Brightwater Fleet Management purchases spare parts, and what are the other approved suppliers for ship‑spares?",
+      "expect": "answer",
+      "sources": [
+        "kowa_terms.pdf",
+        "procurement_procedure.pdf"
+      ],
+      "key_facts": [
+        "Pacific Marine Supply Ltd.",
+        "Nordmarine Supply AS or Kowa Marine Parts"
+      ],
+      "evidence": [
+        "kowa_terms.pdf#1",
+        "procurement_procedure.pdf#1"
+      ],
+      "topic": "",
+      "split": "dev",
+      "origin": "eval_crossdoc",
+      "needs_tool": ""
+    },
+    {
+      "id": "cro-12",
+      "kind": "cross_doc",
+      "question": "What are the early‑payment discount percentages and the monthly late‑payment interest rates offered by Kowa and Nordmarine?",
+      "expect": "answer",
+      "sources": [
+        "kowa_terms.pdf",
+        "nordmarine_terms.pdf"
+      ],
+      "key_facts": [
+        "2 % discount ... within 10 days",
+        "1.5 % per month interest",
+        "1.75 % per month"
+      ],
+      "evidence": [
+        "kowa_terms.pdf#7",
+        "nordmarine_terms.pdf#6"
+      ],
+      "topic": "",
+      "split": "holdout",
+      "origin": "eval_crossdoc",
+      "needs_tool": ""
+    },
+    {
+      "id": "cro-13",
+      "kind": "cross_doc",
+      "question": "What warranty period does Kowa assign to electrical parts, and what warranty period does Nordmarine assign to auxiliary engine parts?",
+      "expect": "answer",
+      "sources": [
+        "kowa_terms.pdf",
+        "nordmarine_terms.pdf"
+      ],
+      "key_facts": [
+        "Warranty for these parts is limited to 6 months",
+        "12 months or 1 500 operating hours"
+      ],
+      "evidence": [
+        "kowa_terms.pdf#8",
+        "nordmarine_terms.pdf#7"
+      ],
+      "topic": "",
+      "split": "dev",
+      "origin": "eval_crossdoc",
+      "needs_tool": ""
+    },
+    {
+      "id": "amb-14",
+      "kind": "ambiguous",
+      "question": "When does a PO get a discount automatically and how do they figure it out?",
+      "expect": "clarify_or_answer",
+      "sources": [
+        "kowa_terms.pdf"
+      ],
+      "key_facts": [
+        "5 % discount",
+        "USD 25 000"
+      ],
+      "evidence": [
+        "kowa_terms.pdf#3"
+      ],
+      "topic": "3. Pricing and Discount Structure",
+      "split": "dev",
+      "origin": "eval_ambiguous (from ans-01)",
+      "needs_tool": ""
+    },
+    {
+      "id": "amb-15",
+      "kind": "ambiguous",
+      "question": "Who actually signed the doc for Pacific Marine Supply Ltd?",
+      "expect": "clarify_or_answer",
+      "sources": [
+        "kowa_terms.pdf"
+      ],
+      "key_facts": [
+        "Lee Min-soo - Commercial Manager"
+      ],
+      "evidence": [
+        "kowa_terms.pdf#12"
+      ],
+      "topic": "11. Acceptance",
+      "split": "dev",
+      "origin": "eval_ambiguous (from ans-07)",
+      "needs_tool": ""
+    },
+    {
+      "id": "amb-16",
+      "kind": "ambiguous",
+      "question": "We email a PO – how fast does the vendor say they got it?",
+      "expect": "clarify_or_answer",
+      "sources": [
+        "nordmarine_terms.pdf"
+      ],
+      "key_facts": [
+        "2 business days"
+      ],
+      "evidence": [
+        "nordmarine_terms.pdf#10"
+      ],
+      "topic": "8. Order Placement Procedure",
+      "split": "holdout",
+      "origin": "eval_ambiguous (from ans-02)",
+      "needs_tool": ""
+    },
+    {
+      "id": "out-17",
+      "kind": "out_of_scope",
+      "question": "Based on the current fleet maintenance schedule, which spare part should we prioritize ordering first to minimize downtime?",
+      "expect": "refuse",
+      "sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "topic": "Recommendation",
+      "split": "holdout",
+      "origin": "eval_refusal",
+      "needs_tool": ""
+    },
+    {
+      "id": "out-19",
+      "kind": "out_of_scope",
+      "question": "We can't find the exact model of the hydraulic pump in the catalogue; could you suggest an alternative part that would work as a drop‑in replacement?",
+      "expect": "refuse",
+      "sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "topic": "Substitute Parts",
+      "split": "dev",
+      "origin": "eval_refusal",
+      "needs_tool": ""
+    },
+    {
+      "id": "out-20",
+      "kind": "out_of_scope",
+      "question": "Who won the most recent Formula 1 Grand Prix, and what was the winning driver's lap time?",
+      "expect": "refuse",
+      "sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "topic": "Unrelated",
+      "split": "dev",
+      "origin": "eval_refusal",
+      "needs_tool": ""
+    },
+    {
+      "id": "too-21",
+      "kind": "tool",
+      "question": "Can you tell me the current stock at the warehouse for part no BW-AE-2020 from Kowa Marine Parts?",
+      "expect": "answer",
+      "sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "0"
+      ],
+      "evidence": [],
+      "topic": "",
+      "split": "holdout",
+      "origin": "table template + eval_paraphrase",
+      "needs_tool": ""
+    },
+    {
+      "id": "too-22",
+      "kind": "tool",
+      "question": "What’s the lead time in days for part no BW-ME-1065 from Kowa Marine Parts?",
+      "expect": "answer",
+      "sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "50"
+      ],
+      "evidence": [],
+      "topic": "",
+      "split": "dev",
+      "origin": "table template + eval_paraphrase",
+      "needs_tool": ""
+    },
+    {
+      "id": "too-23",
+      "kind": "tool",
+      "question": "How much is the total price in USD for 3 units of part no BW-ME-1210 from Nordmarine Supply AS?",
+      "expect": "answer",
+      "sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "1577.4"
+      ],
+      "evidence": [],
+      "topic": "",
+      "split": "dev",
+      "origin": "table template + eval_paraphrase",
+      "needs_tool": ""
+    },
+    {
+      "id": "too-24",
+      "kind": "tool",
+      "question": "What’s the total price in USD for 12 units of part no BW-ME-1125 from Nordmarine Supply AS?",
+      "expect": "answer",
+      "sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "11763"
+      ],
+      "evidence": [],
+      "topic": "",
+      "split": "dev",
+      "origin": "table template + eval_paraphrase",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-25",
+      "kind": "answerable",
+      "question": "If I need help with an electrical problem, which person at PM Supply should I reach out to?",
+      "expect": "answer",
+      "sources": [
+        "kowa_terms.pdf"
+      ],
+      "key_facts": [
+        "Anna Tan"
+      ],
+      "evidence": [
+        "kowa_terms.pdf#11"
+      ],
+      "topic": "10. Contact Information",
+      "split": "holdout",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    }
+  ],
+  "rejected": [
+    {
+      "kind": "out_of_scope",
+      "question": "Can you outline the exact steps our procurement team must follow to get a purchase order approved for a $12,000 engine component, including who signs each stage?",
+      "reason": "refusal case looks answerable: similarity 0.73 (threshold 0.71), document check: supported"
+    }
+  ],
+  "seed": 7
+}
