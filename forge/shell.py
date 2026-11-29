@@ -35,7 +35,7 @@ from forge.config import ROLES, ROOT, load_settings
 
 RUNS = ROOT / "runs"
 HISTORY = ROOT / ".cache" / "shell_history"
-ACCENT = "#e8a33d"
+ACCENT = "#4f9cf9"
 
 STAGES = [
     ("intake", "Interview"),
@@ -266,7 +266,7 @@ class Shell:
         try:
             self.session = PromptSession(
                 history=FileHistory(str(HISTORY)), completer=_Completer(self), complete_while_typing=True,
-                bottom_toolbar=self.toolbar, style=Style.from_dict({"bottom-toolbar": "noreverse #9a9184 bg:default"}),
+                bottom_toolbar=self.toolbar, style=Style.from_dict({"bottom-toolbar": "noreverse #8b95a7 bg:default"}),
             )
         except Exception:  # not a Windows console (Git Bash's mintty, some IDE panes): plain input instead
             self.session = None
@@ -301,23 +301,23 @@ class Shell:
         self.console.print()
         logo.show(self.console)
         self.console.print()
-        self.console.print(Text.assemble(("  the agent that builds agents", "italic #9a9184"),
-                                         ("  ·  brief in, tested agent out", "#6b645b")))
+        self.console.print(Text.assemble(("  the agent that builds agents", "italic #8b95a7"),
+                                         ("  ·  brief in, tested agent out", "#5f6878")))
         self.console.print()
         info = Table.grid(padding=(0, 2))
-        info.add_column(style="#9a9184")
+        info.add_column(style="#8b95a7")
         info.add_column()
-        info.add_row("provider", f"{s.provider.name}  [#9a9184]{s.model('agent')} answers · {s.model('judge')} judges[/]")
+        info.add_row("provider", f"{s.provider.name}  [#8b95a7]{s.model('agent')} answers · {s.model('judge')} judges[/]")
         info.add_row("runs", f"{n} finished in {_short(RUNS)}/")
         info.add_row("", "")
-        info.add_row("start", Text.assemble(("describe the agent you need, or try ", "#9a9184"), ("/runs", f"bold {ACCENT}"),
+        info.add_row("start", Text.assemble(("describe the agent you need, or try ", "#8b95a7"), ("/runs", f"bold {ACCENT}"),
                                             (" ", ""), ("/chat", f"bold {ACCENT}"), (" ", ""), ("/help", f"bold {ACCENT}")))
-        self.console.print(Padding(Panel(info, box=box.ROUNDED, border_style="#5a4630", padding=(1, 2), expand=False),
+        self.console.print(Padding(Panel(info, box=box.ROUNDED, border_style="#2a3b5c", padding=(1, 2), expand=False),
                                    (0, 0, 1, 2)))
 
     def prompt_text(self):
         if self.agent:
-            return HTML(f"<b><style fg='#7fb7c9'>{self.agent.spec.name}</style></b> › ")
+            return HTML(f"<b><style fg='#a5b4fc'>{self.agent.spec.name}</style></b> › ")
         return HTML(f"<b><style fg='{ACCENT}'>forge</style></b> › ")
 
     # loop
@@ -631,7 +631,7 @@ class Shell:
             a = self.agent.answer(q, self.history)
         self.history.append((q, a.answer))
         foot = f"{a.confidence} confidence · {a.seconds}s · {len(a.retrieved)} passages"
-        self.console.print(Panel(Markdown(a.answer), border_style="yellow" if a.refused else "#7fb7c9",
+        self.console.print(Panel(Markdown(a.answer), border_style="yellow" if a.refused else "#a5b4fc",
                                  title="declined" if a.refused else None, title_align="left",
                                  subtitle=f"[dim]{foot}[/dim]", subtitle_align="right", padding=(0, 1)))
         for t in a.tool_calls:

@@ -1,5 +1,5 @@
 """The startup wordmark: block letters forged left to right by a white-hot band that cools to an
-ember-to-gold gradient. Animated only on a real terminal; anywhere else it prints the final frame."""
+navy-to-ice-blue gradient. Animated only on a real terminal; anywhere else it prints the final frame."""
 
 import os
 import time
@@ -28,10 +28,10 @@ def _word(word: str, r: int) -> str:
 ROWS = [_word("FORGE", r) + "    " + _word("AI", r) for r in range(5)]
 WIDTH = len(ROWS[0])
 
-EMBER = (122, 46, 14)
-ORANGE = (232, 163, 61)
-GOLD = (246, 213, 142)
-WHITE_HOT = (255, 246, 222)
+NAVY = (24, 52, 128)
+BLUE = (59, 130, 246)
+ICE = (170, 220, 255)
+WHITE_HOT = (236, 246, 255)
 
 
 def _mix(a, b, t):
@@ -40,9 +40,9 @@ def _mix(a, b, t):
 
 
 def _settled(x: int, y: int):
-    """Final colour: ember at the bottom-left, gold at the top-right."""
+    """Final colour: navy at the bottom-left, ice blue at the top-right."""
     t = 0.75 * x / WIDTH + 0.25 * (4 - y) / 4
-    return _mix(EMBER, ORANGE, t * 2) if t < 0.5 else _mix(ORANGE, GOLD, (t - 0.5) * 2)
+    return _mix(NAVY, BLUE, t * 2) if t < 0.5 else _mix(BLUE, ICE, (t - 0.5) * 2)
 
 
 def frame(head: float | None = None, scale: int = 2) -> Text:
@@ -83,7 +83,7 @@ def show(console, seconds: float = 1.1):
     """Print the wordmark, forging it first when the terminal can show that."""
     scale = _scale(console)
     if not scale:
-        console.print(Text("  FORGE AI", style="bold #e8a33d"))
+        console.print(Text("  FORGE AI", style="bold #4f9cf9"))
         return
     if not animated(console):
         console.print(frame(scale=scale))
