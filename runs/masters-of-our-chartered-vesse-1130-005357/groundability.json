@@ -1,0 +1,59 @@
+[
+  {
+    "topic": "Berthing Rules",
+    "llm_verdict": "partial",
+    "final": "partial",
+    "max_similarity": 0.788,
+    "quote_found": true,
+    "evidence": [
+      "port_guide.md#2"
+    ],
+    "reasons": [
+      "missing: Berthing requirements or restrictions for Busan (and any other ports not mentioned)."
+    ]
+  },
+  {
+    "topic": "Pilotage Rules",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.751,
+    "quote_found": true,
+    "evidence": [
+      "port_guide.md#1"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Port Charges",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.792,
+    "quote_found": true,
+    "evidence": [
+      "port_guide.md#3"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Local Agent Contact",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.744,
+    "quote_found": true,
+    "evidence": [
+      "agents.csv#0"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Weather Forecast",
+    "llm_verdict": "unsupported",
+    "final": "tool",
+    "max_similarity": 0.678,
+    "quote_found": false,
+    "evidence": [],
+    "reasons": [
+      "not in the documents; the weather tool provides it"
+    ]
+  }
+]

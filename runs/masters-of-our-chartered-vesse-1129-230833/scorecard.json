@@ -1,0 +1,206 @@
+{
+  "baseline": {
+    "label": "baseline (v1)",
+    "overall": {
+      "n": 24,
+      "passed": 22,
+      "rate": 0.917,
+      "ci": [
+        0.742,
+        0.977
+      ]
+    },
+    "dev": {
+      "n": 17,
+      "passed": 15,
+      "rate": 0.882,
+      "ci": [
+        0.657,
+        0.967
+      ]
+    },
+    "holdout": {
+      "n": 7,
+      "passed": 7,
+      "rate": 1.0,
+      "ci": [
+        0.646,
+        1.0
+      ]
+    },
+    "by_kind": {
+      "ambiguous": {
+        "n": 2,
+        "passed": 2,
+        "rate": 1.0,
+        "ci": [
+          0.342,
+          1.0
+        ]
+      },
+      "answerable": {
+        "n": 14,
+        "passed": 14,
+        "rate": 1.0,
+        "ci": [
+          0.785,
+          1.0
+        ]
+      },
+      "out_of_scope": {
+        "n": 4,
+        "passed": 4,
+        "rate": 1.0,
+        "ci": [
+          0.51,
+          1.0
+        ]
+      },
+      "tool": {
+        "n": 4,
+        "passed": 2,
+        "rate": 0.5,
+        "ci": [
+          0.15,
+          0.85
+        ]
+      }
+    },
+    "metrics": {
+      "fact_recall": 0.963,
+      "facts_in_context": 1.0,
+      "correct_refusals": 1.0,
+      "false_refusals": 0.0,
+      "hallucination_rate": 0.0,
+      "citation_verified": 0.9,
+      "contract_clean": 0.917,
+      "judge_overrules_per_case": 0.0,
+      "avg_seconds": 45.052
+    },
+    "usage": {}
+  },
+  "final": {
+    "label": "final (v1)",
+    "overall": {
+      "n": 24,
+      "passed": 22,
+      "rate": 0.917,
+      "ci": [
+        0.742,
+        0.977
+      ]
+    },
+    "dev": {
+      "n": 17,
+      "passed": 15,
+      "rate": 0.882,
+      "ci": [
+        0.657,
+        0.967
+      ]
+    },
+    "holdout": {
+      "n": 7,
+      "passed": 7,
+      "rate": 1.0,
+      "ci": [
+        0.646,
+        1.0
+      ]
+    },
+    "by_kind": {
+      "ambiguous": {
+        "n": 2,
+        "passed": 2,
+        "rate": 1.0,
+        "ci": [
+          0.342,
+          1.0
+        ]
+      },
+      "answerable": {
+        "n": 14,
+        "passed": 14,
+        "rate": 1.0,
+        "ci": [
+          0.785,
+          1.0
+        ]
+      },
+      "out_of_scope": {
+        "n": 4,
+        "passed": 4,
+        "rate": 1.0,
+        "ci": [
+          0.51,
+          1.0
+        ]
+      },
+      "tool": {
+        "n": 4,
+        "passed": 2,
+        "rate": 0.5,
+        "ci": [
+          0.15,
+          0.85
+        ]
+      }
+    },
+    "metrics": {
+      "fact_recall": 0.963,
+      "facts_in_context": 1.0,
+      "correct_refusals": 1.0,
+      "false_refusals": 0.0,
+      "hallucination_rate": 0.0,
+      "citation_verified": 0.9,
+      "contract_clean": 0.917,
+      "judge_overrules_per_case": 0.0,
+      "avg_seconds": 45.052
+    },
+    "usage": {
+      "calls": 155,
+      "tokens": 144501,
+      "seconds": 2898.0,
+      "by_role": {
+        "interviewer": {
+          "calls": 4,
+          "cached": 0,
+          "prompt_tokens": 2386,
+          "completion_tokens": 1002,
+          "seconds": 5.859000000000378
+        },
+        "critic": {
+          "calls": 11,
+          "cached": 2,
+          "prompt_tokens": 10443,
+          "completion_tokens": 1922,
+          "seconds": 24.050000000000182
+        },
+        "generator": {
+          "calls": 20,
+          "cached": 0,
+          "prompt_tokens": 6493,
+          "completion_tokens": 3333,
+          "seconds": 108.9380000000001
+        },
+        "agent": {
+          "calls": 67,
+          "cached": 8,
+          "prompt_tokens": 73052,
+          "completion_tokens": 5620,
+          "seconds": 2505.760000000002
+        },
+        "judge": {
+          "calls": 53,
+          "cached": 26,
+          "prompt_tokens": 35934,
+          "completion_tokens": 4316,
+          "seconds": 253.3889999999983
+        }
+      }
+    }
+  },
+  "stop_reason": "stopped early: 2 iterations in a row gained less than 1 case(s)",
+  "iterations": 2,
+  "minutes": 29.6
+}

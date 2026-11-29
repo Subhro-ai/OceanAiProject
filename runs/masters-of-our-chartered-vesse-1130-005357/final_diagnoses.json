@@ -1,0 +1,26 @@
+[
+  {
+    "case_id": "ans-02",
+    "category": "prompt_defect",
+    "detail": "facts were available but the answer missed them (50% found)",
+    "why": "The answer omitted the required detail (the 72‑hour notice and the company name Meridian Bulk) that was present in the retrieved passages.",
+    "section": "grounding",
+    "split": "dev"
+  },
+  {
+    "case_id": "too-19",
+    "category": "prompt_defect",
+    "detail": "output contract broken: no citation to a provided passage; cites a document that was not provided",
+    "why": "The response provided live weather data without any citation and used information not present in the supplied documents.",
+    "section": "grounding",
+    "split": "dev"
+  },
+  {
+    "case_id": "too-20",
+    "category": "hallucination",
+    "detail": "unsupported: 12.4, 12.5, 4.4, wind max 23.2 km/h (≈12.5 knots), wind max 23.1 km/h (≈12.4 knots)",
+    "why": "The answer fabricated wind and wave values that were not found in any passage, violating the no‑fabrication rule.",
+    "section": "grounding",
+    "split": "dev"
+  }
+]

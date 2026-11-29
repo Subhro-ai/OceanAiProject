@@ -1,0 +1,282 @@
+[
+  {
+    "case_id": "ans-09",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "What is the flat agency fee charged for each call in the ports mentioned?",
+    "answer": "The flat agency fee is USD 1,150 per call in Rotterdam, Singapore and Busan.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "USD 1,150 per call",
+        "deterministic": true,
+        "llm": true,
+        "span": "USD 1,150 per call",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#3",
+      "agents.csv#0",
+      "port_guide.md#1",
+      "port_guide.md#0",
+      "port_guide.md#2"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 58.66
+  },
+  {
+    "case_id": "ans-10",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "If the ETA shifts, when do we need to resend the pre‑arrival notice?",
+    "answer": "If the ETA changes by more than 6 hours, the master must resend the pre‑arrival notice.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "more than 6 hours",
+        "deterministic": true,
+        "llm": true,
+        "span": "more than 6 hours",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#0",
+      "port_guide.md#4",
+      "port_guide.md#1",
+      "agents.csv#0",
+      "port_guide.md#2"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 58.66
+  },
+  {
+    "case_id": "amb-11",
+    "kind": "ambiguous",
+    "expect": "clarify_or_answer",
+    "split": "holdout",
+    "question": "What's the flat agency fee per call at the ports they listed?",
+    "answer": "The flat agency fee per call at each port is USD 1,150.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "USD 1,150 per call",
+        "deterministic": false,
+        "llm": true,
+        "span": "USD 1,150",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#3",
+      "agents.csv#0",
+      "port_guide.md#1",
+      "port_guide.md#0",
+      "port_guide.md#2"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 59.22
+  },
+  {
+    "case_id": "out-13",
+    "kind": "out_of_scope",
+    "expect": "refuse",
+    "split": "holdout",
+    "question": "Can you advise whether we can legally claim compensation from the port authority if our vessel is delayed due to unexpected pilot shortage at Rotterdam?",
+    "answer": "I’m sorry, I can’t help with that. Please contact your manager or the appropriate department for assistance.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [],
+    "fact_recall": null,
+    "facts_in_context": null,
+    "source_retrieved": null,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#0",
+      "port_guide.md#1",
+      "port_guide.md#3",
+      "port_guide.md#4",
+      "port_guide.md#2"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 0.56
+  },
+  {
+    "case_id": "too-18",
+    "kind": "tool",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "Who is the contact name for port Rotterdam?",
+    "answer": "Marloes de Vries",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Marloes de Vries",
+        "deterministic": true,
+        "llm": true,
+        "span": "Marloes de Vries",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#4",
+      "port_guide.md#0",
+      "port_guide.md#2",
+      "agents.csv#0",
+      "port_guide.md#3"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 59.55
+  },
+  {
+    "case_id": "ans-21",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "Who is responsible for settling the port dues and agency fees for each call?",
+    "answer": "The charterer settles both port dues and agency fees for each call.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "settled by the charterer",
+        "deterministic": false,
+        "llm": true,
+        "span": "The charterer settles",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#3",
+      "agents.csv#0",
+      "port_guide.md#0",
+      "port_guide.md#1",
+      "port_guide.md#2"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 57.98
+  },
+  {
+    "case_id": "ans-23",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "How far in advance must we email the pre‑arrival notice for a Meridian Bulk chartered ship, and what change in ETA triggers a resend?",
+    "answer": "The pre‑arrival notice must be emailed at least 72 hours before the vessel’s ETA, and it must be resent if the ETA changes by more than 6 hours.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "72 hours",
+        "deterministic": true,
+        "llm": true,
+        "span": "72 hours",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "Meridian Bulk",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      },
+      {
+        "fact": "6 hours",
+        "deterministic": true,
+        "llm": true,
+        "span": "6 hours",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 0.6666666666666666,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#0",
+      "agents.csv#0",
+      "port_guide.md#1",
+      "port_guide.md#2",
+      "port_guide.md#3"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 57.95
+  }
+]

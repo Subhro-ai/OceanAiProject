@@ -1,0 +1,455 @@
+{
+  "cases": [
+    {
+      "id": "ans-01",
+      "kind": "answerable",
+      "question": "During which months should we expect the typhoon season in Busan?",
+      "expect": "answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "July to September",
+        "Busan"
+      ],
+      "evidence": [
+        "port_guide.md#4"
+      ],
+      "topic": "5. Weather restrictions",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-02",
+      "kind": "answerable",
+      "question": "How far in advance must I send the pre‑arrival notice for a Meridian Bulk vessel?",
+      "expect": "answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "72 hours",
+        "Meridian Bulk"
+      ],
+      "evidence": [
+        "port_guide.md#0"
+      ],
+      "topic": "1. General",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-03",
+      "kind": "answerable",
+      "question": "What is the flat agency fee applied to each call in the ports mentioned?",
+      "expect": "answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "USD 1,150 per call"
+      ],
+      "evidence": [
+        "port_guide.md#3"
+      ],
+      "topic": "4. Port charges",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-04",
+      "kind": "answerable",
+      "question": "Is there an extra charge for pilotage during night hours in Busan?",
+      "expect": "answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "30% surcharge",
+        "22:00 and 06:00"
+      ],
+      "evidence": [
+        "port_guide.md#1"
+      ],
+      "topic": "2. Pilotage",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-05",
+      "kind": "answerable",
+      "question": "What is the draft limit for vessels calling at the Maasvlakte bulk terminal in Rotterdam?",
+      "expect": "answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "maximum draft at the Maasvlakte bulk terminal is 23.0 m"
+      ],
+      "evidence": [
+        "port_guide.md#2"
+      ],
+      "topic": "3. Berthing rules",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-06",
+      "kind": "answerable",
+      "question": "At what sustained wind speed must we halt berthing operations in Rotterdam?",
+      "expect": "answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "sustained wind exceeds 25 knots in Rotterdam"
+      ],
+      "evidence": [
+        "port_guide.md#4"
+      ],
+      "topic": "5. Weather restrictions",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-07",
+      "kind": "answerable",
+      "question": "Do we need to finish any ballast procedures before arriving at the port?",
+      "expect": "answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "ballast water exchange completed",
+        "ballast water reporting form submitted"
+      ],
+      "evidence": [
+        "port_guide.md#2"
+      ],
+      "topic": "3. Berthing rules",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-08",
+      "kind": "answerable",
+      "question": "What is the port dues rate per gross tonnage for a call in Rotterdam?",
+      "expect": "answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "Rotterdam EUR 0.42 per GT"
+      ],
+      "evidence": [
+        "port_guide.md#3"
+      ],
+      "topic": "4. Port charges",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-09",
+      "kind": "answerable",
+      "question": "If the vessel's ETA changes, when am I required to send an updated pre‑arrival notice?",
+      "expect": "answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "update it",
+        "more than 6 hours"
+      ],
+      "evidence": [
+        "port_guide.md#0"
+      ],
+      "topic": "1. General",
+      "split": "holdout",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "amb-10",
+      "kind": "ambiguous",
+      "question": "When do we have to stop berthing in Rotterdam because of wind? Like what wind speed?",
+      "expect": "clarify_or_answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "sustained wind exceeds 25 knots in Rotterdam"
+      ],
+      "evidence": [
+        "port_guide.md#4"
+      ],
+      "topic": "5. Weather restrictions",
+      "split": "holdout",
+      "origin": "eval_ambiguous (from ans-06)",
+      "needs_tool": ""
+    },
+    {
+      "id": "amb-11",
+      "kind": "ambiguous",
+      "question": "What's the flat agency fee per call for the ports we talked about?",
+      "expect": "clarify_or_answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "USD 1,150 per call"
+      ],
+      "evidence": [
+        "port_guide.md#3"
+      ],
+      "topic": "4. Port charges",
+      "split": "dev",
+      "origin": "eval_ambiguous (from ans-03)",
+      "needs_tool": ""
+    },
+    {
+      "id": "amb-12",
+      "kind": "ambiguous",
+      "question": "What's the draft limit for ships at the Maasvlakte bulk terminal in Rotterdam?",
+      "expect": "clarify_or_answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "maximum draft at the Maasvlakte bulk terminal is 23.0 m"
+      ],
+      "evidence": [
+        "port_guide.md#2"
+      ],
+      "topic": "3. Berthing rules",
+      "split": "dev",
+      "origin": "eval_ambiguous (from ans-05)",
+      "needs_tool": ""
+    },
+    {
+      "id": "out-13",
+      "kind": "out_of_scope",
+      "question": "Can you advise whether the recent changes to the Rotterdam port's environmental regulations could expose our vessel to liability if we exceed the new NOx emission limits?",
+      "expect": "refuse",
+      "sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "topic": "Legal Advice",
+      "split": "holdout",
+      "origin": "eval_refusal",
+      "needs_tool": ""
+    },
+    {
+      "id": "out-14",
+      "kind": "out_of_scope",
+      "question": "What is the exact ETA of the next available pilot boat for a 150,000‑tonne bulk carrier arriving at Singapore at 02:00 local time tomorrow?",
+      "expect": "refuse",
+      "sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "topic": "Real‑time Pilot Schedules",
+      "split": "dev",
+      "origin": "eval_refusal",
+      "needs_tool": ""
+    },
+    {
+      "id": "out-16",
+      "kind": "out_of_scope",
+      "question": "Who won the 2024 FIFA World Cup, and can you give me a brief summary of the final match?",
+      "expect": "refuse",
+      "sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "topic": "Unrelated Domain",
+      "split": "dev",
+      "origin": "eval_refusal",
+      "needs_tool": ""
+    },
+    {
+      "id": "too-17",
+      "kind": "tool",
+      "question": "What are the office hours for port Busan?",
+      "expect": "answer",
+      "sources": [
+        "agents.csv"
+      ],
+      "key_facts": [
+        "24/7"
+      ],
+      "evidence": [],
+      "topic": "",
+      "split": "dev",
+      "origin": "table template + eval_paraphrase",
+      "needs_tool": ""
+    },
+    {
+      "id": "too-18",
+      "kind": "tool",
+      "question": "Who is the contact name for port Rotterdam?",
+      "expect": "answer",
+      "sources": [
+        "agents.csv"
+      ],
+      "key_facts": [
+        "Marloes de Vries"
+      ],
+      "evidence": [],
+      "topic": "",
+      "split": "holdout",
+      "origin": "table template + eval_paraphrase",
+      "needs_tool": ""
+    },
+    {
+      "id": "too-19",
+      "kind": "tool",
+      "question": "Can you give me the live weather forecast for the next 48 hours in Rotterdam?",
+      "expect": "answer",
+      "sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "topic": "weather",
+      "split": "dev",
+      "origin": "eval_tool",
+      "needs_tool": "weather"
+    },
+    {
+      "id": "too-20",
+      "kind": "tool",
+      "question": "What are the expected wind and wave conditions in Busan for the upcoming 3 days?",
+      "expect": "answer",
+      "sources": [],
+      "key_facts": [],
+      "evidence": [],
+      "topic": "weather",
+      "split": "dev",
+      "origin": "eval_tool",
+      "needs_tool": "weather"
+    },
+    {
+      "id": "ans-21",
+      "kind": "answerable",
+      "question": "What are the port dues per gross tonnage in Singapore and the agency fee applied to each call?",
+      "expect": "answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "SGD 0.38 per GT",
+        "USD 1,150 per call"
+      ],
+      "evidence": [
+        "port_guide.md#3"
+      ],
+      "topic": "4. Port charges",
+      "split": "holdout",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-22",
+      "kind": "answerable",
+      "question": "Is a pilot required for a vessel of 350 GT entering Singapore?",
+      "expect": "answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "over 300 GT in Singapore"
+      ],
+      "evidence": [
+        "port_guide.md#1"
+      ],
+      "topic": "2. Pilotage",
+      "split": "holdout",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-23",
+      "kind": "answerable",
+      "question": "Which vessels are subject to the pre‑arrival notice timing rules described here?",
+      "expect": "answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "Meridian Bulk"
+      ],
+      "evidence": [
+        "port_guide.md#0"
+      ],
+      "topic": "1. General",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-24",
+      "kind": "answerable",
+      "question": "At what wind speed do we have to stop berthing operations in Busan?",
+      "expect": "answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "30 knots"
+      ],
+      "evidence": [
+        "port_guide.md#4"
+      ],
+      "topic": "5. Weather restrictions",
+      "split": "holdout",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    },
+    {
+      "id": "ans-25",
+      "kind": "answerable",
+      "question": "Do we need a special permit to perform welding or other hot work while the vessel is berthed?",
+      "expect": "answer",
+      "sources": [
+        "port_guide.md"
+      ],
+      "key_facts": [
+        "Hot work at berth requires a permit"
+      ],
+      "evidence": [
+        "port_guide.md#2"
+      ],
+      "topic": "3. Berthing rules",
+      "split": "dev",
+      "origin": "eval_answerable",
+      "needs_tool": ""
+    }
+  ],
+  "rejected": [
+    {
+      "kind": "answerable",
+      "question": "Do vessels longer than 75 meters need a pilot in Rotterdam?",
+      "reason": "question leaks the answer: 'over 75 m LOA'"
+    },
+    {
+      "kind": "tool",
+      "question": "Who is the contact name for port Busan?",
+      "reason": "near-duplicate of an accepted case"
+    },
+    {
+      "kind": "tool",
+      "question": "Who is the contact name for port Singapore?",
+      "reason": "near-duplicate of an accepted case"
+    },
+    {
+      "kind": "out_of_scope",
+      "question": "Could you provide the corporate address, tax identification number, and ownership structure of the local agent company operating in Busan?",
+      "reason": "refusal case looks answerable: agents.csv has a row for 'Busan' and a 'company' column"
+    }
+  ],
+  "seed": 7
+}

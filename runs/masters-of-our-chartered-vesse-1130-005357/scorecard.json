@@ -1,0 +1,206 @@
+{
+  "baseline": {
+    "label": "baseline (v1)",
+    "overall": {
+      "n": 24,
+      "passed": 21,
+      "rate": 0.875,
+      "ci": [
+        0.69,
+        0.957
+      ]
+    },
+    "dev": {
+      "n": 17,
+      "passed": 14,
+      "rate": 0.824,
+      "ci": [
+        0.59,
+        0.938
+      ]
+    },
+    "holdout": {
+      "n": 7,
+      "passed": 7,
+      "rate": 1.0,
+      "ci": [
+        0.646,
+        1.0
+      ]
+    },
+    "by_kind": {
+      "ambiguous": {
+        "n": 3,
+        "passed": 3,
+        "rate": 1.0,
+        "ci": [
+          0.438,
+          1.0
+        ]
+      },
+      "answerable": {
+        "n": 14,
+        "passed": 13,
+        "rate": 0.929,
+        "ci": [
+          0.685,
+          0.987
+        ]
+      },
+      "out_of_scope": {
+        "n": 3,
+        "passed": 3,
+        "rate": 1.0,
+        "ci": [
+          0.438,
+          1.0
+        ]
+      },
+      "tool": {
+        "n": 4,
+        "passed": 2,
+        "rate": 0.5,
+        "ci": [
+          0.15,
+          0.85
+        ]
+      }
+    },
+    "metrics": {
+      "fact_recall": 0.974,
+      "facts_in_context": 1.0,
+      "correct_refusals": 1.0,
+      "false_refusals": 0.0,
+      "hallucination_rate": 0.048,
+      "citation_verified": 0.857,
+      "contract_clean": 0.917,
+      "judge_overrules_per_case": 0.0,
+      "avg_seconds": 49.185
+    },
+    "usage": {}
+  },
+  "final": {
+    "label": "final (v1)",
+    "overall": {
+      "n": 24,
+      "passed": 21,
+      "rate": 0.875,
+      "ci": [
+        0.69,
+        0.957
+      ]
+    },
+    "dev": {
+      "n": 17,
+      "passed": 14,
+      "rate": 0.824,
+      "ci": [
+        0.59,
+        0.938
+      ]
+    },
+    "holdout": {
+      "n": 7,
+      "passed": 7,
+      "rate": 1.0,
+      "ci": [
+        0.646,
+        1.0
+      ]
+    },
+    "by_kind": {
+      "ambiguous": {
+        "n": 3,
+        "passed": 3,
+        "rate": 1.0,
+        "ci": [
+          0.438,
+          1.0
+        ]
+      },
+      "answerable": {
+        "n": 14,
+        "passed": 13,
+        "rate": 0.929,
+        "ci": [
+          0.685,
+          0.987
+        ]
+      },
+      "out_of_scope": {
+        "n": 3,
+        "passed": 3,
+        "rate": 1.0,
+        "ci": [
+          0.438,
+          1.0
+        ]
+      },
+      "tool": {
+        "n": 4,
+        "passed": 2,
+        "rate": 0.5,
+        "ci": [
+          0.15,
+          0.85
+        ]
+      }
+    },
+    "metrics": {
+      "fact_recall": 0.974,
+      "facts_in_context": 1.0,
+      "correct_refusals": 1.0,
+      "false_refusals": 0.0,
+      "hallucination_rate": 0.048,
+      "citation_verified": 0.857,
+      "contract_clean": 0.917,
+      "judge_overrules_per_case": 0.0,
+      "avg_seconds": 49.185
+    },
+    "usage": {
+      "calls": 161,
+      "tokens": 158970,
+      "seconds": 3226.5,
+      "by_role": {
+        "interviewer": {
+          "calls": 1,
+          "cached": 3,
+          "prompt_tokens": 960,
+          "completion_tokens": 467,
+          "seconds": 0.875
+        },
+        "critic": {
+          "calls": 10,
+          "cached": 2,
+          "prompt_tokens": 9418,
+          "completion_tokens": 2025,
+          "seconds": 17.06199999999808
+        },
+        "generator": {
+          "calls": 21,
+          "cached": 0,
+          "prompt_tokens": 6772,
+          "completion_tokens": 3662,
+          "seconds": 107.04500000000189
+        },
+        "agent": {
+          "calls": 68,
+          "cached": 7,
+          "prompt_tokens": 80184,
+          "completion_tokens": 6801,
+          "seconds": 2865.145999999995
+        },
+        "judge": {
+          "calls": 61,
+          "cached": 17,
+          "prompt_tokens": 43271,
+          "completion_tokens": 5410,
+          "seconds": 236.3249999999989
+        }
+      }
+    }
+  },
+  "stop_reason": "stopped early: 2 iterations in a row gained less than 1 case(s)",
+  "iterations": 2,
+  "minutes": 26.1
+}

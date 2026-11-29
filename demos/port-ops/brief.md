@@ -1,0 +1,1 @@
+Masters of our chartered vessels keep emailing the ops desk before arrival. Build an assistant that tells them the berthing and pilotage rules for our three ports, what the port charges are, who our local agent is and how to reach them, and what the weather forecast looks like at the port for the next few days so they can plan the arrival.

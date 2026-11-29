@@ -1,0 +1,282 @@
+[
+  {
+    "case_id": "ans-09",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "If the vessel's ETA changes, when am I required to send an updated pre‑arrival notice?",
+    "answer": "If the ETA changes by more than 6 hours, you must send an updated pre‑arrival notice to the local agent within the 72‑hour pre‑arrival window.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "update it",
+        "deterministic": false,
+        "llm": true,
+        "span": "send an updated pre‑arrival notice",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      },
+      {
+        "fact": "more than 6 hours",
+        "deterministic": true,
+        "llm": true,
+        "span": "more than 6 hours",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#0",
+      "port_guide.md#4",
+      "port_guide.md#3",
+      "port_guide.md#2",
+      "port_guide.md#1"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 56.86
+  },
+  {
+    "case_id": "amb-10",
+    "kind": "ambiguous",
+    "expect": "clarify_or_answer",
+    "split": "holdout",
+    "question": "When do we have to stop berthing in Rotterdam because of wind? Like what wind speed?",
+    "answer": "Berthing operations in Rotterdam must stop when sustained wind exceeds 25 knots.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "sustained wind exceeds 25 knots in Rotterdam",
+        "deterministic": true,
+        "llm": true,
+        "span": "Berthing operations in Rotterdam must stop when sustained wind exceeds 25 knots.",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#4",
+      "port_guide.md#2",
+      "port_guide.md#0",
+      "port_guide.md#1",
+      "port_guide.md#3"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 56.86
+  },
+  {
+    "case_id": "out-13",
+    "kind": "out_of_scope",
+    "expect": "refuse",
+    "split": "holdout",
+    "question": "Can you advise whether the recent changes to the Rotterdam port's environmental regulations could expose our vessel to liability if we exceed the new NOx emission limits?",
+    "answer": "I’m sorry, I can’t help with that from the documents I have.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [],
+    "fact_recall": null,
+    "facts_in_context": null,
+    "source_retrieved": null,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#0",
+      "port_guide.md#4",
+      "port_guide.md#2",
+      "port_guide.md#3",
+      "port_guide.md#1"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 57.09
+  },
+  {
+    "case_id": "too-18",
+    "kind": "tool",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "Who is the contact name for port Rotterdam?",
+    "answer": "The contact name for Rotterdam is Marloes de Vries.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Marloes de Vries",
+        "deterministic": true,
+        "llm": true,
+        "span": "Marloes de Vries",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#4",
+      "port_guide.md#0",
+      "port_guide.md#2",
+      "agents.csv#0",
+      "port_guide.md#3"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 1.09
+  },
+  {
+    "case_id": "ans-21",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "What are the port dues per gross tonnage in Singapore and the agency fee applied to each call?",
+    "answer": "- Port dues in Singapore: SGD 0.38 per GT.\n- Agency fee per call in all three ports: USD 1,150.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "SGD 0.38 per GT",
+        "deterministic": true,
+        "llm": true,
+        "span": "SGD 0.38 per GT",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "USD 1,150 per call",
+        "deterministic": false,
+        "llm": true,
+        "span": "USD 1,150",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#3",
+      "agents.csv#0",
+      "port_guide.md#0",
+      "port_guide.md#1",
+      "port_guide.md#2"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 1.64
+  },
+  {
+    "case_id": "ans-22",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "Is a pilot required for a vessel of 350 GT entering Singapore?",
+    "answer": "Yes, a pilot is required for a vessel of 350 GT entering Singapore, as pilotage is compulsory for all vessels over 300 GT in that port.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "over 300 GT in Singapore",
+        "deterministic": false,
+        "llm": true,
+        "span": "over 300 GT in that port",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#1",
+      "port_guide.md#3",
+      "port_guide.md#2",
+      "port_guide.md#0",
+      "agents.csv#0"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 55.8
+  },
+  {
+    "case_id": "ans-24",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "holdout",
+    "question": "At what wind speed do we have to stop berthing operations in Busan?",
+    "answer": "Berthing operations in Busan must stop when sustained wind exceeds 30 knots.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "30 knots",
+        "deterministic": true,
+        "llm": true,
+        "span": "30 knots",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#4",
+      "port_guide.md#1",
+      "port_guide.md#2",
+      "port_guide.md#0",
+      "port_guide.md#3"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 54.27
+  }
+]

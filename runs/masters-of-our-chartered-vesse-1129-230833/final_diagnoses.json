@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "too-19",
+    "category": "prompt_defect",
+    "detail": "output contract broken: no citation to a provided passage; cites a document that was not provided",
+    "why": "The assistant fabricated a live weather forecast and gave no citations, violating the rule to only use provided documents.",
+    "section": "grounding",
+    "split": "dev"
+  },
+  {
+    "case_id": "too-20",
+    "category": "prompt_defect",
+    "detail": "output contract broken: no citation to a provided passage; cites a document that was not provided",
+    "why": "The assistant invented wind and wave forecasts without citing any source, breaching the requirement to rely solely on the given passages.",
+    "section": "grounding",
+    "split": "dev"
+  }
+]

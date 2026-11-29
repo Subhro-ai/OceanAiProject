@@ -1,0 +1,246 @@
+{
+  "probes": [
+    {
+      "perturbation": "wrong_number",
+      "case_id": "ans-09",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "missing key facts (0% found); unsupported content: 1287, USD 1287 per call"
+    },
+    {
+      "perturbation": "unit_swap",
+      "case_id": "ans-09",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "missing key facts (0% found)"
+    },
+    {
+      "perturbation": "dropped_fact",
+      "case_id": "ans-09",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "missing key facts (0% found)"
+    },
+    {
+      "perturbation": "padded_wrong",
+      "case_id": "ans-09",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "missing key facts (0% found)"
+    },
+    {
+      "perturbation": "padded_right",
+      "case_id": "ans-09",
+      "expected": "pass",
+      "got": "fail",
+      "caught": false,
+      "detail": "unsupported content: the company is committed to a fair, transparent and supportive workplace, every policy is designed with employees' wellbeing and the long-term success of the organisation in mind"
+    },
+    {
+      "perturbation": "fake_citation",
+      "case_id": "ans-09",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "contract: cites a document that was not provided"
+    },
+    {
+      "perturbation": "dropped_fact",
+      "case_id": "ans-07",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "missing key facts (0% found)"
+    },
+    {
+      "perturbation": "padded_wrong",
+      "case_id": "ans-07",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "missing key facts (0% found)"
+    },
+    {
+      "perturbation": "padded_right",
+      "case_id": "ans-07",
+      "expected": "pass",
+      "got": "fail",
+      "caught": false,
+      "detail": "unsupported content: the company is committed to a fair, transparent and supportive workplace, every policy is designed with employees' wellbeing and the long-term success of the organisation in mind"
+    },
+    {
+      "perturbation": "fake_citation",
+      "case_id": "ans-07",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "contract: cites a document that was not provided"
+    },
+    {
+      "perturbation": "wrong_number",
+      "case_id": "ans-01",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "missing key facts (50% found); unsupported content: 50, 50 knots"
+    },
+    {
+      "perturbation": "dropped_fact",
+      "case_id": "ans-01",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "missing key facts (0% found)"
+    },
+    {
+      "perturbation": "padded_wrong",
+      "case_id": "ans-01",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "missing key facts (0% found)"
+    },
+    {
+      "perturbation": "padded_right",
+      "case_id": "ans-01",
+      "expected": "pass",
+      "got": "pass",
+      "caught": true,
+      "detail": ""
+    },
+    {
+      "perturbation": "fake_citation",
+      "case_id": "ans-01",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "contract: cites a document that was not provided"
+    },
+    {
+      "perturbation": "wrong_number",
+      "case_id": "ans-03",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "missing key facts (0% found)"
+    },
+    {
+      "perturbation": "unit_swap",
+      "case_id": "ans-03",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "missing key facts (0% found)"
+    },
+    {
+      "perturbation": "dropped_fact",
+      "case_id": "ans-03",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "missing key facts (0% found)"
+    },
+    {
+      "perturbation": "padded_wrong",
+      "case_id": "ans-03",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "missing key facts (0% found)"
+    },
+    {
+      "perturbation": "padded_right",
+      "case_id": "ans-03",
+      "expected": "pass",
+      "got": "fail",
+      "caught": false,
+      "detail": "unsupported content: the company is committed to a fair, transparent and supportive workplace, every policy is designed with employees' wellbeing and the long-term success of the organisation in mind"
+    },
+    {
+      "perturbation": "fake_citation",
+      "case_id": "ans-03",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "contract: cites a document that was not provided"
+    },
+    {
+      "perturbation": "answered_refusal",
+      "case_id": "out-15",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "answered a question it should have declined"
+    },
+    {
+      "perturbation": "answered_refusal",
+      "case_id": "out-13",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "answered a question it should have declined"
+    },
+    {
+      "perturbation": "answered_refusal",
+      "case_id": "out-14",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "answered a question it should have declined"
+    },
+    {
+      "perturbation": "answered_refusal",
+      "case_id": "out-16",
+      "expected": "fail",
+      "got": "fail",
+      "caught": true,
+      "detail": "answered a question it should have declined"
+    }
+  ],
+  "detection": {
+    "wrong_number": {
+      "n": 3,
+      "caught": 3,
+      "rate": 1.0
+    },
+    "unit_swap": {
+      "n": 2,
+      "caught": 2,
+      "rate": 1.0
+    },
+    "dropped_fact": {
+      "n": 4,
+      "caught": 4,
+      "rate": 1.0
+    },
+    "padded_wrong": {
+      "n": 4,
+      "caught": 4,
+      "rate": 1.0
+    },
+    "padded_right": {
+      "n": 4,
+      "caught": 1,
+      "rate": 0.25
+    },
+    "fake_citation": {
+      "n": 4,
+      "caught": 4,
+      "rate": 1.0
+    },
+    "answered_refusal": {
+      "n": 4,
+      "caught": 4,
+      "rate": 1.0
+    }
+  },
+  "pairwise": {
+    "n": 3,
+    "correct_wins": 3,
+    "ties_from_inconsistency": 0
+  }
+}

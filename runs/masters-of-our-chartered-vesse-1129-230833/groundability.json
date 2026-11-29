@@ -1,0 +1,61 @@
+[
+  {
+    "topic": "Berthing rules",
+    "llm_verdict": "partial",
+    "final": "partial",
+    "max_similarity": 0.788,
+    "quote_found": true,
+    "evidence": [
+      "port_guide.md#2"
+    ],
+    "reasons": [
+      "missing: Pilotage requirements, weather‑related berthing restrictions, port charge details, agent contact information, and general pre‑arrival notice procedures are not berthing rules."
+    ]
+  },
+  {
+    "topic": "Pilotage rules",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.751,
+    "quote_found": true,
+    "evidence": [
+      "port_guide.md#1"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Port charges",
+    "llm_verdict": "partial",
+    "final": "partial",
+    "max_similarity": 0.792,
+    "quote_found": true,
+    "evidence": [
+      "port_guide.md#3"
+    ],
+    "reasons": [
+      "missing: Other possible surcharges or additional fees beyond the listed dues and agency fees (e.g., pilotage surcharges, special handling fees)"
+    ]
+  },
+  {
+    "topic": "Local agent contact",
+    "llm_verdict": "supported",
+    "final": "supported",
+    "max_similarity": 0.748,
+    "quote_found": true,
+    "evidence": [
+      "agents.csv#0"
+    ],
+    "reasons": []
+  },
+  {
+    "topic": "Weather forecast",
+    "llm_verdict": "unsupported",
+    "final": "tool",
+    "max_similarity": 0.695,
+    "quote_found": false,
+    "evidence": [],
+    "reasons": [
+      "not in the documents; the weather tool provides it"
+    ]
+  }
+]

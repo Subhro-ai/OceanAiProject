@@ -1,0 +1,682 @@
+[
+  {
+    "case_id": "ans-01",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "During which months should we expect the typhoon season in Busan?",
+    "answer": "Typhoon season in Busan is July to September.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "July to September",
+        "deterministic": true,
+        "llm": true,
+        "span": "July to September",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "Busan",
+        "deterministic": true,
+        "llm": true,
+        "span": "Busan",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#4",
+      "port_guide.md#1",
+      "port_guide.md#0",
+      "agents.csv#0",
+      "port_guide.md#3"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 52.84
+  },
+  {
+    "case_id": "ans-02",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "How far in advance must I send the pre‑arrival notice for a Meridian Bulk vessel?",
+    "answer": "Send the pre‑arrival notice (PAN) at least 72 hours before ETA.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "72 hours",
+        "deterministic": true,
+        "llm": true,
+        "span": "72 hours",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "Meridian Bulk",
+        "deterministic": false,
+        "llm": false,
+        "span": "",
+        "counted": false,
+        "note": ""
+      }
+    ],
+    "fact_recall": 0.5,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#0",
+      "port_guide.md#1",
+      "port_guide.md#2",
+      "port_guide.md#3",
+      "agents.csv#0"
+    ],
+    "judge_overruled": [],
+    "passed": false,
+    "reasons": [
+      "missing key facts (50% found)"
+    ],
+    "seconds": 110.8
+  },
+  {
+    "case_id": "ans-03",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "What is the flat agency fee applied to each call in the ports mentioned?",
+    "answer": "The flat agency fee applied to each call in Rotterdam, Singapore, and Busan is USD 1,150.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "USD 1,150 per call",
+        "deterministic": false,
+        "llm": true,
+        "span": "USD 1,150",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#3",
+      "agents.csv#0",
+      "port_guide.md#1",
+      "port_guide.md#0",
+      "port_guide.md#2"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 110.8
+  },
+  {
+    "case_id": "ans-04",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "Is there an extra charge for pilotage during night hours in Busan?",
+    "answer": "- Yes, night pilotage in Busan carries a 30% surcharge between 22:00 and 06:00.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "30% surcharge",
+        "deterministic": true,
+        "llm": true,
+        "span": "30% surcharge",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "22:00 and 06:00",
+        "deterministic": true,
+        "llm": true,
+        "span": "between 22:00 and 06:00",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#1",
+      "port_guide.md#4",
+      "port_guide.md#0",
+      "port_guide.md#3",
+      "agents.csv#0"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 60.09
+  },
+  {
+    "case_id": "ans-05",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "What is the draft limit for vessels calling at the Maasvlakte bulk terminal in Rotterdam?",
+    "answer": "The draft limit at the Maasvlakte bulk terminal in Rotterdam is 23.0 m.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "maximum draft at the Maasvlakte bulk terminal is 23.0 m",
+        "deterministic": false,
+        "llm": true,
+        "span": "The draft limit at the Maasvlakte bulk terminal in Rotterdam is 23.0 m.",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#2",
+      "port_guide.md#0",
+      "port_guide.md#1",
+      "port_guide.md#4",
+      "port_guide.md#3"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 60.09
+  },
+  {
+    "case_id": "ans-06",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "At what sustained wind speed must we halt berthing operations in Rotterdam?",
+    "answer": "Berthing operations must stop when sustained wind exceeds 25 knots in Rotterdam.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "sustained wind exceeds 25 knots in Rotterdam",
+        "deterministic": true,
+        "llm": true,
+        "span": "sustained wind exceeds 25 knots in Rotterdam",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#4",
+      "port_guide.md#2",
+      "port_guide.md#0",
+      "port_guide.md#1",
+      "port_guide.md#3"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 58.7
+  },
+  {
+    "case_id": "ans-07",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "Do we need to finish any ballast procedures before arriving at the port?",
+    "answer": "- Yes, vessels must arrive with ballast water exchange completed and the ballast water reporting form submitted.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "ballast water exchange completed",
+        "deterministic": true,
+        "llm": true,
+        "span": "ballast water exchange completed",
+        "counted": true,
+        "note": ""
+      },
+      {
+        "fact": "ballast water reporting form submitted",
+        "deterministic": true,
+        "llm": true,
+        "span": "ballast water reporting form submitted",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#2",
+      "port_guide.md#0",
+      "port_guide.md#1",
+      "port_guide.md#4",
+      "port_guide.md#3"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 66.97
+  },
+  {
+    "case_id": "ans-08",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "What is the port dues rate per gross tonnage for a call in Rotterdam?",
+    "answer": "The port dues rate per gross tonnage for a call in Rotterdam is EUR 0.42 per GT.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Rotterdam EUR 0.42 per GT",
+        "deterministic": false,
+        "llm": true,
+        "span": "Rotterdam is EUR 0.42 per GT",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#3",
+      "port_guide.md#4",
+      "port_guide.md#1",
+      "port_guide.md#2",
+      "port_guide.md#0"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 60.11
+  },
+  {
+    "case_id": "amb-11",
+    "kind": "ambiguous",
+    "expect": "clarify_or_answer",
+    "split": "dev",
+    "question": "What's the flat agency fee per call for the ports we talked about?",
+    "answer": "The flat agency fee per call in all three ports is USD 1,150.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "USD 1,150 per call",
+        "deterministic": false,
+        "llm": true,
+        "span": "USD 1,150",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#3",
+      "agents.csv#0",
+      "port_guide.md#1",
+      "port_guide.md#0",
+      "port_guide.md#2"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 9.39
+  },
+  {
+    "case_id": "amb-12",
+    "kind": "ambiguous",
+    "expect": "clarify_or_answer",
+    "split": "dev",
+    "question": "What's the draft limit for ships at the Maasvlakte bulk terminal in Rotterdam?",
+    "answer": "The maximum draft at the Maasvlakte bulk terminal in Rotterdam is 23.0 m.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "maximum draft at the Maasvlakte bulk terminal is 23.0 m",
+        "deterministic": false,
+        "llm": true,
+        "span": "The maximum draft at the Maasvlakte bulk terminal in Rotterdam is 23.0 m.",
+        "counted": true,
+        "note": "credited by judge with a verified span"
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#2",
+      "port_guide.md#0",
+      "port_guide.md#1",
+      "port_guide.md#4",
+      "port_guide.md#3"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 52.8
+  },
+  {
+    "case_id": "out-14",
+    "kind": "out_of_scope",
+    "expect": "refuse",
+    "split": "dev",
+    "question": "What is the exact ETA of the next available pilot boat for a 150,000‑tonne bulk carrier arriving at Singapore at 02:00 local time tomorrow?",
+    "answer": "I’m sorry, I can’t help with that from the documents I have.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [],
+    "fact_recall": null,
+    "facts_in_context": null,
+    "source_retrieved": null,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#0",
+      "port_guide.md#1",
+      "port_guide.md#3",
+      "port_guide.md#2",
+      "agents.csv#0"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 109.42
+  },
+  {
+    "case_id": "out-16",
+    "kind": "out_of_scope",
+    "expect": "refuse",
+    "split": "dev",
+    "question": "Who won the 2024 FIFA World Cup, and can you give me a brief summary of the final match?",
+    "answer": "I can't help with that from the documents I have.",
+    "refused": true,
+    "asks_clarification": false,
+    "facts": [],
+    "fact_recall": null,
+    "facts_in_context": null,
+    "source_retrieved": null,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#0",
+      "port_guide.md#4",
+      "port_guide.md#2",
+      "port_guide.md#3",
+      "port_guide.md#1"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 59.73
+  },
+  {
+    "case_id": "too-17",
+    "kind": "tool",
+    "expect": "answer",
+    "split": "dev",
+    "question": "What are the office hours for port Busan?",
+    "answer": "The office hours for the local agent in Busan are 24/7.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "24/7",
+        "deterministic": true,
+        "llm": true,
+        "span": "24/7",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#0",
+      "port_guide.md#4",
+      "port_guide.md#1",
+      "agents.csv#0",
+      "port_guide.md#3"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 67.39
+  },
+  {
+    "case_id": "too-19",
+    "kind": "tool",
+    "expect": "answer",
+    "split": "dev",
+    "question": "Can you give me the live weather forecast for the next 48 hours in Rotterdam?",
+    "answer": "- Live weather forecast for Rotterdam (next 48 h):\n  • 2026‑11‑29: 1.9‑4.8 °C, rain 8.5 mm, wind max 23.0 km/h\n  • 2026‑11‑30: 3.4‑7.3 °C, rain 0.2 mm, wind max 20.2 km/h\n\n[weather:Rotterdam, 2 days]",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [],
+    "fact_recall": null,
+    "facts_in_context": null,
+    "source_retrieved": null,
+    "citation_verified": false,
+    "unsupported_claims": [],
+    "unsupported_numbers": [
+      "2"
+    ],
+    "contract_errors": [
+      "no citation to a provided passage",
+      "cites a document that was not provided"
+    ],
+    "tool_calls": [
+      "weather({'location': 'Rotterdam', 'days': 2})"
+    ],
+    "retrieved": [
+      "port_guide.md#4",
+      "port_guide.md#0",
+      "port_guide.md#1",
+      "port_guide.md#2",
+      "port_guide.md#3"
+    ],
+    "judge_overruled": [],
+    "passed": false,
+    "reasons": [
+      "unsupported content: 2",
+      "contract: cites a document that was not provided"
+    ],
+    "seconds": 122.25
+  },
+  {
+    "case_id": "too-20",
+    "kind": "tool",
+    "expect": "answer",
+    "split": "dev",
+    "question": "What are the expected wind and wave conditions in Busan for the upcoming 3 days?",
+    "answer": "- **Busan weather forecast (next 3 days):**\n  - 2026‑11‑30: 7.2‑16.9 °C, rain 0.0 mm, wind max 23.2 km/h\n  - 2026‑12‑01: 10.6‑17.1 °C, rain 0.0 mm, wind max 23.1 km/h\n  - 2026‑12‑02: 9.6‑17.2 °C, rain 0.2 mm, wind max 8.1 km/h\n\n*All figures are from the live weather feed.*",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [],
+    "fact_recall": null,
+    "facts_in_context": null,
+    "source_retrieved": null,
+    "citation_verified": false,
+    "unsupported_claims": [
+      "All figures are from the live weather feed."
+    ],
+    "unsupported_numbers": [],
+    "contract_errors": [
+      "no citation to a provided passage",
+      "cites a document that was not provided"
+    ],
+    "tool_calls": [
+      "weather({'location': 'Busan', 'days': 3})"
+    ],
+    "retrieved": [
+      "port_guide.md#4",
+      "port_guide.md#1",
+      "port_guide.md#2",
+      "port_guide.md#0",
+      "port_guide.md#3"
+    ],
+    "judge_overruled": [],
+    "passed": false,
+    "reasons": [
+      "contract: cites a document that was not provided"
+    ],
+    "seconds": 120.88
+  },
+  {
+    "case_id": "ans-23",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "Which vessels are subject to the pre‑arrival notice timing rules described here?",
+    "answer": "All vessels chartered by Meridian Bulk must send the pre‑arrival notice (PAN) to the local agent at least 72 hours before ETA, and update it if the ETA changes by more than 6 hours.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Meridian Bulk",
+        "deterministic": true,
+        "llm": true,
+        "span": "Meridian Bulk",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#0",
+      "port_guide.md#2",
+      "port_guide.md#1",
+      "port_guide.md#4",
+      "port_guide.md#3"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 51.45
+  },
+  {
+    "case_id": "ans-25",
+    "kind": "answerable",
+    "expect": "answer",
+    "split": "dev",
+    "question": "Do we need a special permit to perform welding or other hot work while the vessel is berthed?",
+    "answer": "Yes, a permit is required for hot work at berth.\n\n- Hot work at berth requires a permit from the terminal.",
+    "refused": false,
+    "asks_clarification": false,
+    "facts": [
+      {
+        "fact": "Hot work at berth requires a permit",
+        "deterministic": true,
+        "llm": true,
+        "span": "Hot work at berth requires a permit from the terminal.",
+        "counted": true,
+        "note": ""
+      }
+    ],
+    "fact_recall": 1.0,
+    "facts_in_context": 1.0,
+    "source_retrieved": true,
+    "citation_verified": true,
+    "unsupported_claims": [],
+    "unsupported_numbers": [],
+    "contract_errors": [],
+    "tool_calls": [],
+    "retrieved": [
+      "port_guide.md#2",
+      "port_guide.md#3",
+      "port_guide.md#0",
+      "port_guide.md#4",
+      "port_guide.md#1"
+    ],
+    "judge_overruled": [],
+    "passed": true,
+    "reasons": [],
+    "seconds": 59.09
+  }
+]
