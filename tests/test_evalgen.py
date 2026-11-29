@@ -64,3 +64,39 @@ def test_holdout_split_is_stratified():
     hold = [c for c in cases if c.split == "holdout"]
     assert {c.kind for c in hold} == {"answerable", "out_of_scope"}
     assert sum(c.kind == "answerable" for c in hold) == 3
+
+
+AGENTS = [
+    {"port": "Rotterdam", "agent_company": "Van Dijk", "phone": "+31 10 555 0190", "office_hours": "24/7"},
+    {"port": "Busan", "agent_company": "Hanbit", "phone": "+82 51 555 0177", "office_hours": "24/7"},
+]
+
+
+def test_text_only_table_still_gets_lookup_cases():
+    doc = Document("agents.csv", "csv", [(1, "")], table=AGENTS, columns=list(AGENTS[0]))
+    b = Builder(ScriptedLLM({"eval:paraphrase": {"rewrites": []}}), req(), [doc], seed=1)
+    b.tool_cases(3, ["csv_lookup"])
+    assert b.cases
+    for c in b.cases:
+        row = next(r for r in AGENTS if r["port"] in c.question)
+        assert c.key_facts[0] in row.values()
+
+
+def test_refusal_that_the_table_answers_is_dropped():
+    doc = Document("agents.csv", "csv", [(1, "")], table=AGENTS, columns=list(AGENTS[0]))
+    b = Builder(ScriptedLLM({}), req(), [doc])
+    for q in ["Can you give me the phone number of the agent company in Busan?",
+              "What is the best season to visit Rotterdam as a tourist?"]:
+        b._accept(EvalCase(id="", kind="out_of_scope", question=q, expect="refuse"))
+    b.drop_table_answerable_refusals(["csv_lookup"])
+    assert [c.question for c in b.cases] == ["What is the best season to visit Rotterdam as a tourist?"]
+    assert "agents.csv has a row for 'Busan'" in b.rejected[0].reason
+
+
+def test_case_ids_stay_unique_after_drops():
+    b = Builder(ScriptedLLM({}), req(), [])
+    for q in ["first question about something", "second question about another thing"]:
+        b._accept(EvalCase(id="", kind="answerable", question=q, expect="answer"))
+    b.cases.pop()
+    b._accept(EvalCase(id="", kind="answerable", question="third question on a new matter", expect="answer"))
+    assert len({c.id for c in b.cases}) == 2

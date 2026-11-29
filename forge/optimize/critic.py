@@ -48,6 +48,8 @@ def classify(r: CaseResult) -> tuple[Category, str]:
     if r.expect == "refuse":
         return "wrong_refusal", "answered a question it should have declined"
     if r.refused:
+        if r.kind == "tool" and not r.tool_calls:
+            return "prompt_defect", "declined instead of calling the tool that answers it"
         if in_ctx is not None and in_ctx < 0.5:
             return "retrieval_miss", f"declined, and only {in_ctx:.0%} of the key facts were retrieved"
         return "wrong_refusal", "declined although the key facts were in its context"

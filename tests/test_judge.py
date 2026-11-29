@@ -112,3 +112,13 @@ def test_unit_swap_span_overruled():
     r = judge_with(reply).score(case(), answer("You get 24 weeks, and 5 days carry over."), fake_agent())
     assert [f.counted for f in r.facts] == [False, True]
     assert "different unit" in r.facts[0].note
+
+
+def test_live_tool_case_needs_the_call():
+    j = Judge(ScriptedLLM({}), use_llm=False)
+    c = case(kind="tool", key_facts=[], sources=[], needs_tool="weather", question="Forecast for Busan this week?")
+    made_up = j.score(c, answer("Mostly sunny, light winds."), fake_agent())
+    assert not made_up.passed and "did not call the weather tool" in made_up.reasons
+    tool = ToolCall(name="weather", args={"location": "Busan"}, result="Busan: 2026-11-28: 4-11C, rain 0mm")
+    called = j.score(c, answer("Busan on 2026-11-28: 4-11C, dry.", tools=[tool]), fake_agent())
+    assert called.passed

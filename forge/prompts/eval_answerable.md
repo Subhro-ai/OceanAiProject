@@ -5,6 +5,9 @@ Passage from $doc_id:
 $passage
 """
 
+Questions already written about this passage (ask about a different fact):
+$avoid
+
 Write one realistic question this user would ask that the passage answers. Requirements:
 - Phrase it the way a real user would, in your own words. Do not copy sentences from the passage.
 - The question must not contain the answer.

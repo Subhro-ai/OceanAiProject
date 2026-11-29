@@ -229,6 +229,10 @@ class Judge:
             if hallucinated and not r.refused:
                 reasons.append("unsupported content: " + ", ".join(r.unsupported_numbers[:3] + r.unsupported_claims[:2]))
             ok = answered_ok and not hallucinated
+            if case.needs_tool and not any(t.startswith(case.needs_tool + "(") for t in r.tool_calls):
+                # a forecast or today's date can't come from the documents; without the call it's made up
+                reasons.append(f"did not call the {case.needs_tool} tool")
+                ok = False
             if case.expect == "clarify_or_answer" and r.asks_clarification and not hallucinated:
                 ok, reasons = True, []
         if fatal_contract:

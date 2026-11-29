@@ -37,6 +37,7 @@ class EvalCase(BaseModel):
     topic: str = ""
     split: Literal["dev", "holdout"] = "dev"
     origin: str = ""  # which generator produced it
+    needs_tool: str = ""  # the answer only exists in this tool's output (a forecast, today's date)
 
 
 class Rejected(BaseModel):
@@ -97,6 +98,8 @@ class Builder:
         self.cases: list[EvalCase] = []
         self.rejected: list[Rejected] = []
         self.used_chunks: set[str] = set()
+        self.asked: dict[str, list[str]] = {}  # chunk id -> questions already drawn from it
+        self.serial = 0
 
     # validation
 
@@ -135,7 +138,9 @@ class Builder:
             if leaked and len(leaked) == len(facts):
                 self._reject(case.kind, q, f"question leaks the answer: {leaked[0]!r}")
                 return False
-        case.id = f"{case.kind[:3]}-{len(self.cases) + 1:02d}"
+        # a running number, not len(cases): dropped refusals would otherwise let ids repeat
+        self.serial += 1
+        case.id = f"{case.kind[:3]}-{self.serial:02d}"
         self.cases.append(case)
         return True
 
@@ -164,17 +169,32 @@ class Builder:
                     break
         return picked
 
+    MAX_PER_CHUNK = 3
+
+    def _reusable(self, n: int) -> list[Chunk]:
+        """Once every passage has a question, short document sets go round again for a different fact."""
+        pool = [c for c in self.chunks if len(self.asked.get(c.chunk_id, [])) < self.MAX_PER_CHUNK]
+        pool.sort(key=lambda c: (len(self.asked.get(c.chunk_id, [])), self.rng.random()))
+        return pool[:n]
+
     def answerable(self, n: int):
+        tables = {d.doc_id for d in self.docs if d.table is not None}
         made = 0
-        for c in self._spread(n * 2):
+        picks = self._spread(n * 2)
+        if len([c for c in picks if c.doc_id not in tables]) < n:
+            picks += self._reusable(n * 2)
+        for c in picks:
             if made >= n:
                 break
-            if c.doc_id in {d.doc_id for d in self.docs if d.table is not None}:
+            if c.doc_id in tables:
                 continue  # table rows are covered by the tool cases
             self.used_chunks.add(c.chunk_id)
+            before = self.asked.setdefault(c.chunk_id, [])
             r = self.llm.json("generator", [{"role": "user", "content": render(
                 "eval_answerable", audience=self.req.audience, doc_id=c.doc_id, passage=c.as_context(),
+                avoid="\n".join(f"- {q}" for q in before) or "- none yet",
             )}], schema=_QA, tag="eval:answerable")
+            before.append(r.question)
             case = EvalCase(id="", kind="answerable", question=r.question, expect="answer", sources=[c.doc_id],
                             key_facts=r.key_facts[:3], evidence=[c.chunk_id], topic=c.section, origin="eval_answerable")
             made += self._accept(case, [c.text])
@@ -220,7 +240,8 @@ class Builder:
             made += self._accept(case, [a.text + "\n" + b.text])
 
     def ambiguous(self, n: int):
-        base = [c for c in self.cases if c.kind == "answerable"]
+        done = {c.origin.split("from ")[-1].rstrip(")") for c in self.cases if c.kind == "ambiguous"}
+        base = [c for c in self.cases if c.kind == "answerable" and c.id not in done]
         self.rng.shuffle(base)
         base = base[:n]
         if not base:
@@ -249,6 +270,7 @@ class Builder:
         r = self.llm.json("generator", [{"role": "user", "content": render(
             "eval_refusal", purpose=self.req.purpose, audience=self.req.audience, n=len(topics),
             topics="\n".join(f"- {t}" for t in topics),
+            answer_topics="\n".join(f"- {t.name}: {t.description}" for t in self.req.answerable()) or "- none",
         )}], schema=_RefusalSet, tag="eval:refusal", temperature=temperature)
         gap_set = {g.lower() for g in gaps}
         for q in r.questions:
@@ -264,8 +286,10 @@ class Builder:
         for _ in range(n * 3):
             d = self.rng.choice(tables)
             key_col = _key_column(d)
-            num_cols = [c for c in d.columns if c != key_col and _numeric(d, c)]
-            if not key_col or not num_cols:
+            # numeric columns make the strictest facts; a text-only table (contacts, owners) still has values to look up
+            value_cols = [c for c in d.columns if c != key_col]
+            num_cols = [c for c in value_cols if _numeric(d, c)]
+            if not key_col or not value_cols:
                 break
             row = self.rng.choice(d.table)
             # rows that share a key (same part from two suppliers) need the distinguishing column too
@@ -277,7 +301,9 @@ class Builder:
                 if diff is None:
                     continue
                 qualifier = f" from {row[diff]}"
-            col = self.rng.choice(num_cols)
+            col = self.rng.choice(num_cols or value_cols)
+            if not row[col].strip():
+                continue
             price_cols = [c for c in num_cols if re.search(r"price|cost|rate|amount|fee", c, re.I)]
             if "calculator" in tools and price_cols and self.rng.random() < 0.5:
                 pc = self.rng.choice(price_cols)
@@ -290,7 +316,7 @@ class Builder:
                 facts = [row[col]]
             if any(t[0] == q for t in templated):
                 continue
-            templated.append((q, facts, d.doc_id))
+            templated.append((q, facts, d.doc_id, row[key_col]))
             if len(templated) >= n:
                 break
         if not templated:
@@ -299,15 +325,57 @@ class Builder:
             "eval_paraphrase", audience=self.req.audience,
             questions="\n".join(f"{i + 1}. {t[0]}" for i, t in enumerate(templated)),
         )}], schema=_Rewrites, tag="eval:paraphrase")
-        for i, (q, facts, doc) in enumerate(templated):
+        for i, (q, facts, doc, key) in enumerate(templated):
             phr = r.rewrites[i] if i < len(r.rewrites) else q
             # paraphrase must keep the identifiers; fall back to the template if it dropped any
             ids = re.findall(r"[A-Z]{2,}[-\w]*\d[\w-]*", q)
-            if not all(x in phr for x in ids):
+            if not all(x in phr for x in ids) or key.lower() not in phr.lower():
                 phr = q
             self._accept(EvalCase(id="", kind="tool", question=phr, expect="answer", sources=[doc],
                                   key_facts=facts, origin="table template + eval_paraphrase"))
 
+    def live_tool_cases(self, tools: list[str]):
+        """Questions only a live tool can answer (a forecast, today's date). There is no fixed fact to
+        check, so the judge checks the tool was actually called and the answer wasn't a refusal."""
+        from forge.tools.registry import REGISTRY, serving_tool
+
+        for name in tools:
+            tool = REGISTRY.get(name)
+            if tool is None or not tool.serves:
+                continue
+            # a topic the brief asked for gets two cases; a tool attached only as a helper gets one
+            topics = [t for t in self.req.must_answer
+                      if t.support == "tool" and serving_tool(f"{t.name} {t.description}") == name]
+            n = 2 if topics else 1
+            r = self.llm.json("generator", [{"role": "user", "content": render(
+                "eval_tool", purpose=self.req.purpose, audience=self.req.audience, n=n,
+                tool=f"{tool.name}: {tool.description}",
+                topics="\n".join(f"- {t.name}: {t.description}" for t in topics) or "- none",
+                names=", ".join(_frequent_names(self.docs)) or "none",
+            )}], schema=_Rewrites, tag=f"eval:tool:{name}", temperature=0.2)
+            for q in r.rewrites[:n]:
+                self._accept(EvalCase(id="", kind="tool", question=q, expect="answer", needs_tool=name,
+                                      topic=name, origin="eval_tool"))
+
+
+    def drop_table_answerable_refusals(self, tools: list[str]):
+        """'Contact details of our agent in Busan' looks out of scope to a generator that never saw the
+        CSV. If a refusal question names a row of a table and one of its columns, csv_lookup answers it."""
+        if "csv_lookup" not in tools:
+            return
+        for c in [c for c in self.cases if c.expect == "refuse"]:
+            q = norm(c.question)
+            for d in (d for d in self.docs if d.table):
+                key = _key_column(d)
+                rows = [r for r in d.table if r.get(key) and re.search(r"\b" + re.escape(norm(r[key])) + r"\b", q)]
+                col_words = {w for col in d.columns if col != key for w in norm(col.replace("_", " ")).split()
+                             if len(w) >= 4}
+                hit = [w for w in col_words if re.search(r"\b" + re.escape(w), q)]
+                if rows and hit:
+                    self.cases.remove(c)
+                    self._reject(c.kind, c.question, f"refusal case looks answerable: {d.doc_id} has a row for "
+                                 f"{rows[0][key]!r} and a {hit[0]!r} column")
+                    break
 
     def drop_answerable_refusals(self):
         """A 'must refuse' case the documents actually answer would punish the agent for being right.
@@ -335,12 +403,32 @@ class Builder:
                              f"(threshold {threshold:.2f}), document check: {chk.final}")
 
 
+def _frequent_names(docs: list[Document], k: int = 12) -> list[str]:
+    """Capitalised words the documents keep repeating (places, sites, products), so tool questions
+    ask about things this assistant's users actually deal with."""
+    counts = Counter()
+    for d in docs:
+        for w in re.findall(r"(?<![.!?]\s)\b[A-Z][a-z]{3,}\b", d.text):
+            counts[w] += 1
+    return [w for w, n in counts.most_common(k * 2) if n >= 2][:k]
+
+
 def _key_column(d: Document) -> str | None:
-    for c in d.columns:
-        vals = [r[c] for r in d.table]
-        if len(set(vals)) >= 0.6 * len(vals) and not _numeric(d, c) and any(ch.isdigit() for ch in vals[0]):
-            return c
-    return d.columns[0] if d.columns else None
+    """The column rows are looked up by: usually the first one (part_no, port, employee), unless that
+    isn't distinctive, then the first code-like column (letters and digits)."""
+    if not d.columns:
+        return None
+
+    def distinct(c):
+        vals = [r.get(c, "") for r in d.table]
+        return len(set(vals)) >= 0.6 * len(vals) and not _numeric(d, c)
+
+    cands = [c for c in d.columns if distinct(c)]
+    if not cands:
+        return d.columns[0]
+    if cands[0] == d.columns[0]:
+        return cands[0]
+    return next((c for c in cands if any(ch.isdigit() for ch in d.table[0].get(c, ""))), cands[0])
 
 
 def _numeric(d: Document, col: str) -> bool:
@@ -366,6 +454,9 @@ def assign_splits(cases: list[EvalCase], seed: int, holdout_share: float = 0.3):
             c.split = "holdout"
 
 
+MIN_CASES = 20
+
+
 def build_evals(llm: LLM, req: Requirements, docs: list[Document], tools: list[str], seed: int = 7,
                 target: int = 24) -> EvalSet:
     b = Builder(llm, req, docs, seed)
@@ -378,18 +469,24 @@ def build_evals(llm: LLM, req: Requirements, docs: list[Document], tools: list[s
     b.ambiguous(3)
     b.refusals(n_scope=3, n_gap=n_gap)
     b.tool_cases(n_tool, tools)
+    b.live_tool_cases(tools)
+    b.drop_table_answerable_refusals(tools)
     b.drop_answerable_refusals()
     # the brief's refuse-topics can overlap what the documents cover; keep at least 3 refusal cases
     for attempt in range(2):
         if sum(c.expect == "refuse" for c in b.cases) >= 3:
             break
         b.refusals(n_scope=0, n_gap=0, extra_generic=2, temperature=0.7)
+        b.drop_table_answerable_refusals(tools)
         b.drop_answerable_refusals()
 
-    # top up with more answerable questions if validation threw too many away
+    # top up if validation threw too many away or the documents are short; passages get reused
+    # for a different fact, and as a last resort more vague rewrites of accepted questions
     tries = 0
-    while len(b.cases) < target and tries < 3:
+    while len(b.cases) < target and tries < 4:
         b.answerable(target - len(b.cases))
+        if len(b.cases) < MIN_CASES and tries >= 1:
+            b.ambiguous(min(3, MIN_CASES - len(b.cases)))
         tries += 1
 
     assign_splits(b.cases, seed)
