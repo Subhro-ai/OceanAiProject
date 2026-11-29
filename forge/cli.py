@@ -14,7 +14,7 @@ for _s in (sys.stdout, sys.stderr):
     if hasattr(_s, "reconfigure") and (_s.encoding or "").lower() != "utf-8":
         _s.reconfigure(encoding="utf-8", errors="replace")
 
-app = typer.Typer(no_args_is_help=True, add_completion=False)
+app = typer.Typer(add_completion=False)
 console = Console()
 
 
@@ -390,9 +390,13 @@ def chat(
             break
 
 
-@app.callback()
-def main():
-    pass
+@app.callback(invoke_without_command=True)
+def main(ctx: typer.Context):
+    """ForgeAI: run `forge` on its own for the interactive session, or use a command below."""
+    if ctx.invoked_subcommand is None:
+        from forge.shell import run_shell
+
+        run_shell(console)
 
 
 if __name__ == "__main__":

@@ -85,7 +85,7 @@ def optimize(
     def run(s: AgentSpec, cases: list[EvalCase], label: str) -> list[CaseResult]:
         agent = make_agent(s)
         return run_cases(agent, judge, cases,
-                         on_result=lambda r: emit("case", {"label": label, **r.model_dump(include={
+                         on_result=lambda r: emit("case", {"label": label, "tokens": llm.usage.tokens, **r.model_dump(include={
                              "case_id", "passed", "question", "reasons", "kind", "split"})}))
 
     def over_budget() -> str | None:

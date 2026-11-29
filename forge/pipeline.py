@@ -60,7 +60,7 @@ def build(
               max_tokens_budget=int(budget.max_tokens * 1.15) if budget.max_tokens else None)
 
     def stage(name, status="start", **data):
-        emit("stage", {"name": name, "status": status, **data})
+        emit("stage", {"name": name, "status": status, "tokens": llm.usage.tokens, **data})
 
     stage("intake")
     documents, skipped = load_folder(docs_dir)

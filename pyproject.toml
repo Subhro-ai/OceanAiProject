@@ -20,6 +20,7 @@ dependencies = [
     "uvicorn[standard]>=0.30",
     "sse-starlette>=2.1",
     "python-multipart>=0.0.9",
+    "prompt-toolkit>=3.0",
 ]
 
 [project.scripts]
