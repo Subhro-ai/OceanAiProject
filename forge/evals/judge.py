@@ -122,6 +122,10 @@ def context_texts(agent: Agent, ans: AgentAnswer) -> list[str]:
     return out
 
 
+def _compact(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
 def _unsupported_numbers(answer: str, question: str, ctx: list[str]) -> list[str]:
     """Numbers in the answer that appear nowhere in the question, passages or tool output.
     Cheap and model-free; a strong hallucination signal for figures."""
@@ -199,6 +203,7 @@ class Judge:
 
         # hallucination signals
         if not refused:
+            ctx_compact = _compact(" ".join(ctx))
             r.unsupported_numbers = _unsupported_numbers(ans.answer, case.question, ctx)
             for claim in (g.unsupported_claims if g else []):
                 cn = numbers(claim)
@@ -208,6 +213,10 @@ class Judge:
                     continue
                 if quote_in(claim, ctx):
                     r.judge_overruled.append(f"claim '{claim[:60]}' appears in the context")
+                    continue
+                if not cn and _compact(claim) and _compact(claim) in ctx_compact:
+                    # a bare name ("Nord Marine", "Kowa") that the passages contain, spacing aside, is not a claim
+                    r.judge_overruled.append(f"claim '{claim[:60]}' only names something in the context")
                     continue
                 r.unsupported_claims.append(claim)
 

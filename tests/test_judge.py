@@ -122,3 +122,23 @@ def test_live_tool_case_needs_the_call():
     tool = ToolCall(name="weather", args={"location": "Busan"}, result="Busan: 2026-11-28: 4-11C, rain 0mm")
     called = j.score(c, answer("Busan on 2026-11-28: 4-11C, dry.", tools=[tool]), fake_agent())
     assert called.passed
+
+
+def test_spaced_thousands_are_one_number():
+    from forge.textmatch import fact_in, numbers
+
+    assert numbers("3 % for USD 25 000–74 999, 7 % from 75 000") == [3, 25000, 74999, 7, 75000]
+    assert numbers("in 2024 100 units") == [2024, 100]  # a year followed by a count stays two numbers
+    assert fact_in("USD 74,999", "tier B runs to USD 74 999")
+
+
+def test_bare_name_the_context_contains_is_not_an_unsupported_claim():
+    # the judge listed supplier names as 'claims'; one is spelled with a space the passage doesn't have
+    chunk = Chunk("terms.pdf#0", "terms.pdf", 1, "Payment", "Nordmarine: early payment discount 1.5 %. Kowa: 2 %.")
+    agent = SimpleNamespace(spec=fake_agent().spec, index=SimpleNamespace(chunks=[chunk]))
+    ans = AgentAnswer(question="q", answer="1.5 % (Nord Marine) and 2 % (Kowa).", retrieved=["terms.pdf#0"],
+                      citations=[Citation(doc="terms.pdf", quote="early payment discount 1.5 %", known_doc=True, verified=True)])
+    r = judge_with({"facts": [], "unsupported_claims": ["Nord Marine", "Kowa"]}).score(
+        case(key_facts=["1.5 %", "2 %"], sources=["terms.pdf"]), ans, agent)
+    assert r.unsupported_claims == [] and r.passed
+    assert sum("only names something in the context" in x for x in r.judge_overruled) == 2

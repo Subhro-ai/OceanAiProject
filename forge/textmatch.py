@@ -4,16 +4,23 @@ import re
 
 
 _THOUSANDS = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
+# "25 000", "74 999": a space (or the narrow / no-break spaces PDFs use) as the thousands separator
+_SPACED = re.compile(r"(?<![\d.,])(\d{1,3})((?:[ \u00a0\u202f\u2009]\d{3})+)(?!\d)")
 _NUM = re.compile(r"\d+(?:\.\d+)?")
 _STOP = set("the a an of to in on for and or is are per with by at from be as any all its it this that".split())
 
 
+def _join_thousands(s: str) -> str:
+    s = _SPACED.sub(lambda m: m.group(1) + re.sub(r"\D", "", m.group(2)), s)
+    return _THOUSANDS.sub("", s)
+
+
 def norm(s: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", _THOUSANDS.sub("", s.lower())).strip()
+    return re.sub(r"[^a-z0-9]+", " ", _join_thousands(s.lower())).strip()
 
 
 def numbers(s: str) -> list[float]:
-    return [float(x) for x in _NUM.findall(_THOUSANDS.sub("", s))]
+    return [float(x) for x in _NUM.findall(_join_thousands(s))]
 
 
 def fact_in(fact: str, text: str) -> bool:
