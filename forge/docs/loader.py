@@ -2,10 +2,11 @@ import csv
 import io
 import re
 from dataclasses import dataclass, field
+from datetime import date, datetime, time
 from pathlib import Path
 from typing import Iterable
 
-SUPPORTED = {".pdf", ".md", ".markdown", ".txt", ".docx", ".csv"}
+SUPPORTED = {".pdf", ".md", ".markdown", ".txt", ".docx", ".csv", ".tsv", ".xlsx"}
 BRIEF_SUFFIXES = {".md", ".markdown", ".txt", ".docx"}
 
 
@@ -17,6 +18,8 @@ class Document:
     pages: list[tuple[int, str]]
     table: list[dict] | None = None
     columns: list[str] = field(default_factory=list)
+    # text that sits above a spreadsheet's header row (a title, "prices in USD")
+    notes: str = ""
 
     @property
     def text(self) -> str:
@@ -67,10 +70,13 @@ def _load_docx(path: Path) -> list[tuple[int, str]]:
 
 def _load_csv(path: Path) -> tuple[list[dict], list[str]]:
     raw = path.read_text(encoding="utf-8-sig", errors="replace")
-    try:
-        dialect = csv.Sniffer().sniff(raw[:4096], delimiters=",;\t|")
-    except csv.Error:
-        dialect = csv.excel
+    if path.suffix.lower() == ".tsv":
+        dialect = csv.excel_tab
+    else:
+        try:
+            dialect = csv.Sniffer().sniff(raw[:4096], delimiters=",;\t|")
+        except csv.Error:
+            dialect = csv.excel
     reader = csv.DictReader(io.StringIO(raw), dialect=dialect)
     rows = [{(k or "").strip(): (v or "").strip() for k, v in r.items()} for r in reader]
     return rows, [c.strip() for c in (reader.fieldnames or [])]
@@ -80,20 +86,67 @@ def csv_row_text(row: dict) -> str:
     return "; ".join(f"{k}: {v}" for k, v in row.items() if v)
 
 
-def load_document(path: Path) -> Document | None:
+def _table(doc_id: str, kind: str, rows: list[dict], columns: list[str], notes: str = "") -> Document:
+    text = "\n".join([notes] * bool(notes) + [csv_row_text(r) for r in rows])
+    return Document(doc_id, kind, [(1, text)], table=rows, columns=columns, notes=notes)
+
+
+def _cell(cell) -> str:
+    """A spreadsheet value as a person would read it, not as Python stores it."""
+    v = cell.value
+    if v is None:
+        return ""
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        if "%" in cell.number_format:
+            return f"{v * 100:g}%"
+        return str(int(v)) if v == int(v) else f"{v:.12g}"
+    if isinstance(v, datetime):
+        return v.date().isoformat() if v.time() == time.min else v.isoformat(sep=" ", timespec="minutes")
+    if isinstance(v, date):
+        return v.isoformat()
+    return " ".join(str(v).split())
+
+
+def _sheet(ws, doc_id: str) -> Document:
+    grid = [[_cell(c) for c in row] for row in ws.iter_rows()]
+    grid = [row for row in grid if any(row)]
+    # the header is the first row with two or more filled cells; titles above it are kept as notes
+    head = next((i for i, row in enumerate(grid) if sum(map(bool, row)) >= 2), None)
+    if head is None or head == len(grid) - 1:
+        return Document(doc_id, "xlsx", [(1, _clean("\n\n".join(" ".join(filter(None, row)) for row in grid)))])
+    used = [i for i in range(len(grid[head])) if any(row[i] for row in grid[head:])]
+    columns: list[str] = []
+    for i in used:
+        name = grid[head][i] or f"column {i + 1}"
+        columns.append(f"{name} ({i + 1})" if name in columns else name)
+    rows = [dict(zip(columns, (row[i] for i in used))) for row in grid[head + 1:]]
+    return _table(doc_id, "xlsx", rows, columns, "\n".join(" ".join(filter(None, row)) for row in grid[:head]))
+
+
+def _load_xlsx(path: Path) -> list[Document]:
+    import openpyxl
+
+    # data_only: the values Excel last calculated, not the formulas. Hidden sheets are left alone.
+    sheets = [ws for ws in openpyxl.load_workbook(path, data_only=True).worksheets if ws.sheet_state == "visible"]
+    sheets = [ws for ws in sheets if any(c.value is not None for row in ws.iter_rows() for c in row)]
+    return [_sheet(ws, path.name if len(sheets) == 1 else f"{path.stem} ({ws.title}){path.suffix}") for ws in sheets]
+
+
+def load_file(path: Path) -> list[Document] | None:
+    """The documents in one file (a workbook has one per sheet), or None for an unsupported type."""
     ext = path.suffix.lower()
     if ext not in SUPPORTED:
         return None
+    if ext == ".xlsx":
+        return _load_xlsx(path)
     if ext == ".pdf":
-        return Document(path.name, "pdf", _load_pdf(path))
+        return [Document(path.name, "pdf", _load_pdf(path))]
     if ext == ".docx":
-        return Document(path.name, "docx", _load_docx(path))
-    if ext == ".csv":
-        rows, cols = _load_csv(path)
-        text = "\n".join(csv_row_text(r) for r in rows)
-        return Document(path.name, "csv", [(1, text)], table=rows, columns=cols)
+        return [Document(path.name, "docx", _load_docx(path))]
+    if ext in (".csv", ".tsv"):
+        return [_table(path.name, ext[1:], *_load_csv(path))]
     kind = "md" if ext in (".md", ".markdown") else "txt"
-    return Document(path.name, kind, [(1, _clean(path.read_text(encoding="utf-8", errors="replace")))])
+    return [Document(path.name, kind, [(1, _clean(path.read_text(encoding="utf-8", errors="replace")))])]
 
 
 def load_folder(folder: Path, ignore: Iterable[str] = ()) -> tuple[list[Document], list[str]]:
@@ -108,16 +161,17 @@ def load_folder(folder: Path, ignore: Iterable[str] = ()) -> tuple[list[Document
             skipped.append(f"{p.name}: taken to be the brief, not a source (rename it if it is a document)")
             continue
         try:
-            d = load_document(p)
+            loaded = load_file(p)
         except Exception as e:  # a corrupt file shouldn't kill an unattended run
             skipped.append(f"{p.name}: {e}")
             continue
-        if d is None:
+        if loaded is None:
             skipped.append(f"{p.name}: unsupported type")
-        elif not d.text.strip():
+            continue
+        with_text = [d for d in loaded if d.text.strip()]
+        if not with_text:
             skipped.append(f"{p.name}: no extractable text (scanned?)")
-        else:
-            docs.append(d)
+        docs += with_text
     return docs, skipped
 
 

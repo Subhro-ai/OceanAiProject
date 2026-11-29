@@ -121,7 +121,7 @@ def _tail(text: str, n: int) -> str:
 
 
 def chunk_document(doc: Document, cfg: ChunkingConfig) -> list[Chunk]:
-    if doc.kind == "csv" and doc.table is not None:
+    if doc.table is not None:
         return _chunk_table(doc, cfg)
 
     chunks: list[Chunk] = []
@@ -181,10 +181,9 @@ def _chunk_table(doc: Document, cfg: ChunkingConfig) -> list[Chunk]:
         cur_words += _words(line)
     if cur:
         chunks.append(cur)
-    return [
-        Chunk(f"{doc.doc_id}#{i}", doc.doc_id, 1, f"rows ({cols})", "\n".join(lines))
-        for i, lines in enumerate(chunks)
-    ]
+    parts = [("notes", doc.notes)] if doc.notes else []
+    parts += [(f"rows ({cols})", "\n".join(lines)) for lines in chunks]
+    return [Chunk(f"{doc.doc_id}#{i}", doc.doc_id, 1, section, text) for i, (section, text) in enumerate(parts)]
 
 
 def chunk_all(docs: list[Document], cfg: ChunkingConfig) -> list[Chunk]:

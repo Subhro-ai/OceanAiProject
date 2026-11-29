@@ -1,3 +1,7 @@
+from datetime import datetime
+
+import openpyxl
+
 from forge.docs import load_folder, separate_brief
 from forge.docs.loader import Document
 from forge.rag.chunker import ChunkingConfig, chunk_document
@@ -138,3 +142,37 @@ def test_brief_beside_the_documents_is_not_a_source(tmp_path):
     assert [d.doc_id for d in docs] == ["gate.md"] and copies == ["request.txt"]
     # the chat runner reloads the folder later and has to leave the same files out
     assert [d.doc_id for d in load_folder(tmp_path, ignore=copies)[0]] == ["gate.md"]
+
+
+def test_excel_and_tsv_load_as_tables(tmp_path):
+    book = openpyxl.Workbook()
+    ws = book.active
+    ws.title = "Prices"
+    ws.append(["Spares price list 2026"])
+    ws.append(["All prices in USD"])
+    ws.append([])
+    ws.append(["part_no", "price", "discount", "valid_to"])
+    ws.append(["P-100", 420.5, 0.05, datetime(2026, 12, 31)])
+    ws.append(["P-200", 1310.0, 0.1, None])
+    ws["C5"].number_format = ws["C6"].number_format = "0%"
+    book.create_sheet("Terms").append(["Orders ship within 14 days."])
+    book.create_sheet("Old").append(["part_no", "price"])
+    book["Old"].sheet_state = "hidden"
+    book.save(tmp_path / "catalogue.xlsx")
+    (tmp_path / "stock.tsv").write_text("part_no\tqty\nP-100\t7\n", encoding="utf-8")
+
+    docs, skipped = load_folder(tmp_path)
+    by_id = {d.doc_id: d for d in docs}
+    assert not skipped
+    assert set(by_id) == {"catalogue (Prices).xlsx", "catalogue (Terms).xlsx", "stock.tsv"}
+    prices = by_id["catalogue (Prices).xlsx"]
+    assert prices.columns == ["part_no", "price", "discount", "valid_to"]
+    assert prices.table == [
+        {"part_no": "P-100", "price": "420.5", "discount": "5%", "valid_to": "2026-12-31"},
+        {"part_no": "P-200", "price": "1310", "discount": "10%", "valid_to": ""},
+    ]
+    chunks = chunk_document(prices, ChunkingConfig())
+    assert chunks[0].section == "notes" and "All prices in USD" in chunks[0].text
+    assert "part_no: P-200; price: 1310" in chunks[1].text
+    assert by_id["catalogue (Terms).xlsx"].table is None
+    assert by_id["stock.tsv"].table == [{"part_no": "P-100", "qty": "7"}]

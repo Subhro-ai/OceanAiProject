@@ -245,11 +245,11 @@ function StartRun() {
             addFiles(e.dataTransfer.files);
           }}
         >
-          <input ref={fileInput} type="file" multiple hidden accept=".pdf,.md,.txt,.docx,.csv" onChange={(e) => addFiles(e.target.files)} />
+          <input ref={fileInput} type="file" multiple hidden accept=".pdf,.md,.txt,.docx,.csv,.tsv,.xlsx" onChange={(e) => addFiles(e.target.files)} />
           <button type="button" className="drop-btn" onClick={() => fileInput.current?.click()}>
             Drop documents here or <u>browse</u>
           </button>
-          <span className="label">pdf · docx · md · txt · csv</span>
+          <span className="label">pdf · docx · md · txt · csv · tsv · xlsx</span>
           {files.length > 0 && (
             <ul className="files">
               {files.map((f) => (

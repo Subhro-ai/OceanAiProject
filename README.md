@@ -58,7 +58,7 @@ uv run forge chat runs/hr-policy              # talk to any generated agent
 ```
 
 A folder with `brief.md` and `docs/` is the simplest input; `--brief` and `--docs` work too. Supported documents: PDF,
-DOCX, Markdown, text and CSV.
+DOCX, Markdown, text, CSV, TSV and Excel (`.xlsx`, one table per sheet).
 A brief kept beside the documents is left out of them, so it can't count as evidence for what it asks.
 
 Web UI (factory, live run view, reports, chat):
