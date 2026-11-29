@@ -94,3 +94,15 @@ def test_native_tool_call_shape_is_understood(monkeypatch):
     assert a.tool_calls[1].result == "841"
     assert a.contract_errors == []
 
+
+
+def test_files_with_the_same_name_do_not_share_an_index(monkeypatch):
+    _patch_index(monkeypatch)
+    spec = AgentSpec(name="t", description="d", prompt_sections={}, docs_dir=".")
+
+    def agent(text):
+        return Agent(spec, ScriptedLLM({}), docs=[Document("policy.md", "md", [(1, text)])])
+
+    leave, gates, again = agent("Annual leave is 24 days."), agent("Gate passes close at 1700."), agent("Annual leave is 24 days.")
+    assert [c.text for c in gates.index.chunks] == ["Gate passes close at 1700."]
+    assert again.index is leave.index  # identical passages are still embedded only once

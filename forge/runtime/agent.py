@@ -68,9 +68,12 @@ class Agent:
         self.spec = spec
         self.llm = llm
         self.docs = docs if docs is not None else load_docs(spec.docs_path(), spec.ignored_files)
-        key = (tuple(sorted(d.doc_id for d in self.docs)), spec.chunking.model_dump_json())
+        # embedding is the slow part, so indexes are shared, but only between identical passages:
+        # two folders often have files with the same names
+        chunks = chunk_all(self.docs, spec.chunking)
+        key = tuple((c.doc_id, c.page, c.section, c.text) for c in chunks)
         if key not in _INDEX_CACHE:
-            _INDEX_CACHE[key] = Index(chunk_all(self.docs, spec.chunking))
+            _INDEX_CACHE[key] = Index(chunks)
         self.index = _INDEX_CACHE[key]
         self.tool_ctx = ToolContext(docs=self.docs)
 
